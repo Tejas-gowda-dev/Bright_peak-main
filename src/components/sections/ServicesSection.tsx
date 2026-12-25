@@ -92,13 +92,13 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                 <div>
                   {/* 3D Icon + Service Title */}
                   <div className="flex items-center gap-3.5 mb-5">
-                    <AnimatedIcon3D
+                    {/* <AnimatedIcon3D
                       icon={IconComp}
                       theme={isExpanded ? 'teal' : 'light'}
                       size="md"
                       floatDelay={idx * 0.4}
                       reducedMotion={reducedMotion}
-                    />
+                    /> */}
                     <div className="min-w-0">
                       <h3 className="font-[Sora] text-lg sm:text-2xl font-semibold text-[#011E25] leading-snug">
                         {service.title}

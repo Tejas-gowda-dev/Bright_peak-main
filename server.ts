@@ -193,34 +193,6 @@ async function createServer() {
     stream.pipe(res);
   });
 
-  // Technical SEO: XML Sitemap
-  app.get('/sitemap.xml', (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    const today = new Date().toISOString().split('T')[0];
-    const routes = [
-      { path: '/', priority: '1.0', changefreq: 'weekly' },
-      { path: '/about', priority: '0.8', changefreq: 'monthly' },
-      { path: '/services', priority: '0.9', changefreq: 'monthly' },
-      { path: '/industries', priority: '0.85', changefreq: 'monthly' },
-      { path: '/work', priority: '0.85', changefreq: 'monthly' },
-      { path: '/book-a-call', priority: '0.9', changefreq: 'monthly' },
-      { path: '/privacy', priority: '0.4', changefreq: 'yearly' },
-    ];
-
-    const xml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...routes.map(
-        (route) =>
-          `  <url>\n    <loc>${baseUrl}${route.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`
-      ),
-      '</urlset>',
-    ].join('\n');
-
-    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-    res.send(xml);
-  });
-
   // Agentic Resource Discovery (ARD v0.91) Manifest
   app.get('/.well-known/ard.json', (req, res) => {
     const baseUrl = getBaseUrl(req);
@@ -258,44 +230,6 @@ async function createServer() {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.send(JSON.stringify(manifest, null, 2));
-  });
-
-  // Technical SEO & GEO: Robots.txt welcoming Search & Generative AI Crawlers
-  app.get('/robots.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    const body = [
-      'User-agent: *',
-      'Allow: /',
-      '',
-      '# Generative Engine & Answer Engine Crawlers (GEO / AEO)',
-      'User-agent: GPTBot',
-      'Allow: /',
-      '',
-      'User-agent: OAI-SearchBot',
-      'Allow: /',
-      '',
-      'User-agent: ChatGPT-User',
-      'Allow: /',
-      '',
-      'User-agent: ClaudeBot',
-      'Allow: /',
-      '',
-      'User-agent: PerplexityBot',
-      'Allow: /',
-      '',
-      'User-agent: Google-Extended',
-      'Allow: /',
-      '',
-      'User-agent: Applebot-Extended',
-      'Allow: /',
-      '',
-      `Sitemap: ${baseUrl}/sitemap.xml`,
-      `Agentmap: ${baseUrl}/.well-known/ard.json`,
-      `# LLMs.txt AI Index: ${baseUrl}/llms.txt`,
-      `# Full AI Reference: ${baseUrl}/llms-full.txt`,
-    ].join('\n');
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.send(body);
   });
 
   // GEO (Generative Engine Optimization): Concise llms.txt index

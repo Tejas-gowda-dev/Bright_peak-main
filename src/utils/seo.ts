@@ -7,6 +7,10 @@ import {
   type RoutePath,
 } from '../data/siteData';
 
+// Fixed so www, http and preview copies all point Google at the one real address
+const SITE_URL = 'https://brightpeak.co.in';
+const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+
 export interface RouteSeoMeta {
   title: string;
   description: string;
@@ -93,7 +97,6 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string): vo
 }
 
 function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string, meta: RouteSeoMeta) {
-  const ogImageUrl = `${origin}${BRAND.studioImage}`;
   const orgId = `${origin}/#organization`;
   const websiteId = `${origin}/#website`;
   const pageId = `${canonicalUrl}#webpage`;
@@ -141,7 +144,8 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
         postalCode: '560086',
         addressCountry: 'IN',
       },
-      image: ogImageUrl,
+      logo: `${origin}/logo.png`,
+      image: OG_IMAGE_URL,
       description:
         'Web development and digital growth agency helping businesses grow online with Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
       knowsAbout: [
@@ -180,7 +184,8 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
     {
       '@type': 'WebSite',
       '@id': websiteId,
-      name: BRAND.fullTitle,
+      name: BRAND.name,
+      alternateName: BRAND.fullTitle,
       url: `${origin}/`,
       publisher: { '@id': orgId },
       inLanguage: 'en',
@@ -196,7 +201,7 @@ function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string
       inLanguage: 'en',
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: ogImageUrl,
+        url: OG_IMAGE_URL,
       },
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -275,9 +280,8 @@ function upsertRouteJsonLd(schema: Record<string, unknown>): void {
 
 export function applyRouteSeo(route: RoutePath): void {
   const meta = ROUTE_SEO[route] ?? ROUTE_SEO['/'];
-  const origin = window.location.origin;
+  const origin = SITE_URL;
   const canonicalUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
-  const ogImageUrl = `${origin}${BRAND.studioImage}`;
 
   document.title = meta.title;
 
@@ -297,14 +301,14 @@ export function applyRouteSeo(route: RoutePath): void {
   upsertMeta('property', 'og:title', meta.title);
   upsertMeta('property', 'og:description', meta.description);
   upsertMeta('property', 'og:url', canonicalUrl);
-  upsertMeta('property', 'og:image', ogImageUrl);
-  upsertMeta('property', 'og:image:alt', 'BrightPeak – Web & Digital Solutions Studio');
+  upsertMeta('property', 'og:image', OG_IMAGE_URL);
+  upsertMeta('property', 'og:image:alt', 'BrightPeak – Web & Digital Solutions logo');
 
   // Twitter / X Cards
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', meta.title);
   upsertMeta('name', 'twitter:description', meta.description);
-  upsertMeta('name', 'twitter:image', ogImageUrl);
+  upsertMeta('name', 'twitter:image', OG_IMAGE_URL);
 
   // Canonical URL
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
