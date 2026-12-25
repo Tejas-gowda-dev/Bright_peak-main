@@ -69,7 +69,7 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
 
             {/* Primary & Secondary Actions */}
             <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-[340px] sm:max-w-none sm:w-auto">
-              <GlassButton
+              {/* <GlassButton
                 tone="teal"
                 size="lg"
                 onClick={() => onNavigate?.('#quick-inquiry')}
@@ -80,9 +80,9 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
                   className="w-4 h-4 transition-transform duration-200 group-hover/glass:translate-x-0.5 shrink-0"
                   aria-hidden="true"
                 />
-              </GlassButton>
+              </GlassButton> */}
 
-              <GlassButton
+              {/* <GlassButton
                 as="a"
                 tone="light"
                 size="lg"
@@ -95,7 +95,7 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
               >
                 <WhatsAppGlyph className="w-4 h-4 text-[#02998D] shrink-0" />
                 <span>Talk on WhatsApp</span>
-              </GlassButton>
+              </GlassButton> */}
             </div>
           </div>
         </div>

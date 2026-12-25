@@ -13,6 +13,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTopButton } from './components/BackToTopButton';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { SnowfallOverlay } from './components/SnowfallOverlay';
 import { HomePage } from './pages/HomePage';
 
 const ServicesPage = lazy(() =>
@@ -96,6 +97,9 @@ export default function App() {
       >
         Skip to main content
       </a>
+
+      {/* Decorative Seasonal Snowfall */}
+      <SnowfallOverlay />
 
       {/* Persistent Floating Navigation */}
       <Navbar
