@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mist: #F2F8F6;
+  --color-midnight: #011E25;
+  --color-midnight-elevated: #062831;
+  --color-teal: #02998D;
+  --color-teal-hover: #017D75;
+  --color-aqua: #02998D;
+  --color-supporting-mint: #8BC5B9;
+  --color-body: #526865;
+  --color-border: #D4E6E1;
+  --color-dark-border: #123640;
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    background-image: none;
+    color: var(--color-midnight);
+    scroll-behavior: auto;
+    overflow-x: clip;
+    letter-spacing: 0em;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: 0em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ease-peak {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D Animated Isometric Icon Engine */
+.icon3d-scene {
+  perspective: 640px;
+}
+
+.icon3d-stage {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.icon3d-float {
+  animation: icon3d-float-kf 5.6s ease-in-out infinite;
+}
+
+.icon3d-layer-back {
+  transform: translate3d(5px, 6px, -10px);
+}
+
+.icon3d-layer-mid {
+  transform: translate3d(0px, 0px, 0px);
+}
+
+.icon3d-layer-front {
+  transform: translate3d(0px, 0px, 14px);
+}
+
+.group:hover .icon3d-stage,
+.icon3d-scene:hover .icon3d-stage {
+  transform: rotateX(12deg) rotateY(-14deg) translateY(-3px);
+}
+
+.group:hover .icon3d-layer-front,
+.icon3d-scene:hover .icon3d-layer-front {
+  transform: translate3d(0px, -1px, 22px);
+}
+
+@keyframes icon3d-float-kf {
+  0%,
+  100% {
+    transform: rotateX(7deg) rotateY(-8deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-5deg) rotateY(8deg) translateY(-4px);
+  }
+}
+
+.scroll-3d-wrap {
+  perspective: 1100px;
+}
+
+@keyframes heroStageFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Waterline Liquid-Glass Buttons (Matching LiquidNavbar Glass & Droplet Physics) */
+.waterline-btn {
+  --gx: 50%;
+  --gy: 30%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px;
+  -webkit-backdrop-filter: blur(12px) saturate(1.3) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(1.3) brightness(1.06);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.waterline-btn:hover {
+  transform: translateY(-1px);
+}
+
+.waterline-btn:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.waterline-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  background: radial-gradient(
+    115% 135% at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.12) 40%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  transition: opacity 220ms ease;
+}
+
+.waterline-btn:hover::before {
+  opacity: 1;
+}
+
+.waterline-btn-water,
+.waterline-btn-light {
+  background-color: rgba(255, 255, 255, 0.36);
+  color: #011E25;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 6px rgba(2, 153, 141, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+    0 10px 26px -12px rgba(1, 30, 37, 0.34),
+    0 2px 6px rgba(1, 30, 37, 0.08);
+}
+
+.waterline-btn-water:hover,
+.waterline-btn-light:hover {
+  background-color: rgba(255, 255, 255, 0.56);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -2px 8px rgba(2, 153, 141, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 14px 30px -12px rgba(1, 30, 37, 0.38),
+    0 3px 10px rgba(2, 153, 141, 0.14);
+}
+
+.waterline-btn-teal {
+  background-color: rgba(2, 153, 141, 0.84);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 7px rgba(1, 30, 37, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 12px 28px -12px rgba(2, 153, 141, 0.58),
+    0 2px 6px rgba(1, 30, 37, 0.12);
+}
+
+.waterline-btn-teal::before {
+  background: radial-gradient(
+    115% 135% at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(56, 211, 196, 0.14) 44%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.waterline-btn-teal:hover {
+  background-color: rgba(1, 134, 124, 0.92);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 8px rgba(1, 30, 37, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.48),
+    0 16px 34px -12px rgba(2, 153, 141, 0.66),
+    0 4px 10px rgba(1, 30, 37, 0.16);
+}
+
+.waterline-btn-dark {
+  background-color: rgba(1, 30, 37, 0.84);
+  color: #F2F8F6;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 7px rgba(56, 211, 196, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 12px 30px -12px rgba(1, 30, 37, 0.56),
+    0 2px 6px rgba(1, 30, 37, 0.16);
+}
+
+.waterline-btn-dark::before {
+  background: radial-gradient(
+    115% 135% at var(--gx) var(--gy),
+    rgba(56, 211, 196, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.waterline-btn-dark:hover {
+  background-color: rgba(6, 40, 49, 0.92);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.56),
+    inset 0 -2px 8px rgba(56, 211, 196, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 16px 34px -12px rgba(1, 30, 37, 0.64),
+    0 4px 10px rgba(2, 153, 141, 0.2);
+}
+
+.glass-btn-rim-light {
+  background: transparent;
+}
+
+.glass-btn-surface-light {
+  background-color: rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(1.3) brightness(1.06);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 6px rgba(2, 153, 141, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+    0 10px 26px -12px rgba(1, 30, 37, 0.34),
+    0 2px 6px rgba(1, 30, 37, 0.08);
+}
+
+@keyframes glass-water-ripple-kf {
+  0% {
+    transform: translate(-50%, -50%) scale(0.12);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.glass-water-ripple {
+  animation: glass-water-ripple-kf 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes icon-ring-kf {
+  0%,
+  56%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  60% {
+    transform: rotate(-16deg) scale(1.08);
+  }
+  65% {
+    transform: rotate(16deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(13deg) scale(1.08);
+  }
+  80% {
+    transform: rotate(-9deg) scale(1.04);
+  }
+  85% {
+    transform: rotate(7deg) scale(1.02);
+  }
+  90% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.icon-ring-motion {
+  transform-origin: center;
+  animation: icon-ring-kf 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.icon-ring-motion-delayed {
+  transform-origin: center;
+  animation: icon-ring-kf 2.6s ease-in-out 0.35s infinite;
+  will-change: transform;
+}
+
+.hero-sage-gradient,
+.sage-mint-gradient {
+  background: #FFFFFF;
+}
+
+.footer-sage-gradient {
+  background: linear-gradient(90deg, #F2F8F6 0%, #E8F2ED 25%, #DFECE5 50%);
+}
+
+.hero-subject-blend {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 16%, black 28%),
+    linear-gradient(to bottom, transparent 0%, black 7%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.92) 16%, black 28%),
+    linear-gradient(to bottom, transparent 0%, black 7%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) and (max-width: 1220px) {
+  .nimbus-nav:not([data-orientation="vertical"]) .nimbus-item {
+    height: 40px;
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-subject-blend {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 14%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+
+  .book-call-nav .nimbus-nav {
+    padding: 4px;
+  }
+
+  .book-call-nav .nimbus-nav:not([data-compact="true"]) .nimbus-item {
+    height: 36px;
+    padding: 0 13px;
+    gap: 6px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 639px) {
+  .book-call-nav .nimbus-nav:not([data-compact="true"]) .nimbus-item {
+    height: 32px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .book-call-nav .nimbus-nav:not([data-compact="true"]) .nimbus-item {
+    height: 30px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  .book-call-nav .nimbus-nav:not([data-compact="true"]) .nimbus-item {
+    height: 28px;
+    padding: 0 7px;
+    gap: 3px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .icon3d-float,
+  .glass-water-ripple,
+  .icon-ring-motion,
+  .icon-ring-motion-delayed {
+    animation: none !important;
+    transform: none !important;
+  }
+}
