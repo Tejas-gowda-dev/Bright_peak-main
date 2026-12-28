@@ -86,7 +86,7 @@ export function WebsiteAnatomySection({
   return (
     <section
       aria-labelledby="website-anatomy-heading"
-      className="py-20 sm:py-28 bg-[#FFFFFF] text-[#011E25]"
+      className="py-20 sm:py-28 bg-[#F4F8FB] text-[#081A33]"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         {/* Centered Plain-Language Header */}
@@ -97,9 +97,9 @@ export function WebsiteAnatomySection({
             mode="reveal"
             reducedMotion={reducedMotion}
             text="From an empty grid to a website that turns visitors into clients"
-            className="font-[Sora] text-[1.85rem] sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-[#011E25]"
+            className="font-display text-[1.85rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.12] text-[#081A33]"
           />
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#526865] max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-2xl mx-auto">
             Select any stage below to see how a blank page becomes a clear, mobile-ready website built to bring in inquiries.
           </p>
         </div>
@@ -120,10 +120,10 @@ export function WebsiteAnatomySection({
                 aria-selected={isActive}
                 aria-controls="website-anatomy-stage"
                 onClick={() => setActiveStep(idx)}
-                className={`shrink-0 px-4 py-2.5 rounded-xl font-[Sora] text-[13px] sm:text-sm font-medium whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D] ${transitionClass} ${
+                className={`shrink-0 px-4 py-2.5 rounded-xl text-[13px] sm:text-sm font-medium whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
                   isActive
-                    ? 'bg-[#011E25] text-[#FFFFFF]'
-                    : 'bg-[#F2F8F6] text-[#526865] hover:text-[#011E25] hover:bg-[#E6F1EE]'
+                    ? 'bg-[#081A33] text-[#FFFFFF]'
+                    : 'bg-[#E6EEF5] text-[#334155] hover:text-[#081A33] hover:bg-[#DCE7F0]'
                 }`}
               >
                 {beat.label}
@@ -136,16 +136,16 @@ export function WebsiteAnatomySection({
         <div
           id="website-anatomy-stage"
           role="tabpanel"
-          className="rounded-[28px] bg-[#F2F8F6] p-5 sm:p-8 lg:p-12"
+          className="rounded-[28px] bg-[#E6EEF5] p-5 sm:p-8 lg:p-12"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Explanation Column (First on Desktop, Clear Summary on Mobile) */}
             <div className="lg:col-span-5 flex flex-col gap-6 order-1">
               <div>
-                <h3 className="font-[Sora] text-2xl sm:text-[1.85rem] font-semibold leading-[1.18] text-[#011E25]">
+                <h3 className="font-display text-2xl sm:text-[1.85rem] font-bold leading-[1.18] text-[#081A33]">
                   {currentBeat.label}
                 </h3>
-                <p className="mt-3.5 text-[15.5px] sm:text-[17px] leading-[1.65] text-[#526865]">
+                <p className="mt-3.5 text-base sm:text-[17px] leading-[1.6] text-[#334155]">
                   {currentBeat.copy}
                 </p>
               </div>
@@ -154,11 +154,11 @@ export function WebsiteAnatomySection({
               <div className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#02998D] text-white"
+                  className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#00B8A9] text-[#081A33]"
                 >
                   <Check className="w-3.5 h-3.5" strokeWidth={2.4} />
                 </span>
-                <p className="text-[14.5px] sm:text-[15px] leading-relaxed font-medium text-[#011E25]">
+                <p className="text-base leading-[1.6] font-medium text-[#081A33]">
                   {currentBeat.takeaway}
                 </p>
               </div>
@@ -166,10 +166,10 @@ export function WebsiteAnatomySection({
               {/* Quiet Progress Track */}
               <div
                 aria-hidden="true"
-                className="h-1.5 w-full rounded-full bg-[#DCE8E4] overflow-hidden"
+                className="h-1.5 w-full rounded-full bg-[#D5E0EA] overflow-hidden"
               >
                 <div
-                  className={`h-full bg-[#02998D] ${transitionClass}`}
+                  className={`h-full bg-[#00B8A9] ${transitionClass}`}
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -180,7 +180,7 @@ export function WebsiteAnatomySection({
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Previous</span>
                 </GlassButton>
-                <GlassButton tone="teal" size="sm" onClick={handleNext}>
+                <GlassButton tone="dark" size="sm" onClick={handleNext}>
                   <span>Next stage</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </GlassButton>
@@ -191,23 +191,24 @@ export function WebsiteAnatomySection({
             <div className="lg:col-span-7 order-2">
               {/* Desktop / Mobile Switcher */}
               <div className="mb-4 flex items-center justify-between gap-4">
-                <p className="text-[13.5px] sm:text-sm font-medium text-[#526865]">
+                <p className="text-[13.5px] sm:text-sm font-medium text-[#334155]">
                   Live preview: {currentBeat.label}
                 </p>
 
                 <div
                   role="group"
                   aria-label="Preview screen size"
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#E4F0EC] p-1 shrink-0"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#DCE7F0] p-1 shrink-0"
                 >
                   <button
                     type="button"
                     onClick={() => setPreviewDevice('desktop')}
+                    aria-label="Desktop"
                     aria-pressed={!isMobilePreview}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D] ${transitionClass} ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
                       !isMobilePreview
-                        ? 'bg-[#FFFFFF] text-[#011E25] shadow-[0_2px_8px_rgba(1,30,37,0.08)]'
-                        : 'text-[#526865] hover:text-[#011E25]'
+                        ? 'bg-[#FFFFFF] text-[#081A33] shadow-[0_2px_8px_rgba(8,26,51,0.08)]'
+                        : 'text-[#334155] hover:text-[#081A33]'
                     }`}
                   >
                     <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
@@ -216,11 +217,12 @@ export function WebsiteAnatomySection({
                   <button
                     type="button"
                     onClick={() => setPreviewDevice('mobile')}
+                    aria-label="Mobile"
                     aria-pressed={isMobilePreview}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D] ${transitionClass} ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
                       isMobilePreview
-                        ? 'bg-[#FFFFFF] text-[#011E25] shadow-[0_2px_8px_rgba(1,30,37,0.08)]'
-                        : 'text-[#526865] hover:text-[#011E25]'
+                        ? 'bg-[#FFFFFF] text-[#081A33] shadow-[0_2px_8px_rgba(8,26,51,0.08)]'
+                        : 'text-[#334155] hover:text-[#081A33]'
                     }`}
                   >
                     <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -232,24 +234,24 @@ export function WebsiteAnatomySection({
               {/* Preview Frame */}
               <div className="flex justify-center">
                 <div
-                  className={`w-full rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(1,30,37,0.08)] ${transitionClass} ${
+                  className={`w-full rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(8,26,51,0.08)] ${transitionClass} ${
                     isMobilePreview ? 'max-w-[330px]' : 'max-w-full'
-                  } ${isStyledLive ? 'bg-[#F2F8F6]' : 'bg-[#FFFFFF]'}`}
+                  } ${isStyledLive ? 'bg-[#E6EEF5]' : 'bg-[#FFFFFF]'}`}
                 >
                   {/* Minimal Preview Header Bar */}
                   <div
                     className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-3 ${transitionClass} ${
                       isStyledLive
-                        ? 'bg-[#011E25] text-[#FFFFFF]'
-                        : 'bg-[#EAF3F0] text-[#526865]'
+                        ? 'bg-[#081A33] text-[#FFFFFF]'
+                        : 'bg-[#DCE7F0] text-[#334155]'
                     }`}
                   >
-                    <span className="font-[Sora] text-[12.5px] font-semibold truncate">
+                    <span className="text-[12.5px] font-semibold truncate">
                       {isStyledLive ? 'Your Business' : 'Website layout'}
                     </span>
                     <span
                       className={`text-[12px] font-medium shrink-0 ${
-                        isStyledLive ? 'text-[#8BC5B9]' : 'text-[#526865]'
+                        isStyledLive ? 'text-[#CBD5E1]' : 'text-[#334155]'
                       }`}
                     >
                       {isMobilePreview ? 'Phone view' : 'Desktop view'}
@@ -262,17 +264,17 @@ export function WebsiteAnatomySection({
                       /* Empty Grid State */
                       <div className="flex flex-col items-center justify-center text-center py-8 sm:py-10 gap-5">
                         <div className="grid grid-cols-3 gap-2.5 w-full max-w-[260px]" aria-hidden="true">
-                          <div className="h-10 rounded-lg bg-[#F2F8F6] col-span-3" />
-                          <div className="h-14 rounded-lg bg-[#F2F8F6]" />
-                          <div className="h-14 rounded-lg bg-[#F2F8F6]" />
-                          <div className="h-14 rounded-lg bg-[#F2F8F6]" />
-                          <div className="h-9 rounded-lg bg-[#E6F1EE] col-span-3" />
+                          <div className="h-10 rounded-lg bg-[#E6EEF5] col-span-3" />
+                          <div className="h-14 rounded-lg bg-[#E6EEF5]" />
+                          <div className="h-14 rounded-lg bg-[#E6EEF5]" />
+                          <div className="h-14 rounded-lg bg-[#E6EEF5]" />
+                          <div className="h-9 rounded-lg bg-[#DCE7F0] col-span-3" />
                         </div>
                         <div className="max-w-sm">
-                          <p className="font-[Sora] text-base sm:text-lg font-semibold text-[#011E25]">
+                          <p className="font-display text-base sm:text-lg font-bold text-[#081A33]">
                             What does a visitor need to find?
                           </p>
-                          <p className="mt-1.5 text-[14px] leading-relaxed text-[#526865]">
+                          <p className="mt-1.5 text-[14px] leading-relaxed text-[#334155]">
                             Before choosing colors or fonts, we plan the four blocks every visitor looks for.
                           </p>
                         </div>
@@ -284,36 +286,36 @@ export function WebsiteAnatomySection({
                         <div
                           className={`rounded-xl p-4 sm:p-5 ${transitionClass} ${
                             isStyledLive
-                              ? 'bg-[#011E25] text-[#FFFFFF]'
-                              : 'bg-[#F2F8F6] text-[#011E25]'
+                              ? 'bg-[#081A33] text-[#FFFFFF]'
+                              : 'bg-[#E6EEF5] text-[#081A33]'
                           }`}
                         >
                           <p
                             className={`text-[12.5px] font-semibold ${
-                              isStyledLive ? 'text-[#8BC5B9]' : 'text-[#02998D]'
+                              isStyledLive ? 'text-[#CBD5E1]' : 'text-[#00B8A9]'
                             }`}
                           >
                             Your message
                           </p>
                           {hasClarityCopy ? (
                             <p
-                              className={`mt-1.5 font-[Sora] text-[15px] sm:text-[17px] font-semibold leading-snug ${
-                                isStyledLive ? 'text-[#FFFFFF]' : 'text-[#011E25]'
+                              className={`mt-1.5 text-[15px] sm:text-[17px] font-semibold leading-snug ${
+                                isStyledLive ? 'text-[#FFFFFF]' : 'text-[#081A33]'
                               }`}
                             >
                               What you do, who you help, and why visitors should trust you
                             </p>
                           ) : (
                             <div className="mt-2.5 space-y-2" aria-hidden="true">
-                              <div className="h-3 w-4/5 rounded bg-[#DCE8E4]" />
-                              <div className="h-2.5 w-3/5 rounded bg-[#E4F0EC]" />
+                              <div className="h-3 w-4/5 rounded bg-[#D5E0EA]" />
+                              <div className="h-2.5 w-3/5 rounded bg-[#DCE7F0]" />
                             </div>
                           )}
                         </div>
 
                         {/* Your Proof */}
-                        <div className="rounded-xl p-4 bg-[#FFFFFF] shadow-[0_2px_10px_rgba(1,30,37,0.04)]">
-                          <p className="text-[12.5px] font-semibold text-[#02998D]">
+                        <div className="rounded-xl p-4 bg-[#FFFFFF] shadow-[0_2px_10px_rgba(8,26,51,0.04)]">
+                          <p className="text-[12.5px] font-semibold text-[#00B8A9]">
                             Your proof
                           </p>
                           <div
@@ -324,19 +326,19 @@ export function WebsiteAnatomySection({
                             {PROOF_ITEMS.map((item) => (
                               <div
                                 key={item}
-                                className="rounded-lg bg-[#F2F8F6] px-3 py-2 text-[13px] font-medium text-[#011E25] flex items-center gap-2"
+                                className="rounded-lg bg-[#E6EEF5] px-3 py-2 text-[13px] font-medium text-[#081A33] flex items-center gap-2"
                               >
                                 {hasClarityCopy ? (
                                   <>
                                     <Check
-                                      className="w-3.5 h-3.5 text-[#02998D] shrink-0"
+                                      className="w-3.5 h-3.5 text-[#00B8A9] shrink-0"
                                       strokeWidth={2.4}
                                       aria-hidden="true"
                                     />
                                     <span>{item}</span>
                                   </>
                                 ) : (
-                                  <span className="h-2.5 w-20 rounded bg-[#DCE8E4]" aria-hidden="true" />
+                                  <span className="h-2.5 w-20 rounded bg-[#D5E0EA]" aria-hidden="true" />
                                 )}
                               </div>
                             ))}
@@ -344,8 +346,8 @@ export function WebsiteAnatomySection({
                         </div>
 
                         {/* Your Services */}
-                        <div className="rounded-xl p-4 bg-[#FFFFFF] shadow-[0_2px_10px_rgba(1,30,37,0.04)]">
-                          <p className="text-[12.5px] font-semibold text-[#02998D]">
+                        <div className="rounded-xl p-4 bg-[#FFFFFF] shadow-[0_2px_10px_rgba(8,26,51,0.04)]">
+                          <p className="text-[12.5px] font-semibold text-[#00B8A9]">
                             Your services
                           </p>
                           <div
@@ -358,14 +360,14 @@ export function WebsiteAnatomySection({
                                 key={service}
                                 className={`rounded-lg px-3 py-2.5 text-[13px] font-medium ${transitionClass} ${
                                   isStyledLive
-                                    ? 'bg-[#E6F1EE] text-[#011E25]'
-                                    : 'bg-[#F2F8F6] text-[#011E25]'
+                                    ? 'bg-[#DCE7F0] text-[#081A33]'
+                                    : 'bg-[#E6EEF5] text-[#081A33]'
                                 }`}
                               >
                                 {hasClarityCopy ? (
                                   <span>{service}</span>
                                 ) : (
-                                  <span className="block h-2.5 w-20 rounded bg-[#DCE8E4]" aria-hidden="true" />
+                                  <span className="block h-2.5 w-20 rounded bg-[#D5E0EA]" aria-hidden="true" />
                                 )}
                               </div>
                             ))}
@@ -380,14 +382,14 @@ export function WebsiteAnatomySection({
                               : 'flex-col sm:flex-row sm:items-center'
                           } justify-between gap-3 ${transitionClass} ${
                             hasConversionFlow
-                              ? 'bg-[#02998D] text-[#FFFFFF]'
-                              : 'bg-[#F2F8F6] text-[#011E25]'
+                              ? 'bg-[#081A33] text-[#FFFFFF]'
+                              : 'bg-[#E6EEF5] text-[#081A33]'
                           }`}
                         >
                           <div>
                             <p
-                              className={`font-[Sora] text-[14px] sm:text-[15px] font-semibold ${
-                                hasConversionFlow ? 'text-[#FFFFFF]' : 'text-[#011E25]'
+                              className={`text-[14px] sm:text-[15px] font-semibold ${
+                                hasConversionFlow ? 'text-[#FFFFFF]' : 'text-[#081A33]'
                               }`}
                             >
                               {hasClarityCopy
@@ -397,7 +399,7 @@ export function WebsiteAnatomySection({
                             {hasClarityCopy && (
                               <p
                                 className={`mt-0.5 text-[13px] ${
-                                  hasConversionFlow ? 'text-[#F2F8F6]' : 'text-[#526865]'
+                                  hasConversionFlow ? 'text-[#F4F8FB]' : 'text-[#334155]'
                                 }`}
                               >
                                 Call, message on WhatsApp, or book a free chat
@@ -409,8 +411,8 @@ export function WebsiteAnatomySection({
                             aria-hidden="true"
                             className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap ${transitionClass} ${
                               hasConversionFlow
-                                ? 'bg-[#011E25] text-[#FFFFFF]'
-                                : 'bg-[#FFFFFF] text-[#011E25]'
+                                ? 'bg-[#081A33] text-[#FFFFFF]'
+                                : 'bg-[#FFFFFF] text-[#081A33]'
                             }`}
                           >
                             <span>Get in touch</span>
@@ -428,11 +430,11 @@ export function WebsiteAnatomySection({
 
         {/* Clean Bottom Call to Action */}
         <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <p className="text-[15px] sm:text-base text-[#526865]">
+          <p className="text-[15px] sm:text-base text-[#334155]">
             Ready to build a website your customers understand right away?
           </p>
           <GlassButton
-            tone="teal"
+            tone="dark"
             onClick={() =>
               onNavigate('#quick-inquiry', { service: 'Website Design & Development' })
             }

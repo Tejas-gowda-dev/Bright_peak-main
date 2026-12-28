@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { cn } from '../../lib/utils';
 import { LiquidNavbar, type LiquidNavItem } from './liquid-glass-navbar';
 
@@ -6,6 +6,8 @@ export interface GlassSegmentItem<T extends string = string> {
   value: T;
   label: string;
   prefix?: string;
+  /** Makes the item a real link. Give every item one, or none */
+  href?: string;
 }
 
 interface GlassSegmentedControlProps<T extends string = string> {
@@ -41,11 +43,23 @@ export function GlassSegmentedControl<T extends string = string>({
     normalized.findIndex((item) => item.value === value)
   );
 
+  // Bring the selected item into view when the bar is wider than the screen
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const item = scroller?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!scroller || !item) return;
+    const itemBox = item.getBoundingClientRect();
+    const box = scroller.getBoundingClientRect();
+    scroller.scrollLeft += itemBox.left + itemBox.width / 2 - (box.left + box.width / 2);
+  }, [activeIndex]);
+
   const liquidItems: LiquidNavItem[] = useMemo(
     () =>
       normalized.map((item) => ({
         label: item.label,
         prefix: item.prefix,
+        href: item.href,
         fx: 'none',
       })),
     [normalized]
@@ -53,13 +67,14 @@ export function GlassSegmentedControl<T extends string = string>({
 
   return (
     <div
+      ref={scrollerRef}
       className={cn(
         'max-w-full overflow-x-auto no-scrollbar py-3 -my-3 px-3 -mx-3',
         className
       )}
     >
       <LiquidNavbar
-        role="tablist"
+        role={normalized.some((item) => item.href) ? 'navigation' : 'group'}
         ariaLabel={ariaLabel}
         items={liquidItems}
         active={activeIndex}

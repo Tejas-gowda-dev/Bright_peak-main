@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger } from '../animations/gsapSetup';
 
 export function useLenis(disabled: boolean, routeKey: string) {
   const lenisRef = useRef<Lenis | null>(null);
+  const firstPageRef = useRef(true);
 
   useEffect(() => {
     const isCoarsePointer =
@@ -40,6 +41,8 @@ export function useLenis(disabled: boolean, routeKey: string) {
   }, [disabled]);
 
   useEffect(() => {
+    const isFirstPage = firstPageRef.current;
+    firstPageRef.current = false;
     const hashId = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
 
     if (lenisRef.current) {
@@ -48,7 +51,8 @@ export function useLenis(disabled: boolean, routeKey: string) {
         if (target) {
           lenisRef.current.scrollTo(target, { offset: -96, immediate: false });
         }
-      } else {
+      } else if (!isFirstPage) {
+        // The first page keeps its position: the visitor may already have scrolled
         lenisRef.current.scrollTo(0, { immediate: true });
       }
     }

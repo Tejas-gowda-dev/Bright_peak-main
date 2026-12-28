@@ -1,33 +1,41 @@
-import { Suspense, lazy } from 'react';
-import type { CapabilityPreview, NavTarget } from '../data/siteData';
+import { Suspense } from 'react';
+import type { NavTarget } from '../data/siteData';
 import type { NavigateOptions } from '../hooks/useRouter';
 import { ImageHeroSection } from '../components/sections/ImageHeroSection';
 import { TrustStripSection } from '../components/sections/TrustStripSection';
+import { lazyWithPreload } from '../utils/lazyWithPreload';
 
-const ServicesSection = lazy(() =>
-  import('../components/sections/ServicesSection').then((m) => ({
-    default: m.ServicesSection,
-  }))
+const ServicesSection = lazyWithPreload(
+  () => import('../components/sections/ServicesSection'),
+  'ServicesSection'
 );
-const ProcessSection = lazy(() =>
-  import('../components/sections/ProcessSection').then((m) => ({ default: m.ProcessSection }))
+const ProcessSection = lazyWithPreload(
+  () => import('../components/sections/ProcessSection'),
+  'ProcessSection'
 );
-const IndustriesSection = lazy(() =>
-  import('../components/sections/IndustriesSection').then((m) => ({
-    default: m.IndustriesSection,
-  }))
+const IndustriesSection = lazyWithPreload(
+  () => import('../components/sections/IndustriesSection'),
+  'IndustriesSection'
 );
-const AboutSection = lazy(() =>
-  import('../components/sections/AboutSection').then((m) => ({ default: m.AboutSection }))
+const AboutSection = lazyWithPreload(
+  () => import('../components/sections/AboutSection'),
+  'AboutSection'
 );
-const FaqSection = lazy(() =>
-  import('../components/sections/FaqSection').then((m) => ({ default: m.FaqSection }))
+const FaqSection = lazyWithPreload(
+  () => import('../components/sections/FaqSection'),
+  'FaqSection'
 );
+
+export function preloadHomeSections(): Promise<unknown> {
+  return Promise.all(
+    [ServicesSection, ProcessSection, IndustriesSection, AboutSection, FaqSection].map((section) =>
+      section.preload()
+    )
+  );
+}
 
 interface HomePageProps {
   onNavigate: (to: NavTarget, options?: NavigateOptions) => void;
-  onSelectPreview: (preview: CapabilityPreview) => void;
-  preselectedIndustry: string;
   reducedMotion: boolean;
 }
 
@@ -40,7 +48,7 @@ export function HomePage({ onNavigate, reducedMotion }: HomePageProps) {
       {/* 3. Trust Strip (4 quick credibility pillars) */}
       <TrustStripSection />
 
-      <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#F4F8FB]" aria-hidden="true" />}>
         {/* 4. Core Services (8 main offers) */}
         <ServicesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
 

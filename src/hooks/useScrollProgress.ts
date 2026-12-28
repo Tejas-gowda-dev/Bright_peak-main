@@ -1,40 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 
-export interface ScrollState {
-  progress: number;
-  scrolled: boolean;
-  showBackToTop: boolean;
-}
-
-export function useScrollProgress(): ScrollState {
-  const [state, setState] = useState<ScrollState>({
-    progress: 0,
-    scrolled: false,
-    showBackToTop: false,
-  });
+/**
+ * Drives the scroll progress bar by writing to the DOM directly, so scrolling does not
+ * re-render the app. Returns whether the back-to-top button should be visible.
+ */
+export function useScrollProgress(barRef: RefObject<HTMLDivElement | null>): boolean {
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
     let rafId = 0;
 
     const update = () => {
       rafId = 0;
-      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const { scrollHeight, clientHeight } = document.documentElement;
+      const scrollY = window.scrollY;
+      const docHeight = scrollHeight - clientHeight;
       const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
 
-      setState((prev) => {
-        const scrolled = scrollY > 36;
-        const showBackToTop = scrollY > 560;
-        if (
-          Math.abs(prev.progress - progress) < 0.002 &&
-          prev.scrolled === scrolled &&
-          prev.showBackToTop === showBackToTop
-        ) {
-          return prev;
-        }
-        return { progress, scrolled, showBackToTop };
-      });
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${progress})`;
+      }
+      setShowBackToTop(scrollY > 560);
     };
 
     const onScroll = () => {
@@ -51,7 +37,7 @@ export function useScrollProgress(): ScrollState {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [barRef]);
 
-  return state;
+  return showBackToTop;
 }

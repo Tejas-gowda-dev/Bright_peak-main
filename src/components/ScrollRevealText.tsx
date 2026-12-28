@@ -31,6 +31,10 @@ export function ScrollRevealText({
   useGSAP(
     () => {
       if (reducedMotion || !containerRef.current) return;
+      // Text already on screen stays visible, so headlines never wait for an animation
+      if (mode === 'reveal' && containerRef.current.getBoundingClientRect().top < window.innerHeight) {
+        return;
+      }
 
       if (mode === 'scrub') {
         gsap.fromTo(
@@ -66,16 +70,15 @@ export function ScrollRevealText({
         });
       }
     },
-    { scope: containerRef, dependencies: [reducedMotion, mode, text] }
+    { scope: containerRef, dependencies: [reducedMotion, mode, text], revertOnUpdate: true }
   );
 
   return (
     <div ref={containerRef} className="scroll-3d-wrap max-w-full">
-      <Tag id={id} className={`break-words ${className}`} aria-label={text}>
+      <Tag id={id} className={`break-words ${className}`}>
         {words.map((word, idx) => (
           <Fragment key={`${word}-${idx}`}>
             <span
-              aria-hidden="true"
               className={`inline-block align-bottom ${
                 mode === 'reveal' ? 'overflow-hidden pb-[0.08em] -mb-[0.08em]' : ''
               }`}

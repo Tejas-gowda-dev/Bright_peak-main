@@ -1,6 +1,6 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import type { CapabilityPreview } from './data/siteData';
-import { useRouter } from './hooks/useRouter';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import type { CapabilityPreview, RoutePath } from './data/siteData';
+import { parsePath, useRouter } from './hooks/useRouter';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useLenis } from './hooks/useLenis';
 import { useScrollProgress } from './hooks/useScrollProgress';
@@ -13,58 +13,70 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTopButton } from './components/BackToTopButton';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { HomePage } from './pages/HomePage';
+import { HomePage, preloadHomeSections } from './pages/HomePage';
+import { lazyWithPreload } from './utils/lazyWithPreload';
 
-const ServicesPage = lazy(() =>
-  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+const ServicesPage = lazyWithPreload(() => import('./pages/ServicesPage'), 'ServicesPage');
+const IndustriesPage = lazyWithPreload(() => import('./pages/IndustriesPage'), 'IndustriesPage');
+const WorkPage = lazyWithPreload(() => import('./pages/WorkPage'), 'WorkPage');
+const AboutPage = lazyWithPreload(() => import('./pages/AboutPage'), 'AboutPage');
+const BookCallPage = lazyWithPreload(() => import('./pages/BookCallPage'), 'BookCallPage');
+const PrivacyPage = lazyWithPreload(() => import('./pages/PrivacyPage'), 'PrivacyPage');
+const NotFound4047 = lazyWithPreload(
+  () => import('./components/blocks/NotFound4047'),
+  'NotFound4047'
 );
-const IndustriesPage = lazy(() =>
-  import('./pages/IndustriesPage').then((m) => ({ default: m.IndustriesPage }))
+const ContactCtaSection = lazyWithPreload(
+  () => import('./components/sections/ContactCtaSection'),
+  'ContactCtaSection'
 );
-const WorkPage = lazy(() =>
-  import('./pages/WorkPage').then((m) => ({ default: m.WorkPage }))
+const CapabilityDrawer = lazyWithPreload(
+  () => import('./components/CapabilityDrawer'),
+  'CapabilityDrawer'
 );
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const BookCallPage = lazy(() =>
-  import('./pages/BookCallPage').then((m) => ({ default: m.BookCallPage }))
-);
-const PrivacyPage = lazy(() =>
-  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
-);
-const NotFound4047 = lazy(() =>
-  import('./components/blocks/NotFound4047').then((m) => ({ default: m.NotFound4047 }))
-);
-const ContactCtaSection = lazy(() =>
-  import('./components/sections/ContactCtaSection').then((m) => ({
-    default: m.ContactCtaSection,
-  }))
-);
-const CapabilityDrawer = lazy(() =>
-  import('./components/CapabilityDrawer').then((m) => ({ default: m.CapabilityDrawer }))
-);
-const CookieSettingsModal = lazy(() =>
-  import('./components/CookieSettingsModal').then((m) => ({
-    default: m.CookieSettingsModal,
-  }))
+const CookieSettingsModal = lazyWithPreload(
+  () => import('./components/CookieSettingsModal'),
+  'CookieSettingsModal'
 );
 
-export default function App() {
+const PAGE_PRELOADERS: Record<RoutePath, () => Promise<unknown>> = {
+  '/': preloadHomeSections,
+  '/services': ServicesPage.preload,
+  '/industries': IndustriesPage.preload,
+  '/work': WorkPage.preload,
+  '/about': AboutPage.preload,
+  '/book-a-call': BookCallPage.preload,
+  '/privacy': PrivacyPage.preload,
+  '/404': NotFound4047.preload,
+};
+
+/** Fetches the code for a page before React attaches to its prerendered HTML */
+export function preloadPage(path: string): Promise<unknown> {
+  return Promise.all([PAGE_PRELOADERS[parsePath(path).route](), ContactCtaSection.preload()]);
+}
+
+interface AppProps {
+  /** Page to start on. Defaults to the address in the browser */
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps) {
   const {
     route,
+    slug,
     attemptedPath,
     preselectedService,
     inquiryFocusNonce,
-    preselectedIndustry,
     navigate,
-  } = useRouter();
+  } = useRouter(initialPath);
   const reducedMotion = useReducedMotion();
-  const { scrollToTop } = useLenis(reducedMotion, route);
-  const { progress, scrolled, showBackToTop } = useScrollProgress();
+  const { scrollToTop } = useLenis(reducedMotion, `${route}/${slug}`);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const showBackToTop = useScrollProgress(progressBarRef);
   const [selectedPreview, setSelectedPreview] = useState<CapabilityPreview | null>(null);
   const [cookiePreferences, setCookiePreferences] = useState<CookiePreferences | null>(null);
   const [cookieModalOpen, setCookieModalOpen] = useState<boolean>(false);
+  const [cookieModalRequested, setCookieModalRequested] = useState<boolean>(false);
 
   // Initialize Google Consent Mode v2 and display compact Cookie prompt after first paint
   useEffect(() => {
@@ -81,18 +93,28 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const handleSaveCookiePreferences = (choices: { analytics: boolean; marketing: boolean }) => {
-    const saved = saveCookiePreferences(choices);
-    setCookiePreferences(saved);
+  const openCookieSettings = () => {
+    setCookieModalRequested(true);
+    setCookieModalOpen(true);
+  };
+
+  const closeCookieSettings = () => {
+    setCookieModalRequested(false);
     setCookieModalOpen(false);
   };
 
+  const handleSaveCookiePreferences = (choices: { analytics: boolean; marketing: boolean }) => {
+    const saved = saveCookiePreferences(choices);
+    setCookiePreferences(saved);
+    closeCookieSettings();
+  };
+
   return (
-    <div className="min-h-screen flex flex-col sage-mint-gradient text-[#011E25]">
+    <div className="min-h-screen flex flex-col sage-mint-gradient text-[#081A33]">
       {/* Accessible Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#02998D] focus:text-white focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#081A33] focus:text-white focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>
@@ -101,18 +123,15 @@ export default function App() {
       <Navbar
         currentRoute={route}
         onNavigate={navigate}
-        scrolled={scrolled}
-        progress={progress}
+        progressBarRef={progressBarRef}
         reducedMotion={reducedMotion}
       />
 
       {/* Active Route View */}
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         {route === '/' && (
           <HomePage
             onNavigate={navigate}
-            onSelectPreview={setSelectedPreview}
-            preselectedIndustry={preselectedIndustry}
             reducedMotion={reducedMotion}
           />
         )}
@@ -120,7 +139,7 @@ export default function App() {
         <Suspense fallback={<div className="min-h-[60vh] sage-mint-gradient" aria-hidden="true" />}>
           {route === '/services' && (
             <ServicesPage
-              initialService={preselectedService}
+              serviceId={slug}
               onNavigate={navigate}
               reducedMotion={reducedMotion}
             />
@@ -128,7 +147,7 @@ export default function App() {
 
           {route === '/industries' && (
             <IndustriesPage
-              initialIndustry={preselectedIndustry}
+              industryId={slug}
               onNavigate={navigate}
               reducedMotion={reducedMotion}
             />
@@ -157,7 +176,7 @@ export default function App() {
           {route === '/privacy' && (
             <PrivacyPage
               cookiePreferences={cookiePreferences}
-              onOpenCookieSettings={() => setCookieModalOpen(true)}
+              onOpenCookieSettings={openCookieSettings}
               onNavigate={navigate}
               reducedMotion={reducedMotion}
             />
@@ -187,7 +206,7 @@ export default function App() {
       <Footer
         onNavigate={navigate}
         onScrollTop={scrollToTop}
-        onOpenCookieSettings={() => setCookieModalOpen(true)}
+        onOpenCookieSettings={openCookieSettings}
         reducedMotion={reducedMotion}
       />
 
@@ -206,10 +225,11 @@ export default function App() {
         <Suspense fallback={null}>
           <CookieSettingsModal
             open={cookieModalOpen}
+            focusOnOpen={cookieModalRequested}
             hasSavedPreference={Boolean(cookiePreferences)}
             savedPreferences={cookiePreferences}
             onSave={handleSaveCookiePreferences}
-            onClose={() => setCookieModalOpen(false)}
+            onClose={closeCookieSettings}
             onNavigate={navigate}
           />
         </Suspense>

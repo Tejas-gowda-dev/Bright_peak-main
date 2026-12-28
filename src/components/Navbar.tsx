@@ -1,10 +1,10 @@
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Layers, Menu, PhoneCall, X } from 'lucide-react';
-import { useGSAP } from '@gsap/react';
-import { gsap, EASE_PEAK } from '../animations/gsapSetup';
+import { GlassButton } from './ui/GlassButton';
 import type { NavTarget, RoutePath } from '../data/siteData';
 import type { NavigateOptions } from '../hooks/useRouter';
+import { internalLink } from '../utils/links';
 
 import {
   LiquidNavbar,
@@ -15,44 +15,43 @@ import {
 interface NavbarProps {
   currentRoute: RoutePath;
   onNavigate: (to: NavTarget, options?: NavigateOptions) => void;
-  scrolled: boolean;
-  progress: number;
+  progressBarRef: RefObject<HTMLDivElement | null>;
   reducedMotion: boolean;
 }
 
 export function Navbar({
   currentRoute,
   onNavigate,
-  progress,
+  progressBarRef,
   reducedMotion,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [overFooter, setOverFooter] = useState(false);
 
-  const headerInnerRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !headerInnerRef.current) return;
-
-      gsap.from(headerInnerRef.current, {
-        y: -18,
-        opacity: 0,
-        duration: 0.65,
-        ease: EASE_PEAK,
-        clearProps: 'transform,opacity',
-      });
-    },
-    { scope: headerInnerRef, dependencies: [reducedMotion] }
-  );
+  // Over the navy footer, use the dark nav style and hide the logo (the footer has its own)
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOverFooter(entry.isIntersecting),
+      { rootMargin: '-5% 0px -94% 0px' }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   // Close mobile/tablet menu on Escape, outside click, or desktop resize
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
     };
 
     const handlePointerDown = (e: MouseEvent) => {
@@ -135,24 +134,10 @@ export function Navbar({
     []
   );
 
-  const bookCallNavItems: LiquidNavItem[] = useMemo(
-    () => [
-      {
-        label: 'Book a Call',
-        href: '/book-a-call',
-        icon: (
-          <PhoneCall
-            className={`w-[14px] h-[14px] sm:w-[16px] sm:h-[16px] lg:w-[17px] lg:h-[17px] ${
-              reducedMotion ? '' : 'icon-ring-motion'
-            }`}
-            strokeWidth={1.8}
-          />
-        ),
-        fx: 'none',
-      },
-    ],
-    [reducedMotion]
-  );
+  const navigateAndCloseMenu = (to: NavTarget, options?: NavigateOptions) => {
+    setMobileMenuOpen(false);
+    onNavigate(to, options);
+  };
 
   const navigateByIndex = (index: number) => {
     switch (index) {
@@ -191,13 +176,6 @@ export function Navbar({
     }, reducedMotion ? 0 : 210);
   };
 
-  const handleBookCallClick = () => {
-    setMobileMenuOpen(false);
-    onNavigate('/book-a-call');
-  };
-
-  const isBookCallActive = currentRoute === '/book-a-call';
-
   return (
     <>
       {/* Subtle Top Viewport Scroll Progress Hairline */}
@@ -206,33 +184,30 @@ export function Navbar({
         className="pointer-events-none fixed top-0 inset-x-0 z-[51] h-[2px] bg-transparent overflow-hidden"
       >
         <div
-          className="h-full bg-[#02998D] origin-left will-change-transform"
-          style={{ transform: `scaleX(${progress})` }}
+          ref={progressBarRef}
+          className="h-full bg-[#00B8A9] origin-left will-change-transform"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
       {/* Persistent Floating Header */}
-      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-2 min-[380px]:px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 text-[#011E25]">
+      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-2 min-[380px]:px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 text-[#081A33]">
         <div
-          ref={headerInnerRef}
           className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-1 min-[380px]:gap-2 sm:gap-4"
         >
           {/* Company Logo (Left) */}
           <div className="pointer-events-auto flex items-center justify-start shrink-0 min-w-0">
             <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                onNavigate('/');
-              }}
+              {...internalLink(navigateAndCloseMenu, '/')}
               aria-label="BrightPeak Home"
-              className="inline-flex items-center py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02998D] rounded-lg"
+              className={`${overFooter ? 'invisible ' : ''}inline-flex items-center py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B8A9] rounded-lg`}
             >
               <img
-                src="/BrightPeak.webp"
-                alt="BrightPeak - Web & Digital Solutions"
-                className="w-[180px] sm:w-[210px] lg:w-[240px] h-auto object-contain"
+                src="/BrightPeak-header.webp"
+                alt=""
+                width={640}
+                height={219}
+                className="w-[136px] min-[360px]:w-[170px] min-[390px]:w-[180px] sm:w-[210px] lg:w-[240px] h-auto object-contain"
                 fetchPriority="high"
               />
             </a>
@@ -246,7 +221,7 @@ export function Navbar({
               currentIndex={activeNavIdx}
               onChange={handleDesktopNavChange}
               orientation="horizontal"
-              tone="light"
+              tone={overFooter ? 'dark' : 'light'}
               compact={false}
               sound={false}
               reducedMotion={reducedMotion}
@@ -257,24 +232,33 @@ export function Navbar({
           {/* Book a Call + Mobile/Tablet Menu */}
           <div
             ref={mobileMenuRef}
+            onBlur={(e) => {
+              // Close once keyboard focus moves past the menu
+              const next = e.relatedTarget;
+              if (next && next.id !== 'main-content' && !e.currentTarget.contains(next)) {
+                setMobileMenuOpen(false);
+              }
+            }}
             className="pointer-events-auto relative flex items-center justify-end gap-1.5 sm:gap-2 shrink-0"
           >
-            <div className="book-call-nav">
-              <LiquidNavbar
-                items={bookCallNavItems}
-                active={0}
-                currentIndex={isBookCallActive ? 0 : -1}
-                onChange={handleBookCallClick}
-                orientation="horizontal"
-                tone="light"
-                compact={false}
-                sound={false}
-                reducedMotion={reducedMotion}
-                ariaLabel="Book a Call"
+            <GlassButton
+              as="a"
+              tone="orange"
+              size="md"
+              {...internalLink(navigateAndCloseMenu, '/book-a-call')}
+              aria-current={currentRoute === '/book-a-call' ? 'page' : undefined}
+              className="max-[389px]:px-3! max-sm:text-xs!"
+            >
+              <PhoneCall
+                className={`w-4 h-4 shrink-0 ${reducedMotion ? '' : 'icon-ring-motion'}`}
+                strokeWidth={1.8}
+                aria-hidden="true"
               />
-            </div>
+              <span>Book a Call</span>
+            </GlassButton>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
@@ -284,7 +268,7 @@ export function Navbar({
                   ? 'Close navigation menu'
                   : 'Open navigation menu'
               }
-              className="lg:hidden relative inline-flex items-center justify-center w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-11 sm:h-11 rounded-full bg-white/18 backdrop-blur-[12px] backdrop-saturate-[1.25] backdrop-brightness-[1.08] text-[#011E25] shadow-[inset_0_1px_1px_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(255,255,255,0.28),0_12px_32px_-14px_rgba(1,30,37,0.42),0_2px_6px_rgba(1,30,37,0.08)] hover:bg-white/30 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]"
+              className="lg:hidden relative inline-flex items-center justify-center w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#081A33] shadow-[inset_0_1px_1px_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(255,255,255,0.28),0_12px_32px_-14px_rgba(8,26,51,0.42),0_2px_6px_rgba(8,26,51,0.08)] hover:bg-[#F4F8FB] transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]"
             >
               {mobileMenuOpen ? (
                 <X className="w-[18px] h-[18px] sm:w-5 sm:h-5" strokeWidth={2} />
@@ -305,7 +289,7 @@ export function Navbar({
                   currentIndex={activeNavIdx}
                   onChange={handleMobileNavChange}
                   orientation="vertical"
-                  tone="light"
+                  tone={overFooter ? 'dark' : 'light'}
                   compact={false}
                   sound={false}
                   reducedMotion={reducedMotion}

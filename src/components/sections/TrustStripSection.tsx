@@ -32,22 +32,22 @@ export function TrustStripSection() {
     <section
       id="trust-pillars"
       aria-label="Why businesses choose Brightpeak"
-      className="bg-[#FFFFFF] text-[#011E25] py-10 sm:py-14"
+      className="bg-[#F4F8FB] text-[#081A33] py-10 sm:py-14"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="rounded-[28px] bg-[#F2F8F6] px-6 py-8 sm:px-10 sm:py-10">
+        <div className="rounded-[28px] bg-[#E6EEF5] px-6 py-8 sm:px-10 sm:py-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             {TRUST_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div key={pillar.title} className="flex flex-col items-start gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#02998D] shrink-0">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#00B8A9] shrink-0">
                     <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
                   </span>
-                  <h2 className="font-[Sora] text-base sm:text-[17px] font-semibold leading-snug text-[#011E25]">
+                  <h2 className="font-display text-base sm:text-[17px] font-bold leading-snug text-[#081A33]">
                     {pillar.title}
                   </h2>
-                  <p className="text-sm leading-[1.65] text-[#526865]">
+                  <p className="text-base leading-[1.6] text-[#334155]">
                     {pillar.description}
                   </p>
                 </div>

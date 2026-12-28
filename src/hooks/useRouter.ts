@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { NavTarget, RoutePath } from '../data/siteData';
+import { findIndustry, findService } from '../data/seoContent';
+import { buildPath } from '../utils/links';
 import { applyRouteSeo } from '../utils/seo';
 import { trackConsentAwarePageView } from '../utils/cookieConsent';
 
-const VALID_ROUTES: RoutePath[] = [
+const STATIC_ROUTES: RoutePath[] = [
   '/',
   '/about',
   '/services',
@@ -11,18 +13,43 @@ const VALID_ROUTES: RoutePath[] = [
   '/work',
   '/book-a-call',
   '/privacy',
-  '/404',
 ];
 const NAVBAR_OFFSET_PX = 96;
 
-function isLegacyContactPath(pathname: string): boolean {
-  return pathname.replace(/\/+$/, '') === '/contact';
+interface PageLocation {
+  route: RoutePath;
+  /** Service or industry id on /services/:id and /industries/:id, otherwise empty */
+  slug: string;
 }
 
-function normalizeRoute(pathname: string): RoutePath {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/contact') return '/book-a-call';
-  return VALID_ROUTES.includes(clean as RoutePath) ? (clean as RoutePath) : '/404';
+export function cleanPath(pathname: string): string {
+  return pathname.replace(/\/+$/, '') || '/';
+}
+
+export function parsePath(pathname: string): PageLocation {
+  const clean = cleanPath(pathname);
+  if (clean === '/contact') return { route: '/book-a-call', slug: '' };
+  if (STATIC_ROUTES.includes(clean as RoutePath)) return { route: clean as RoutePath, slug: '' };
+
+  const [, section, slug, ...rest] = clean.split('/');
+  if (rest.length === 0) {
+    if (section === 'services' && findService(slug)?.id === slug) return { route: '/services', slug };
+    if (section === 'industries' && findIndustry(slug)?.id === slug) return { route: '/industries', slug };
+  }
+  return { route: '/404', slug: '' };
+}
+
+/** Moves old /contact and /services?service=… addresses to their current pages */
+function redirectLegacyUrl(): void {
+  const { pathname, search, hash } = window.location;
+  const clean = cleanPath(pathname);
+  const service = clean === '/services' && findService(new URLSearchParams(search).get('service') ?? '');
+  if (clean === '/contact') window.history.replaceState({}, '', '/book-a-call');
+  else if (service) window.history.replaceState({}, '', `/services/${service.id}${hash}`);
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function scrollToHashElement(hashId: string, smooth: boolean): void {
@@ -30,118 +57,103 @@ function scrollToHashElement(hashId: string, smooth: boolean): void {
   if (!target) return;
   const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET_PX);
   window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+  // Keyboard and screen reader users continue from the section they jumped to
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
 }
 
 export interface NavigateOptions {
+  /** Service id or title. Opens that service page, or preselects it in the inquiry form */
   service?: string;
+  /** Industry id or name. Opens that industry page */
   industry?: string;
   hash?: string;
 }
 
-export interface RouterContextValue {
-  route: RoutePath;
+export interface RouterContextValue extends PageLocation {
   attemptedPath: string;
   preselectedService: string;
   inquiryFocusNonce: number;
-  preselectedIndustry: string;
   navigate: (to: NavTarget, options?: NavigateOptions) => void;
 }
 
-export function useRouter(): RouterContextValue {
-  const [route, setRoute] = useState<RoutePath>(() => normalizeRoute(window.location.pathname));
-  const [attemptedPath, setAttemptedPath] = useState<string>(() => window.location.pathname);
+export function useRouter(initialPath?: string): RouterContextValue {
+  const [attemptedPath, setAttemptedPath] = useState<string>(
+    () => initialPath ?? window.location.pathname
+  );
+  const [{ route, slug }, setPage] = useState<PageLocation>(() => parsePath(attemptedPath));
   const [preselectedService, setPreselectedService] = useState<string>('');
   const [inquiryFocusNonce, setInquiryFocusNonce] = useState<number>(0);
-  const [preselectedIndustry, setPreselectedIndustry] = useState<string>('');
 
-  // Redirect any legacy /contact URL visit cleanly to /book-a-call
-  useEffect(() => {
-    if (isLegacyContactPath(window.location.pathname)) {
-      window.history.replaceState({}, '', '/book-a-call');
-    } else if (window.location.hash === '#quick-inquiry') {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReduced), 120);
-    }
+  const syncFromUrl = useCallback(() => {
+    redirectLegacyUrl();
+    const { pathname } = window.location;
+    setAttemptedPath(pathname);
+    setPage((prev) => {
+      const next = parsePath(pathname);
+      return prev.route === next.route && prev.slug === next.slug ? prev : next;
+    });
   }, []);
 
   useEffect(() => {
-    applyRouteSeo(route);
-    if (route !== '/404') {
-      trackConsentAwarePageView(route, document.title);
+    syncFromUrl();
+    if (window.location.hash === '#quick-inquiry') {
+      window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReducedMotion()), 120);
     }
-  }, [route]);
 
-  useEffect(() => {
     const onPopState = () => {
-      setAttemptedPath(window.location.pathname);
-      setRoute(normalizeRoute(window.location.pathname));
-      const hashId = isLegacyContactPath(window.location.pathname)
-        ? 'quick-inquiry'
-        : window.location.hash.replace(/^#/, '');
-      if (hashId) {
-        window.setTimeout(() => scrollToHashElement(hashId, false), 80);
-      }
+      syncFromUrl();
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (hashId) window.setTimeout(() => scrollToHashElement(hashId, false), 80);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [syncFromUrl]);
+
+  useEffect(() => {
+    applyRouteSeo(route, slug);
+    if (route !== '/404') {
+      trackConsentAwarePageView(slug ? `${route}/${slug}` : route, document.title);
+    }
+  }, [route, slug]);
 
   const navigate = useCallback((to: NavTarget, options?: NavigateOptions) => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (options?.service) {
-      setPreselectedService(options.service);
-    }
-    if (options?.industry) {
-      setPreselectedIndustry(options.industry);
-    }
+    const smooth = !prefersReducedMotion();
+    if (options?.service) setPreselectedService(options.service);
 
     // Smooth-scroll to the inline 3-step WhatsApp quiz on the visitor's current page
     if (to === '#quick-inquiry') {
-      if (options?.service) {
-        setInquiryFocusNonce((n) => n + 1);
-      }
-      const currentClean = normalizeRoute(window.location.pathname);
-      if (currentClean === '/404') {
+      if (options?.service) setInquiryFocusNonce((n) => n + 1);
+      if (parsePath(window.location.pathname).route === '/404') {
         window.history.pushState({}, '', '/#quick-inquiry');
         setAttemptedPath('/');
-        setRoute('/');
-        window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReduced), 140);
+        setPage({ route: '/', slug: '' });
+        window.setTimeout(() => scrollToHashElement('quick-inquiry', smooth), 140);
         return;
       }
-      scrollToHashElement('quick-inquiry', !prefersReduced);
+      scrollToHashElement('quick-inquiry', smooth);
       return;
     }
 
+    const path = buildPath(to, options);
     const cleanHash = options?.hash?.replace(/^#/, '');
-    const targetPath = cleanHash ? `${to}#${cleanHash}` : to;
-    const isSameRoute = window.location.pathname === to;
+    const isSamePath = window.location.pathname === path;
 
-    if (!isSameRoute || window.location.hash !== (cleanHash ? `#${cleanHash}` : '')) {
-      window.history.pushState({}, '', targetPath);
+    if (!isSamePath || window.location.hash !== (cleanHash ? `#${cleanHash}` : '')) {
+      window.history.pushState({}, '', cleanHash ? `${path}#${cleanHash}` : path);
     }
 
-    setAttemptedPath(to);
-    setRoute(to);
+    setAttemptedPath(path);
+    setPage(parsePath(path));
 
     if (cleanHash) {
-      window.setTimeout(
-        () => scrollToHashElement(cleanHash, !prefersReduced),
-        isSameRoute ? 20 : 120
-      );
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.setTimeout(() => scrollToHashElement(cleanHash, smooth), isSamePath ? 20 : 120);
+      return;
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    // Start keyboard and screen reader users at the top of the new page
+    document.getElementById('main-content')?.focus({ preventScroll: true });
   }, []);
 
-  return {
-    route,
-    attemptedPath,
-    preselectedService,
-    inquiryFocusNonce,
-    preselectedIndustry,
-    navigate,
-  };
+  return { route, slug, attemptedPath, preselectedService, inquiryFocusNonce, navigate };
 }

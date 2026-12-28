@@ -12,6 +12,7 @@ import {
   type NavTarget,
 } from '../../data/siteData';
 import type { NavigateOptions } from '../../hooks/useRouter';
+import { internalLink } from '../../utils/links';
 import { GlassButton } from '../ui/GlassButton';
 import { cn } from '../../lib/utils';
 
@@ -36,17 +37,17 @@ const QUICK_LINKS: { label: string; route: NavTarget; options?: NavigateOptions 
   {
     label: 'Website Design & Development',
     route: '/services',
-    options: { service: 'Website Design & Development' },
+    options: { service: 'web-design-development' },
   },
   {
     label: 'Search Engine Optimization (SEO)',
     route: '/services',
-    options: { service: 'Search Engine Optimization (SEO)' },
+    options: { service: 'seo' },
   },
   {
     label: 'Google Ads & Meta Ads',
     route: '/services',
-    options: { service: 'Google Ads & Meta Ads' },
+    options: { service: 'google-meta-ads' },
   },
   { label: 'Book a Call', route: '/book-a-call' },
 ];
@@ -64,7 +65,7 @@ const CORE_PAGES: SearchIndexEntry[] = [
     id: 'page-services',
     label: 'Services — Websites, SEO, Google & Meta Ads, Hosting & Support',
     category: 'Page',
-    description: 'Clear breakdown of our four core services built to bring enquiries, calls, and bookings.',
+    description: 'Clear breakdown of all eight services, built to bring enquiries, calls, and bookings.',
     route: '/services',
     keywords:
       'services website design development search engine optimization seo google ads meta ads domain hosting digital support',
@@ -73,7 +74,7 @@ const CORE_PAGES: SearchIndexEntry[] = [
     id: 'page-industries',
     label: 'Industries We Serve',
     category: 'Page',
-    description: 'Tailored websites, local SEO, and paid ads across eight core business industries.',
+    description: 'Tailored websites, local SEO, and paid ads across 14 industries.',
     route: '/industries',
     keywords: 'industries corporate real estate sports healthcare food education ecommerce beauty salons',
   },
@@ -81,7 +82,7 @@ const CORE_PAGES: SearchIndexEntry[] = [
     id: 'page-about',
     label: 'About BrightPeak',
     category: 'Page',
-    description: 'Our four-stage workflow, operating principles, and full client ownership approach.',
+    description: 'How we work, our operating principles, and full client ownership approach.',
     route: '/about',
     keywords: 'about studio philosophy principles process team ownership',
   },
@@ -196,26 +197,26 @@ export function NotFound4047({
   return (
     <section
       aria-labelledby="not-found-heading"
-      className="relative min-h-[calc(100dvh-88px)] pt-[116px] pb-20 sm:pb-28 sage-mint-gradient text-[#011E25] overflow-hidden flex items-center justify-center"
+      className="relative min-h-[calc(100dvh-88px)] pt-[116px] pb-20 sm:pb-28 sage-mint-gradient text-[#081A33] overflow-hidden flex items-center justify-center"
     >
       <div className="relative z-10 w-full max-w-[660px] mx-auto px-5 sm:px-8 text-center">
         <p
           aria-hidden="true"
-          className="font-[Sora] text-[4.75rem] sm:text-[6.5rem] font-bold leading-none text-[#02998D] select-none"
+          className="font-display text-[4.75rem] sm:text-[6.5rem] font-extrabold leading-none text-[#081A33] select-none"
         >
           404
         </p>
 
         <h1
           id="not-found-heading"
-          className="mt-4 font-[Sora] text-2xl sm:text-4xl font-semibold leading-[1.14] text-[#011E25]"
+          className="mt-4 font-display text-2xl sm:text-4xl font-extrabold leading-[1.14] text-[#081A33]"
         >
           This page drifted off our radar
         </h1>
 
-        <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-[#607471] max-w-lg mx-auto">
+        <p className="mt-3.5 text-base leading-[1.6] text-[#334155] max-w-lg mx-auto">
           We couldn&apos;t locate{' '}
-          <code className="px-2 py-0.5 rounded bg-white border border-[#DCE8E4] text-[13px] text-[#02998D] break-all">
+          <code className="font-sans px-2 py-0.5 rounded bg-white border border-[#D5E0EA] text-[13px] text-[#00B8A9] break-all">
             {displayPath}
           </code>
           . Search BrightPeak below to jump straight to any service, industry, or page.
@@ -226,15 +227,20 @@ export function NotFound4047({
           <label htmlFor="radar-404-search" className="sr-only">
             Search BrightPeak pages, services, and industries
           </label>
-          <div className="relative flex items-center rounded-2xl bg-white border border-[#DCE8E4] focus-within:border-[#02998D] focus-within:ring-2 focus-within:ring-[#02998D]/20 shadow-[0_14px_36px_rgba(1,30,37,0.06)] transition-all">
+          <div className="relative flex items-center rounded-2xl bg-white border border-[#D5E0EA] focus-within:border-[#00B8A9] focus-within:ring-2 focus-within:ring-[#00B8A9]/20 shadow-[0_14px_36px_rgba(8,26,51,0.06)] transition-all">
             <Search
-              className="w-5 h-5 text-[#02998D] ml-4 shrink-0"
+              className="w-5 h-5 text-[#00B8A9] ml-4 shrink-0"
               aria-hidden="true"
             />
             <input
               ref={inputRef}
               id="radar-404-search"
               type="search"
+              role="combobox"
+              aria-expanded={results.length > 0}
+              aria-controls="site-search-results"
+              aria-autocomplete="list"
+              aria-activedescendant={results.length > 0 ? `result-${results[activeIndex]?.id}` : undefined}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -243,7 +249,7 @@ export function NotFound4047({
               onKeyDown={handleKeyDown}
               placeholder="Search websites, SEO, Google Ads, hosting, or industries..."
               autoComplete="off"
-              className="w-full min-h-[54px] bg-transparent px-3.5 py-3 text-[15px] text-[#011E25] placeholder:text-[#607471] focus:outline-none"
+              className="w-full min-h-[54px] bg-transparent px-3.5 py-3 text-base text-[#081A33] placeholder:text-[#334155] focus:outline-none"
             />
             {query && (
               <button
@@ -254,7 +260,7 @@ export function NotFound4047({
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search query"
-                className="mr-3 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#607471] hover:text-[#011E25] hover:bg-[#F2F8F6] transition-colors cursor-pointer shrink-0"
+                className="mr-3 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#334155] hover:text-[#081A33] hover:bg-[#F4F8FB] transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -264,50 +270,49 @@ export function NotFound4047({
           {/* Live Search Results Panel */}
           {query.trim().length > 0 && (
             <div
-              role="listbox"
-              aria-label="Search results"
-              className="mt-2.5 rounded-2xl bg-white border border-[#DCE8E4] shadow-[0_20px_50px_rgba(1,30,37,0.08)] overflow-hidden"
+              className="mt-2.5 rounded-2xl bg-white border border-[#D5E0EA] shadow-[0_20px_50px_rgba(8,26,51,0.08)] overflow-hidden"
             >
               {results.length > 0 ? (
-                <ul className="divide-y divide-[#DCE8E4]">
+                <ul id="site-search-results" role="listbox" aria-label="Search results">
                   {results.map((item, idx) => {
                     const selected = idx === activeIndex;
                     return (
-                      <li key={item.id} role="option" aria-selected={selected}>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate(item.route, item.options)}
-                          onMouseEnter={() => setActiveIndex(idx)}
-                          className={cn(
-                            'w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 transition-colors cursor-pointer',
-                            selected ? 'bg-[#F2F8F6]' : 'hover:bg-[#F2F8F6]'
-                          )}
-                        >
+                      <li
+                        key={item.id}
+                        id={`result-${item.id}`}
+                        role="option"
+                        aria-selected={selected}
+                        onClick={() => onNavigate(item.route, item.options)}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        className={cn(
+                          'w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 transition-colors cursor-pointer',
+                          selected ? 'bg-[#E6EEF5]' : 'hover:bg-[#F4F8FB]'
+                        )}
+                      >
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="font-[Sora] text-sm font-semibold text-[#011E25] truncate">
+                              <span className="text-sm font-semibold text-[#081A33] truncate">
                                 {item.label}
                               </span>
-                              <span className="text-[11px] font-medium text-[#02998D] shrink-0">
+                              <span className="text-[11px] font-medium text-[#00B8A9] shrink-0">
                                 {item.category}
                               </span>
                             </div>
-                            <p className="mt-1 text-xs text-[#607471] line-clamp-1">
+                            <p className="mt-1 text-xs text-[#334155] line-clamp-1">
                               {item.description}
                             </p>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#02998D] shrink-0" />
-                        </button>
+                          <ArrowUpRight className="w-4 h-4 text-[#00B8A9] shrink-0" />
                       </li>
                     );
                   })}
                 </ul>
               ) : (
-                <div className="px-5 py-6 text-center">
-                  <p className="font-[Sora] text-sm font-medium text-[#011E25]">
+                <div role="status" className="px-5 py-6 text-center">
+                  <p className="text-sm font-medium text-[#081A33]">
                     No matching results for &ldquo;{query.trim()}&rdquo;
                   </p>
-                  <p className="mt-1 text-xs text-[#607471]">
+                  <p className="mt-1 text-xs text-[#334155]">
                     Try searching for &ldquo;Website&rdquo;, &ldquo;SEO&rdquo;, &ldquo;Google
                     Ads&rdquo;, &ldquo;Hosting&rdquo;, or &ldquo;Industries&rdquo;.
                   </p>
@@ -320,26 +325,25 @@ export function NotFound4047({
         {/* Quick Destination Links */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           {QUICK_LINKS.map((item) => (
-            <button
+            <a
               key={item.label}
-              type="button"
-              onClick={() => onNavigate(item.route, item.options)}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-white border border-[#DCE8E4] hover:border-[#02998D] text-xs font-medium text-[#011E25] hover:text-[#02998D] transition-colors cursor-pointer"
+              {...internalLink(onNavigate, item.route, item.options)}
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-lg bg-white border border-[#D5E0EA] hover:border-[#00B8A9] text-xs font-medium text-[#081A33] hover:text-[#00B8A9] transition-colors cursor-pointer"
             >
               {item.label}
-            </button>
+            </a>
           ))}
         </div>
 
         {/* Primary Recovery Actions */}
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <GlassButton tone="teal" onClick={() => onNavigate('/')}>
+          <GlassButton as="a" tone="dark" {...internalLink(onNavigate, '/')}>
             <span>Return to Homepage</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/glass:translate-x-0.5" />
           </GlassButton>
 
           <GlassButton tone="light" onClick={handleGoBack}>
-            <ArrowLeft className="w-4 h-4 text-[#02998D]" />
+            <ArrowLeft className="w-4 h-4 text-[#00B8A9]" />
             <span>Go Back</span>
           </GlassButton>
         </div>

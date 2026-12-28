@@ -1,324 +1,369 @@
+import { BRAND, FAQS, INDUSTRIES, SERVICES, type FaqItem, type RoutePath } from '../data/siteData';
 import {
-  BRAND,
-  FAQS,
-  INDUSTRIES,
-  PROCESS_PHASES,
-  SERVICES,
-  type RoutePath,
-} from '../data/siteData';
+  findIndustry,
+  findService,
+  getIndustryHeading,
+  getIndustrySeo,
+  getServiceFaqs,
+  getServiceSeo,
+} from '../data/seoContent';
+import { SERVICE_DEEP_DIVES } from '../data/serviceDetails';
 
 // Fixed so www, http and preview copies all point Google at the one real address
-const SITE_URL = 'https://brightpeak.co.in';
+export const SITE_URL = 'https://brightpeak.co.in';
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+const ORG_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const INDEXABLE = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
-export interface RouteSeoMeta {
+interface RouteMeta {
   title: string;
   description: string;
-  path: RoutePath;
-  breadcrumbLabel: string;
-  ogType: 'website' | 'article';
+  label: string;
 }
 
-export const ROUTE_SEO: Record<RoutePath, RouteSeoMeta> = {
+const ROUTE_META: Record<RoutePath, RouteMeta> = {
   '/': {
-    title: 'BrightPeak – Web Development & Digital Growth Agency',
+    title: 'Website Design, SEO & Ads Agency in Bengaluru | BrightPeak',
     description:
-      'BrightPeak builds fast mobile-first websites, technical and local SEO, Google and Meta ad campaigns, and reliable domain, hosting, and ongoing digital support.',
-    path: '/',
-    breadcrumbLabel: 'Home',
-    ogType: 'website',
+      'BrightPeak is a Bengaluru web design and digital marketing agency building fast mobile-first websites, SEO, Google and Meta ads, hosting and support.',
+    label: 'Home',
   },
   '/about': {
-    title: 'About BrightPeak – Honest Web Design & Digital Growth Partner',
+    title: 'About BrightPeak | Web & Digital Agency in Bengaluru',
     description:
-      'Learn how BrightPeak works with businesses in plain language to build fast websites, improve Google rankings, manage paid ads, and provide ongoing digital support with full client ownership.',
-    path: '/about',
-    breadcrumbLabel: 'About',
-    ogType: 'website',
+      'BrightPeak is one accountable partner for your website, Google rankings, ads and hosting. Plain language, and full client ownership of every asset.',
+    label: 'About',
   },
   '/services': {
-    title: 'Services – Websites, Redesign, E-Commerce, SEO, Ads & Support | BrightPeak',
+    title: 'Web Design, SEO & Digital Marketing Services | BrightPeak',
     description:
-      'Explore BrightPeak services: Website Design & Development, Website Redesign, E-Commerce Solutions, Website Maintenance, SEO, Google & Meta Ads, Domain & Hosting Support, and WhatsApp Business & Lead Routing Setup.',
-    path: '/services',
-    breadcrumbLabel: 'Services',
-    ogType: 'website',
+      'Eight services from one Bengaluru team: websites, redesigns, online stores, maintenance, SEO, Google and Meta ads, hosting, and WhatsApp lead setup.',
+    label: 'Services',
   },
   '/industries': {
-    title: 'Industries We Serve – Tailored Websites & Digital Growth for 14 Core Industries',
+    title: 'Websites & Digital Marketing by Industry | BrightPeak',
     description:
-      'Explore how BrightPeak builds high-converting websites, local SEO, and Google/Meta ad systems across 14 industries including Corporate, Real Estate, Sports, Healthcare, Food, Education, E-Commerce, Beauty, Travel, Automotive, Events, Gym & Fitness, Shops & Local Businesses, and Portfolio & Personal Brand.',
-    path: '/industries',
-    breadcrumbLabel: 'Industries',
-    ogType: 'website',
+      'See how BrightPeak plans websites, local SEO and ads for 14 industries, from healthcare and real estate to restaurants, education, retail and fitness.',
+    label: 'Industries',
   },
   '/work': {
-    title: 'Capability Previews – BrightPeak Digital Work & Blueprints',
+    title: 'Capability Previews: Websites, SEO & Ads | BrightPeak',
     description:
-      'Preview how BrightPeak designs websites, online stores, SEO foundations, ad campaigns, and hosting architectures across fourteen core industries.',
-    path: '/work',
-    breadcrumbLabel: 'Capability Previews',
-    ogType: 'website',
+      'Preview the scope, deliverables and tools behind BrightPeak websites, design systems, online stores, SEO foundations and ad campaigns.',
+    label: 'Work',
   },
   '/book-a-call': {
-    title: 'Book a Strategy Call | BrightPeak',
+    title: 'Book a Free 20-Minute Strategy Call | BrightPeak',
     description:
-      'Reserve a free 20-minute strategy call or start a 20-second WhatsApp conversation with BrightPeak about your website, SEO, Google and Meta ads, or hosting.',
-    path: '/book-a-call',
-    breadcrumbLabel: 'Book a Call',
-    ogType: 'website',
+      'Book a free 20-minute call or start a WhatsApp chat with BrightPeak about your website, SEO, Google and Meta ads, or hosting. No sales pressure.',
+    label: 'Book a Call',
   },
   '/privacy': {
     title: 'Privacy & Cookie Policy | BrightPeak',
     description:
-      'Learn how BrightPeak handles inquiry data, Google Consent Mode v2, essential cookies, and optional analytics or marketing preferences.',
-    path: '/privacy',
-    breadcrumbLabel: 'Privacy Policy',
-    ogType: 'website',
+      'How BrightPeak handles inquiry data, essential cookies, and optional analytics or marketing preferences, and how to change your choices.',
+    label: 'Privacy Policy',
   },
   '/404': {
-    title: '404 – Page Not Found | BrightPeak',
-    description:
-      'This page could not be found on BrightPeak. Use our inline search to jump directly to services, industries, or contact.',
-    path: '/404',
-    breadcrumbLabel: '404 Not Found',
-    ogType: 'website',
+    title: 'Page Not Found | BrightPeak',
+    description: 'This page could not be found. Search BrightPeak services, industries and contact options.',
+    label: 'Page Not Found',
   },
 };
 
-function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
-  let tag = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attr, key);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
+export interface PageSeo {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  robots: string;
+  jsonLd: Record<string, unknown>;
 }
 
-function buildRouteJsonLd(route: RoutePath, origin: string, canonicalUrl: string, meta: RouteSeoMeta) {
-  const orgId = `${origin}/#organization`;
-  const websiteId = `${origin}/#website`;
-  const pageId = `${canonicalUrl}#webpage`;
+const abs = (path: string) => (/^https?:/.test(path) ? path : `${SITE_URL}${path}`);
 
-  const breadcrumbs =
-    route === '/'
-      ? [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${origin}/`,
-          },
-        ]
-      : [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${origin}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: meta.breadcrumbLabel,
-            item: canonicalUrl,
-          },
-        ];
-
-  const graph: Record<string, unknown>[] = [
-    {
-      '@type': ['Organization', 'ProfessionalService'],
-      '@id': orgId,
-      name: BRAND.fullTitle,
-      alternateName: BRAND.name,
-      slogan: BRAND.tagline,
-      url: `${origin}/`,
-      email: BRAND.email,
-      telephone: BRAND.phoneDisplay,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar',
-        addressLocality: 'Bengaluru',
-        addressRegion: 'Karnataka',
-        postalCode: '560086',
-        addressCountry: 'IN',
-      },
-      logo: `${origin}/logo.png`,
-      image: OG_IMAGE_URL,
-      description:
-        'Web development and digital growth agency helping businesses grow online with Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.',
-      knowsAbout: [
-        'Website Design & Development',
-        'Website Redesign',
-        'E-Commerce Solutions',
-        'Website Maintenance',
-        'Search Engine Optimization (SEO)',
-        'Google Ads & Meta Ads (Performance Marketing)',
-        'Domain, Hosting & Ongoing Digital Support',
-        'WhatsApp Business & Lead Routing Setup',
-      ],
-      serviceType: SERVICES.map((s) => s.title),
-      areaServed: 'Worldwide',
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'BrightPeak Web & Digital Growth Services',
-        itemListElement: SERVICES.map((service, idx) => ({
-          '@type': 'Offer',
-          position: idx + 1,
-          itemOffered: {
-            '@type': 'Service',
-            name: service.title,
-            description: service.summary,
-            serviceType: service.engagementFormat,
-          },
-        })),
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        email: BRAND.email,
-        availableLanguage: ['English'],
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      name: BRAND.name,
-      alternateName: BRAND.fullTitle,
-      url: `${origin}/`,
-      publisher: { '@id': orgId },
-      inLanguage: 'en',
-    },
-    {
-      '@type': 'WebPage',
-      '@id': pageId,
-      url: canonicalUrl,
-      name: meta.title,
-      description: meta.description,
-      isPartOf: { '@id': websiteId },
-      about: { '@id': orgId },
-      inLanguage: 'en',
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: OG_IMAGE_URL,
-      },
-      speakable: {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['h1', 'h2', '[data-aeo-answer]'],
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs,
-    },
+/** Every indexable path. The build turns each into an HTML file and a sitemap entry. */
+export function getIndexablePaths(): string[] {
+  return [
+    '/',
+    '/services',
+    ...SERVICES.map((s) => `/services/${s.id}`),
+    '/industries',
+    ...INDUSTRIES.map((i) => `/industries/${i.id}`),
+    '/work',
+    '/about',
+    '/book-a-call',
+    '/privacy',
   ];
+}
 
-  // AEO: Full FAQPage schema on Home
-  if (route === '/') {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${canonicalUrl}#faq`,
-      mainEntity: FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
+function organizationNode() {
+  const env = import.meta.env;
+  const profiles = [env.VITE_INSTAGRAM_URL, env.VITE_FACEBOOK_URL, env.VITE_LINKEDIN_URL].filter(Boolean);
+  return {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': ORG_ID,
+    name: BRAND.name,
+    alternateName: BRAND.fullTitle,
+    slogan: BRAND.tagline,
+    description:
+      'Web design and digital marketing agency in Bengaluru, India, offering websites, online stores, SEO, Google and Meta ads, hosting and ongoing support.',
+    url: `${SITE_URL}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png`, width: 1200, height: 320 },
+    image: OG_IMAGE_URL,
+    email: BRAND.email,
+    telephone: BRAND.phoneHref.replace('tel:', ''),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar',
+      addressLocality: 'Bengaluru',
+      addressRegion: 'Karnataka',
+      postalCode: '560086',
+      addressCountry: 'IN',
+    },
+    areaServed: 'Worldwide',
+    knowsAbout: SERVICES.map((s) => s.title),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: BRAND.phoneHref.replace('tel:', ''),
+      email: BRAND.email,
+      availableLanguage: ['English'],
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'BrightPeak services',
+      itemListElement: SERVICES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${SITE_URL}/services/${s.id}#service`,
+          name: s.title,
+          url: `${SITE_URL}/services/${s.id}`,
         },
       })),
-    });
-  }
-
-  // AEO: HowTo schema representing BrightPeak's 5-step web development process
-  if (route === '/' || route === '/services' || route === '/about') {
-    graph.push({
-      '@type': 'HowTo',
-      name: 'Our 5-Step Web Development Process',
-      description:
-        'BrightPeak’s 5-step process—Meet & Plan, Design, Development, Pre-Launch, and Launch with ongoing support.',
-      step: PROCESS_PHASES.map((phase, idx) => ({
-        '@type': 'HowToStep',
-        position: idx + 1,
-        name: phase.title,
-        text: `${phase.summary} Key outputs: ${phase.outputs.join(', ')}.`,
-      })),
-    });
-  }
-
-  // GEO / AEO: ItemList of Industries on Homepage
-  if (route === '/') {
-    graph.push({
-      '@type': 'ItemList',
-      name: 'Industries Served by BrightPeak',
-      itemListElement: INDUSTRIES.map((industry, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: industry.name,
-        description: industry.headline,
-      })),
-    });
-  }
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': graph,
+    },
+    ...(profiles.length ? { sameAs: profiles } : {}),
   };
 }
 
-function upsertRouteJsonLd(schema: Record<string, unknown>): void {
-  const id = 'brightpeak-route-jsonld';
-  let script = document.getElementById(id) as HTMLScriptElement | null;
+function faqNode(url: string, faqs: FaqItem[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
+}
+
+function linkListNode(name: string, items: { name: string; path: string }[]) {
+  return {
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      url: abs(item.path),
+    })),
+  };
+}
+
+export function getPageSeo(route: RoutePath, slug = ''): PageSeo {
+  const service = route === '/services' ? findService(slug) : undefined;
+  const industry = route === '/industries' ? findIndustry(slug) : undefined;
+  const child = service ?? industry;
+  const base = ROUTE_META[route];
+  const { title, description } = service
+    ? getServiceSeo(service)
+    : industry
+      ? getIndustrySeo(industry)
+      : base;
+  const canonicalUrl = abs(child ? `${route}/${child.id}` : route);
+  const image = child?.image ? abs(child.image) : OG_IMAGE_URL;
+
+  const crumbs = [{ name: 'Home', url: `${SITE_URL}/` }];
+  if (route !== '/') crumbs.push({ name: base.label, url: abs(route) });
+  if (service) crumbs.push({ name: service.title, url: canonicalUrl });
+  if (industry) crumbs.push({ name: industry.name.trim(), url: canonicalUrl });
+
+  const graph: Record<string, unknown>[] = [
+    organizationNode(),
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: BRAND.name,
+      alternateName: BRAND.fullTitle,
+      url: `${SITE_URL}/`,
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en',
+    },
+  ];
+
+  if (route !== '/404') {
+    graph.push({
+      '@type': route === '/about' ? 'AboutPage' : route === '/book-a-call' ? 'ContactPage' : 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': child ? `${canonicalUrl}#service` : ORG_ID },
+      primaryImageOfPage: { '@type': 'ImageObject', url: image },
+      inLanguage: 'en',
+    });
+  }
+
+  if (route !== '/' && route !== '/404') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: crumb.name,
+        item: crumb.url,
+      })),
+    });
+  }
+
+  if (route === '/') graph.push(faqNode(canonicalUrl, FAQS));
+
+  if (service) {
+    graph.push(
+      {
+        '@type': 'Service',
+        '@id': `${canonicalUrl}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.description,
+        url: canonicalUrl,
+        image,
+        provider: { '@id': ORG_ID },
+        areaServed: 'Worldwide',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${service.title} scope`,
+          itemListElement: SERVICE_DEEP_DIVES[service.id].offerings.map((o) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: o.title, description: o.description },
+          })),
+        },
+      },
+      faqNode(canonicalUrl, getServiceFaqs(service))
+    );
+  } else if (route === '/services') {
+    graph.push(
+      linkListNode('BrightPeak services', SERVICES.map((s) => ({ name: s.title, path: `/services/${s.id}` })))
+    );
+  }
+
+  if (industry) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: getIndustryHeading(industry),
+      serviceType: 'Website design and digital marketing',
+      description: industry.solution,
+      url: canonicalUrl,
+      image,
+      provider: { '@id': ORG_ID },
+      areaServed: 'Worldwide',
+      audience: { '@type': 'BusinessAudience', audienceType: industry.covers ?? industry.overview },
+    });
+  } else if (route === '/industries') {
+    graph.push(
+      linkListNode(
+        'Industries BrightPeak serves',
+        INDUSTRIES.map((i) => ({ name: i.name.trim(), path: `/industries/${i.id}` }))
+      )
+    );
+  }
+
+  return {
+    title,
+    description,
+    canonicalUrl,
+    robots: route === '/404' ? 'noindex, follow' : INDEXABLE,
+    jsonLd: { '@context': 'https://schema.org', '@graph': graph },
+  };
+}
+
+type MetaTag = ['name' | 'property', string, string];
+
+function metaTags(seo: PageSeo): MetaTag[] {
+  return [
+    ['name', 'description', seo.description],
+    ['name', 'robots', seo.robots],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', BRAND.name],
+    ['property', 'og:locale', 'en_IN'],
+    ['property', 'og:title', seo.title],
+    ['property', 'og:description', seo.description],
+    ['property', 'og:url', seo.canonicalUrl],
+    ['property', 'og:image', OG_IMAGE_URL],
+    ['property', 'og:image:type', 'image/png'],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', `${BRAND.fullTitle} logo`],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', seo.title],
+    ['name', 'twitter:description', seo.description],
+    ['name', 'twitter:image', OG_IMAGE_URL],
+  ];
+}
+
+const JSON_LD_ID = 'brightpeak-route-jsonld';
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const serializeJsonLd = (seo: PageSeo) => JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
+
+/** Head tags as HTML, for the pages written at build time */
+export function renderHeadHtml(route: RoutePath, slug?: string): string {
+  const seo = getPageSeo(route, slug);
+  return [
+    `<title>${escapeHtml(seo.title)}</title>`,
+    ...metaTags(seo).map(([attr, key, value]) => `<meta ${attr}="${key}" content="${escapeHtml(value)}" />`),
+    ...(route === '/404' ? [] : [`<link rel="canonical" href="${seo.canonicalUrl}" />`]),
+    `<script id="${JSON_LD_ID}" type="application/ld+json">${serializeJsonLd(seo)}</script>`,
+  ].join('\n    ');
+}
+
+/** Head tags updated in place, for navigation inside the running app */
+export function applyRouteSeo(route: RoutePath, slug?: string): void {
+  const seo = getPageSeo(route, slug);
+  document.title = seo.title;
+
+  for (const [attr, key, value] of metaTags(seo)) {
+    let tag = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+    if (!tag) {
+      tag = document.createElement('meta');
+      tag.setAttribute(attr, key);
+      document.head.appendChild(tag);
+    }
+    tag.content = value;
+  }
+
+  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (route === '/404') {
+    canonical?.remove();
+  } else {
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = seo.canonicalUrl;
+  }
+
+  let script = document.getElementById(JSON_LD_ID) as HTMLScriptElement | null;
   if (!script) {
     script = document.createElement('script');
-    script.id = id;
+    script.id = JSON_LD_ID;
     script.type = 'application/ld+json';
     document.head.appendChild(script);
   }
-  script.textContent = JSON.stringify(schema);
-}
-
-export function applyRouteSeo(route: RoutePath): void {
-  const meta = ROUTE_SEO[route] ?? ROUTE_SEO['/'];
-  const origin = SITE_URL;
-  const canonicalUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
-
-  document.title = meta.title;
-
-  // Standard SEO (noindex on 404 to prevent soft-404 indexing)
-  upsertMeta('name', 'description', meta.description);
-  upsertMeta(
-    'name',
-    'robots',
-    route === '/404'
-      ? 'noindex, follow'
-      : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
-  );
-
-  // OpenGraph Social Cards
-  upsertMeta('property', 'og:type', meta.ogType);
-  upsertMeta('property', 'og:site_name', BRAND.name);
-  upsertMeta('property', 'og:title', meta.title);
-  upsertMeta('property', 'og:description', meta.description);
-  upsertMeta('property', 'og:url', canonicalUrl);
-  upsertMeta('property', 'og:image', OG_IMAGE_URL);
-  upsertMeta('property', 'og:image:alt', 'BrightPeak – Web & Digital Solutions logo');
-
-  // Twitter / X Cards
-  upsertMeta('name', 'twitter:card', 'summary_large_image');
-  upsertMeta('name', 'twitter:title', meta.title);
-  upsertMeta('name', 'twitter:description', meta.description);
-  upsertMeta('name', 'twitter:image', OG_IMAGE_URL);
-
-  // Canonical URL
-  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    document.head.appendChild(canonical);
-  }
-  canonical.href = canonicalUrl;
-
-  // Dynamic AEO & GEO Schema.org Graph
-  upsertRouteJsonLd(buildRouteJsonLd(route, origin, canonicalUrl, meta));
+  script.textContent = serializeJsonLd(seo);
 }

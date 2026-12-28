@@ -1,15 +1,46 @@
-# BrightPeak – Web Development & Digital Growth Agency
+# BrightPeak – Web & Digital Solutions
 
-> Strategy. Systems. Growth. Fast mobile-first websites, technical and local SEO, Google and Meta Ads, and complete domain, hosting, and ongoing digital support with 100% client ownership.
+> BrightPeak is a web design and digital marketing agency in Bengaluru, India. It builds mobile-first websites and online stores, runs SEO and Google and Meta ad campaigns, and manages domains, hosting and ongoing support. Clients own their domain, website files and ad accounts.
 
-## Primary Pages
-- [Home](https://brightpeak.co.in/): Overview of BrightPeak services, delivery workflow, and industries served.
-- [Services](https://brightpeak.co.in/services): Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support.
-- [Industries](https://brightpeak.co.in/industries): Tailored web and growth solutions across 8 core industries.
-- [About](https://brightpeak.co.in/about): Honest, problem-first digital growth partnership with full client ownership.
-- [Resources](https://brightpeak.co.in/insights): Practical playbooks on websites, SEO, paid ads, and ongoing support.
-- [Book a Call](https://brightpeak.co.in/book-a-call): Direct strategy call and 20-second WhatsApp conversation.
+## Main pages
+- [Home](https://brightpeak.co.in/): Services, process, industries and common questions
+- [Services](https://brightpeak.co.in/services): All 8 services
+- [Industries](https://brightpeak.co.in/industries): How the work is adapted for 14 industries
+- [Work](https://brightpeak.co.in/work): Capability previews (illustrations of scope, not client case studies)
+- [About](https://brightpeak.co.in/about): How BrightPeak works
+- [Book a call](https://brightpeak.co.in/book-a-call): Free 20-minute strategy call
+- [Privacy](https://brightpeak.co.in/privacy): Data and cookie policy
 
-## Discovery & Contact
-- ARD Manifest: https://brightpeak.co.in/.well-known/ard.json
+## Services
+- [Website Design & Development](https://brightpeak.co.in/services/web-design-development): Tailored business websites engineered from scratch with crisp UI/UX, fast mobile loading, and simple inquiry paths that turn browsers into real customers.
+- [Website Redesign](https://brightpeak.co.in/services/website-redesign): Visual modernization, mobile UX fixes, speed optimization, and clearer messaging while preserving your existing Google rankings and customer URLs.
+- [E-Commerce Solutions](https://brightpeak.co.in/services/ecommerce-solutions): Conversion-focused storefronts with fast product browsing, secure UPI and card checkout, order tracking, and simple inventory control.
+- [Website Maintenance](https://brightpeak.co.in/services/website-maintenance): Routine security patches, regular backups, uptime checks, broken-link fixes, and quick content updates handled proactively by one reliable team.
+- [Search Engine Optimization (SEO)](https://brightpeak.co.in/services/seo): Technical SEO, on-page keyword optimization, Google Business Profile tuning, and Local Map Pack visibility built for steady organic inquiries.
+- [Google Ads & Meta Ads(https://brightpeak.co.in/services/google-meta-ads): High-intent Google Search ads and scroll-stopping Instagram & Facebook campaigns tracked end-to-end to real inquiries and return on spend.
+- [Domain, Hosting & Ongoing Digital Support](https://brightpeak.co.in/services/domain-hosting-support): Complete setup and management of your domain name, high-speed cloud hosting, SSL certificates, DNS records, and professional business emails.
+- [WhatsApp Business & Lead Routing Setup](https://brightpeak.co.in/services/whatsapp-lead-routing): One-tap WhatsApp chat flows, pre-filled inquiry messages, automated welcome replies, and instant lead forwarding so no prospect slips through the cracks.
+
+## Industries
+- [Business & Enterprise](https://brightpeak.co.in/industries/business): B2B companies, consultants, manufacturers, logistics, service firms, and local enterprises.
+- [Real Estate & Construction](https://brightpeak.co.in/industries/real-estate): Property developers, layout promoters, real estate agencies, architects, and interior design studios.
+- [Sports Academies, Clubs & Venues](https://brightpeak.co.in/industries/sports): Coaching academies, sports clubs, turf/arena venues, fitness studios, and tournament organizers.
+- [Healthcare, Clinics & Wellness](https://brightpeak.co.in/industries/healthcare): Multi-specialty clinics, dental & skin clinics, diagnostic centers, physiotherapists, and wellness centers.
+- [Food, Restaurants & Cloud Kitchens](https://brightpeak.co.in/industries/food): Restaurants, cafes, cloud kitchens, bakeries, catering services, and packaged food brands.
+- [Education, Institutes & Coaching](https://brightpeak.co.in/industries/education): Schools, colleges, coaching centers, skill-training academies, and online course creators.
+- [E-Commerce & Retail Brands](https://brightpeak.co.in/industries/ecommerce): D2C brands, clothing & lifestyle stores, electronics, home decor, and specialty product sellers.
+- [Beauty, Salons & Aesthetic Studios](https://brightpeak.co.in/industries/beauty): Hair & beauty salons, bridal makeup artists, spas, skincare studios, and nail bars.
+- [Travel, Resorts & Homestays](https://brightpeak.co.in/industries/travel): Resorts, homestays, boutique villas, and travel operators.
+- [Automotive, Dealerships & Detailing Studios](https://brightpeak.co.in/industries/automotive): Dealerships, detailing studios, PPF/ceramic coating centers, and workshops.
+- [Events, Wedding Planners & Photography Studios](https://brightpeak.co.in/industries/events): Event planners, wedding planners, photographers, and creative studios.
+- [Gym & Fitness Centers](https://brightpeak.co.in/industries/gym): Gyms, CrossFit boxes, yoga & Pilates studios, personal trainers, and fitness clubs.
+- [Shops & Local Businesses](https://brightpeak.co.in/industries/local-shops): Retail stores, hardware & electronics shops, bakeries, boutiques, repair services, and neighborhood businesses.
+- [Portfolio & Personal Brand](https://brightpeak.co.in/industries/portfolio): Freelancers, designers, developers, coaches, speakers, creators, and independent consultants.
+
+## Contact
+- Phone and WhatsApp: +91 81974 65016
 - Email: hello@brightpeak.co.in
+- Address: 98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar, Bengaluru, Karnataka 560086, India
+
+## Optional
+- [Full reference](https://brightpeak.co.in/llms-full.txt): Deliverables, timelines, process and FAQs in one file

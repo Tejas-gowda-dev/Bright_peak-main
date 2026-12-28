@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 export type DealCard = {
   /** The card's face. It fills the card, so size type with container units (cqw) if you like. It's drawn twice:
    *  plain, and filled with the light while it flies. Colour it with var(--deal-bg), var(--deal-ink) and
-   *  var(--deal-mute) (with your own fallbacks) and the filled copy picks up the light's colours. */
+   *  var(--deal-mute) (with your own fallbacks) and the filled copy picks up the light's colours. Put data-fit on the
+   *  element holding the text and cards grow to fit it. */
   content: ReactNode;
   /** What screen readers hear for this card. */
   label: string;
@@ -46,6 +47,7 @@ type Props = {
 
 const SEG = 24; // strips per card, so the curl reads as one smooth bend
 const HALF = SEG / 2;
+const MIN_CARD_W = 320; // narrowest a card gets on short, wide screens
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -151,9 +153,9 @@ export function CardDeal({
   aspect = 0.62,
   radius = 24,
   length = 3.2,
-  tint = '#02998D',
+  tint = '#00B8A9',
   tintInk = '#ffffff',
-  shade = '#011E25',
+  shade = '#081A33',
   curl = 100,
   headroom = 0.14,
   footroom = 0.12,
@@ -165,6 +167,9 @@ export function CardDeal({
 }: Props) {
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  // Each card is drawn many times, so keep them out of the prerendered HTML
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const settings = useRef({
     columns,
     aspect,
@@ -190,7 +195,7 @@ export function CardDeal({
   useEffect(() => {
     const sec = section.current;
     const pane = panel.current;
-    if (!sec || !pane) return;
+    if (!mounted || !sec || !pane) return;
 
     const els = Array.from(pane.querySelectorAll<HTMLDivElement>('[data-card]'));
     const light = pane.querySelector<HTMLDivElement>('[data-light]');
@@ -227,9 +232,18 @@ export function CardDeal({
         ? Math.min(availW, 500)
         : Math.min(
             (availW - gap * (cols - 1)) / cols,
-            (availH - gap * (rows - 1)) / rows / cardAspect
+            Math.max(MIN_CARD_W, (availH - gap * (rows - 1)) / rows / cardAspect)
           );
       size = { w, h: w * cardAspect };
+      // Grow every card to fit the longest text, measured at the new width
+      els.forEach((el) => {
+        el.style.width = `${w}px`;
+        el.style.height = `${size.h}px`;
+      });
+      size.h = Math.max(
+        size.h,
+        ...els.map((el) => el.querySelector('[data-fit]')?.scrollHeight ?? 0)
+      );
       const totalW = cols * w + (cols - 1) * gap;
       const totalH = rows * size.h + (rows - 1) * gap;
       overflow = Math.max(0, totalH - availH);
@@ -245,7 +259,6 @@ export function CardDeal({
       });
       box = { x: -totalW / 2, y: top, w: totalW, h: totalH };
       els.forEach((el) => {
-        el.style.width = `${w}px`;
         el.style.height = `${size.h}px`;
         el.style.margin = `${-size.h / 2}px 0 0 ${-w / 2}px`;
       });
@@ -357,6 +370,11 @@ export function CardDeal({
       wake();
     });
     ro.observe(pane);
+    // Text height changes once the web fonts arrive
+    let live = true;
+    document.fonts?.ready.then(() => {
+      if (live) layout();
+    });
     wake();
 
     const onMove = (e: PointerEvent) => {
@@ -378,10 +396,11 @@ export function CardDeal({
       io.disconnect();
       removeEventListener('scroll', wake);
       ro.disconnect();
+      live = false;
       pane.removeEventListener('pointermove', onMove);
       pane.removeEventListener('pointerleave', onLeave);
     };
-  }, [cards.length, reducedMotion]);
+  }, [cards.length, reducedMotion, mounted]);
 
   return (
     <section
@@ -421,7 +440,7 @@ export function CardDeal({
           className="pointer-events-none absolute top-1/2 left-1/2 h-0 w-0 [transform-style:preserve-3d]"
           aria-hidden="true"
         >
-          {cards.map((card, i) => (
+          {mounted && cards.map((card, i) => (
             <div
               key={i}
               data-card

@@ -4,13 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import {
-  BRAND,
-  FAQS,
-  INDUSTRIES,
-  PROCESS_PHASES,
-  SERVICES,
-} from './src/data/siteData.ts';
+import { BRAND } from './src/data/siteData.ts';
+import { buildLlmsFullTxt, buildLlmsTxt } from './src/utils/aiIndex.ts';
 
 dotenv.config();
 
@@ -232,73 +227,12 @@ async function createServer() {
     res.send(JSON.stringify(manifest, null, 2));
   });
 
-  // GEO (Generative Engine Optimization): Concise llms.txt index
+  // Text summaries for AI assistants
   app.get('/llms.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    const lines = [
-      `# ${BRAND.fullTitle}`,
-      '',
-      `> ${BRAND.tagline} Fast conversion-focused websites, technical and local SEO, Google and Meta Ads, and complete domain, hosting, and ongoing digital support with 100% client ownership.`,
-      '',
-      '## Primary Pages',
-      `- [Home](${baseUrl}/): Overview of BrightPeak services, delivery workflow, and industries served.`,
-      `- [Services](${baseUrl}/services): Detailed scope across 8 core services—Website Design & Development, Website Redesign, E-Commerce Solutions, Website Maintenance, SEO, Google Ads & Meta Ads, Domain, Hosting & Ongoing Digital Support, and WhatsApp Business & Lead Routing Setup.`,
-      `- [Industries](${baseUrl}/industries): Tailored websites, local SEO, and ad strategies across 14 core industries.`,
-      `- [About](${baseUrl}/about): Our 5-step workflow, operating principles, and full client ownership approach.`,
-      `- [Capability Previews](${baseUrl}/work): Transparent architectural blueprints across websites, SEO, paid ads, and hosting.`,
-      `- [Book a Strategy Call](${baseUrl}/book-a-call): Direct strategy call booking and 20-second WhatsApp conversation.`,
-      `- [Privacy & Cookie Policy](${baseUrl}/privacy): Consent preferences and data practices.`,
-      '',
-      '## Core Services',
-      ...SERVICES.map((s) => `- **${s.title}**: ${s.summary}`),
-      '',
-      '## 5-Step Web Development Process',
-      ...PROCESS_PHASES.map((p) => `- **${p.step}. ${p.title}**: ${p.summary}`),
-      '',
-      '## Industries Served',
-      ...INDUSTRIES.map((i) => `- **${i.name}**: ${i.headline}`),
-      '',
-      '## Extended Machine-Readable Reference',
-      `- [Full Knowledge Base (llms-full.txt)](${baseUrl}/llms-full.txt)`,
-      `- [XML Sitemap](${baseUrl}/sitemap.xml)`,
-      `- Contact Email: ${BRAND.email}`,
-    ];
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.send(lines.join('\n'));
+    res.type('text/plain; charset=utf-8').send(buildLlmsTxt(getBaseUrl(req)));
   });
-
-  // GEO (Generative Engine Optimization): Full structured knowledge base
   app.get('/llms-full.txt', (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    const lines = [
-      `# ${BRAND.fullTitle} — Full Reference`,
-      `Canonical URL: ${baseUrl}/`,
-      `Tagline: ${BRAND.tagline}`,
-      `Direct Email: ${BRAND.email}`,
-      '',
-      '## Positioning & Philosophy',
-      'Businesses need websites that load fast on mobile, show up on Google, and make it easy for customers to enquire. BrightPeak unites Website Design & Development, Search Engine Optimization (SEO), Google Ads & Meta Ads, and Domain, Hosting & Digital Support with 100% client ownership.',
-      '',
-      '## Detailed Services & Deliverables',
-      ...SERVICES.flatMap((s) => [
-        `### ${s.index} ${s.title} (${s.engagementFormat})`,
-        s.description,
-        'Deliverables:',
-        ...s.deliverables.map((d) => `- ${d}`),
-        '',
-      ]),
-      '## 5-Step Web Development Process',
-      ...PROCESS_PHASES.flatMap((p) => [
-        `### Step ${p.step}: ${p.title}`,
-        p.summary,
-        `Key Outputs: ${p.outputs.join(', ')}`,
-        '',
-      ]),
-      '## Frequently Asked Questions (AEO Direct Answers)',
-      ...FAQS.flatMap((f) => [`**Q: ${f.question}**`, `A: ${f.answer}`, '']),
-    ];
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.send(lines.join('\n'));
+    res.type('text/plain; charset=utf-8').send(buildLlmsFullTxt(getBaseUrl(req)));
   });
 
   // Validated Contact Form Submission API
@@ -490,13 +424,16 @@ export class ErrorOverlay extends HTMLElement {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: false }));
-    app.get('*', (_req, res) => {
-      const indexPath = path.resolve(distDir, 'index.html');
-      if (fs.existsSync(indexPath)) {
-        res.sendFile(indexPath);
+    app.get('/contact', (_req, res) => res.redirect(301, '/book-a-call'));
+    app.use(express.static(distDir, { index: false, redirect: false }));
+    // Each page is an HTML file written by the build. Anything else is a real 404.
+    app.get('*', (req, res) => {
+      const pagePath = req.path.replace(/\/+$/, '');
+      const file = path.resolve(distDir, `.${pagePath || '/index'}.html`);
+      if (pagePath !== '/404' && file.startsWith(`${distDir}${path.sep}`) && fs.existsSync(file)) {
+        res.sendFile(file);
       } else {
-        res.status(404).send('Build artifacts not found.');
+        res.status(404).sendFile(path.resolve(distDir, '404.html'));
       }
     });
   }

@@ -9,7 +9,7 @@ import {
 import { cn } from '../../lib/utils';
 
 type GlassButtonSize = 'sm' | 'md' | 'lg';
-type GlassButtonTone = 'dark' | 'teal' | 'light' | 'water';
+type GlassButtonTone = 'orange' | 'whatsapp' | 'dark' | 'light' | 'water';
 
 interface GlassButtonBaseProps {
   children: ReactNode;
@@ -44,7 +44,9 @@ const SIZE_CLASSES: Record<GlassButtonSize, string> = {
 };
 
 const TONE_CLASSES: Record<GlassButtonTone, string> = {
-  teal: 'waterline-btn-teal',
+  /** Main actions only: free audit, book a call, form submit */
+  orange: 'waterline-btn-orange',
+  whatsapp: 'waterline-btn-whatsapp',
   dark: 'waterline-btn-dark',
   light: 'waterline-btn-light',
   water: 'waterline-btn-water',
@@ -85,7 +87,7 @@ export function GlassButton(props: GlassButtonProps) {
     SIZE_CLASSES[size],
     TONE_CLASSES[tone],
     props.as !== 'span' &&
-      'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]',
+      'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]',
     className
   );
 
@@ -100,9 +102,7 @@ export function GlassButton(props: GlassButtonProps) {
             left: r.x,
             top: r.y,
             background:
-              tone === 'teal' || tone === 'dark'
-                ? 'radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(56,211,196,0.18) 52%, transparent 74%)'
-                : 'radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(2,153,141,0.22) 52%, transparent 74%)',
+              tone === 'light' || tone === 'water' ? 'rgba(0,184,169,0.22)' : 'rgba(255,255,255,0.3)',
           }}
         />
       ))}

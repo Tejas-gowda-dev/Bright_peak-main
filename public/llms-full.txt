@@ -1,0 +1,191 @@
+# BrightPeak – Web & Digital Solutions: full reference
+
+> BrightPeak is a web design and digital marketing agency in Bengaluru, India. It builds mobile-first websites and online stores, runs SEO and Google and Meta ad campaigns, and manages domains, hosting and ongoing support. Clients own their domain, website files and ad accounts.
+
+## Services
+### Website Design & Development
+URL: https://brightpeak.co.in/services/web-design-development
+We design and build fast, trustworthy websites aligned with your brand—never bloated templates—so customers understand what you offer immediately and reach out without friction.
+Who it is for: Growing businesses launching a new website or replacing an outdated brochure site that fails to win inquiries.
+Timeline: 1–2 weeks for 5–7 page business sites · 3–4 weeks for custom web platforms
+Deliverables:
+- Custom responsive UI/UX tailored to your brand colors and typography
+- Fast, mobile-first development across phones, tablets, and desktops
+- Click-to-call, WhatsApp chat, and smart inquiry form integration
+- On-page SEO structure, SSL security & 100% ownership of your site
+
+### Website Redesign
+URL: https://brightpeak.co.in/services/website-redesign
+If your current website looks dated, loads slowly on phones, or fails to bring inquiries, we overhaul the design, structure, and performance so visitors stay longer and contact you easily.
+Who it is for: Established businesses whose existing website feels outdated, hard to navigate on mobile, or weak at generating leads.
+Timeline: 1–3 weeks depending on existing page count and content updates
+Deliverables:
+- UX & speed audit pinpointing why current visitors bounce
+- Modern mobile-first redesign aligned with your brand identity
+- Clean content restructuring with sharper headlines and clear calls to action
+- Safe URL redirects & SEO preservation so rankings stay protected
+
+### E-Commerce Solutions
+URL: https://brightpeak.co.in/services/ecommerce-solutions
+We build fast, mobile-first online stores that make browsing, choosing variants, and completing payment effortless on any smartphone—helping your brand sell around the clock.
+Who it is for: D2C brands, retail shops, and product businesses ready to sell directly online without slow checkouts or platform friction.
+Timeline: 3–4 weeks from catalog structure and payment integration to live launch
+Deliverables:
+- Custom storefront, collection & high-converting product pages
+- Secure UPI, card, wallet & net-banking checkout integration
+- Easy product, variant, pricing & inventory management setup
+- Product-level SEO, WhatsApp order alerts & shipping workflow setup
+
+### Website Maintenance
+URL: https://brightpeak.co.in/services/website-maintenance
+Websites need regular care to stay reliable and secure. We handle updates, backups, speed checks, and day-to-day edits so your site keeps working smoothly while you focus on running your business.
+Who it is for: Business owners who want peace of mind knowing a dependable team keeps their live site protected, updated, and error-free.
+Timeline: Ongoing monthly care with fast same-day or next-day content updates
+Deliverables:
+- Routine CMS, plugin, framework & security updates
+- Automated off-site backups and quick disaster recovery
+- Uptime monitoring, broken link checks & form testing
+- Ongoing text, banner, image & offer updates via WhatsApp
+
+### Search Engine Optimization (SEO)
+URL: https://brightpeak.co.in/services/seo
+We optimize your website structure, content, and local Google presence so real customers actively searching for your services find your business ahead of competitors—month after month.
+Who it is for: Local and growing businesses ready to earn consistent, high-intent leads from Google Search without relying solely on ads.
+Timeline: Foundations fixed in weeks 1–2 · Organic visibility compounding over 3–6 months
+Deliverables:
+- Technical SEO audits, page speed fixes & Schema.org structured data
+- Keyword research, service-page optimization & metadata cleanup
+- Google Business Profile & Local Map Pack ("near me") optimization
+- Clear monthly ranking, traffic & inquiry progress summaries
+
+### Google Ads & Meta Ads
+URL: https://brightpeak.co.in/services/google-meta-ads
+We plan, launch, and optimize focused Google and Meta campaigns aimed at the exact audiences ready to buy—eliminating wasted ad spend with clear conversion tracking and regular optimization.
+Who it is for: Businesses looking to generate steady daily inquiries, appointments, site visits, or online orders with measurable ROI.
+Timeline: Campaign setup & tracking live within 5–7 days · Ongoing weekly tuning
+Deliverables:
+- Campaign strategy, keyword targeting & local audience segmentation
+- Ad copywriting, visual creative direction & dedicated landing pages
+- Conversion tracking for calls, WhatsApp clicks, forms & purchases
+- Weekly bid optimization, budget pacing & honest performance reporting
+
+### Domain, Hosting & Ongoing Digital Support
+URL: https://brightpeak.co.in/services/domain-hosting-support
+Stop juggling confusing registrar logins and unexpected renewal expirations. We configure fast, secure hosting and handle every DNS, SSL, and email detail while keeping full ownership in your name.
+Who it is for: Businesses that want dependable, hassle-free infrastructure and a single point of contact whenever technical questions arise.
+Timeline: Setup or seamless migration completed within 24–72 hours
+Deliverables:
+- Domain registration, DNS setup & timely renewal reminders
+- Fast, secure cloud hosting configuration with HTTPS SSL certificates
+- Professional business email setup (you@yourdomain.com)
+- Migration support, uptime protection & direct human assistance
+
+### WhatsApp Business & Lead Routing Setup
+URL: https://brightpeak.co.in/services/whatsapp-lead-routing
+Most customers prefer a quick WhatsApp message over waiting on email. We configure WhatsApp Business, smart website forms, and instant lead routing so inquiries reach the right person in seconds.
+Who it is for: Service businesses, clinics, real estate teams, salons, and retailers who close deals through fast phone and WhatsApp follow-ups.
+Timeline: Complete setup and end-to-end lead testing within 3–5 business days
+Deliverables:
+- WhatsApp Business profile, catalog, greeting & quick-reply setup
+- One-tap website WhatsApp buttons with context-rich pre-filled messages
+- Smart inquiry forms routed straight to WhatsApp, email, or Google Sheets
+- Click-to-call tracking & response workflow setup for your sales team
+
+## Website process
+- Meet & Plan — Define Project Requirements: We understand your business goals, target audience, and finalize your pages, features, timeline, and budget.
+- Design — Define Brand Colors & Typefaces: We align your brand colors, fonts, and layout so your website looks clean, modern, and trustworthy before coding begins.
+- Development — Software Installation & Coding: We build your responsive pages, add inquiry forms, WhatsApp/call buttons, Google Maps, and core SEO structure.
+- Pre-Launch — Multi-Browser & Device Testing: We test every page, button, and form across mobile phones, tablets, laptops, and major browsers for a smooth experience.
+- Launch — Ongoing Support Begins: Your site goes live with secure hosting and SSL—backed by ongoing domain renewals, updates, and digital support.
+
+## Industries
+### Business & Enterprise
+URL: https://brightpeak.co.in/industries/business
+Challenge: When corporate buyers or partners check your company online, an outdated website—or having only a social media page—makes your business look small and costs you serious inquiries.
+Approach: We design authoritative, clean corporate websites paired with Google Search visibility and direct inquiry routing so decision-makers trust your brand from the first click.
+
+### Real Estate & Construction
+URL: https://brightpeak.co.in/industries/real-estate
+Challenge: Property buyers judge a project's trustworthiness within seconds. Slow-loading galleries, hard-to-find floor plans, and unorganized ad leads cause serious buyers to move on.
+Approach: We create visual-first real estate websites with clear project specifications, location maps, and high-converting Meta & Google lead campaigns that fill your sales pipeline.
+
+### Sports Academies, Clubs & Venues
+URL: https://brightpeak.co.in/industries/sports
+Challenge: Great coaching and facilities aren't enough if parents, players, and sponsors struggle to find you on Google or have to go through messy manual WhatsApp registrations.
+Approach: We connect local search visibility, clear programme showcases, and streamlined trial/registration pages into one smooth system that turns interest into active members.
+
+### Healthcare, Clinics & Wellness
+URL: https://brightpeak.co.in/industries/healthcare
+Challenge: Patients search Google before choosing a doctor or clinic. Hard-to-use mobile pages, missing doctor credentials, and complicated contact steps send patients to competing clinics.
+Approach: We design calm, reassuring, mobile-first healthcare websites backed by strong Local SEO so nearby patients find your clinic first and book in seconds.
+
+### Food, Restaurants & Cloud Kitchens
+URL: https://brightpeak.co.in/industries/food
+Challenge: Heavy delivery-app commissions shrink your margins, while clunky PDF menus frustrate mobile diners trying to check dishes, locations, or party catering options.
+Approach: We build appetizing, mobile-first food websites with easy-to-browse menus, direct order/reservation triggers, and hyper-local Instagram & Google ads that bring repeat customers.
+
+### Education, Institutes & Coaching
+URL: https://brightpeak.co.in/industries/education
+Challenge: Students and parents compare multiple institutes online before inquiring. Unclear course details, slow mobile pages, and delayed follow-ups mean lost admissions every intake season.
+Approach: We build structured, trust-rich institute websites paired with targeted Google and Meta admission campaigns that capture qualified student leads and streamline counseling calls.
+
+### E-Commerce & Retail Brands
+URL: https://brightpeak.co.in/industries/ecommerce
+Challenge: Slow product pages, confusing mobile navigation, and unoptimized product listings cause shoppers to abandon their carts before completing a purchase.
+Approach: We engineer fast, conversion-focused online stores with smooth payment checkouts, product-level SEO, and Meta retargeting ads that recover lost carts and drive repeat sales.
+
+### Beauty, Salons & Aesthetic Studios
+URL: https://brightpeak.co.in/industries/beauty
+Challenge: In beauty and aesthetics, visual quality sells—yet relying only on Instagram DMs leaves service pricing unclear and leads to missed appointment bookings.
+Approach: We create elegant, editorial-style websites featuring your portfolio, clear service & bridal packages, one-tap WhatsApp booking, and local Instagram ads targeting clients in your area.
+
+### Travel, Resorts & Homestays
+URL: https://brightpeak.co.in/industries/travel
+Challenge: Heavy OTA commissions eat into room margins, while slow photo galleries and confusing rate pages push travelers back to booking aggregators.
+Approach: We craft fast visual stay websites with room highlights, seasonal package pages, direct WhatsApp booking inquiries, and Google Maps visibility so guests book directly with you.
+
+### Automotive, Dealerships & Detailing Studios
+URL: https://brightpeak.co.in/industries/automotive
+Challenge: Car owners looking for detailing, ceramic coating, PPF, or dealership stock want transparent packages and real before/after work before trusting their vehicle.
+Approach: We build crisp automotive showcases with vehicle and service highlights, ceramic coating/PPF package pages, Google Maps visibility, and high-intent local lead ads.
+
+### Events, Wedding Planners & Photography Studios
+URL: https://brightpeak.co.in/industries/events
+Challenge: High-resolution wedding and event galleries often load painfully slowly on phones, losing couples and corporate planners before they check your availability.
+Approach: We build fast, visually striking portfolio galleries paired with simple package inquiries and Instagram lead campaigns so your calendar fills with qualified bookings.
+
+### Gym & Fitness Centers
+URL: https://brightpeak.co.in/industries/gym
+Challenge: Most fitness enthusiasts compare gyms online before stepping inside. If your facility looks outdated online—or makes checking memberships, class timings, and trial passes difficult—they join the competitor down the road.
+Approach: We build energetic, mobile-first fitness websites paired with Local SEO and targeted Instagram/Google ads so people searching nearby discover your gym first and book a free trial in seconds.
+
+### Shops & Local Businesses
+URL: https://brightpeak.co.in/industries/local-shops
+Challenge: Today’s shoppers search online before visiting any local shop. Without a clear website and strong Google Maps presence, your store loses daily foot traffic and phone inquiries to nearby competitors who show up first.
+Approach: We give local shops a crisp, trustworthy digital storefront that showcases your products, operating hours, location, and reviews—making it effortless for nearby customers to call, message, or visit.
+
+### Portfolio & Personal Brand
+URL: https://brightpeak.co.in/industries/portfolio
+Challenge: Relying only on a scattered social media feed or a plain PDF resume makes it harder to justify premium rates. Clients and recruiters want one polished destination that immediately proves your expertise and credibility.
+Approach: We craft sleek, fast-loading personal websites and visual portfolios tailored to your unique voice—putting your best work, testimonials, and booking link front and center so opportunities come to you.
+
+## Frequently asked questions
+### How long does it take to design and launch a website?
+A standard 5-to-7-page business website typically takes 1 to 2 weeks from initial discovery to final launch, depending on how quickly content and feedback are shared. Larger e-commerce stores or custom multi-page platforms generally take 3 to 4 weeks.
+
+### Will I own my domain, website, and ad accounts?
+Yes, 100%. Your domain name, website files, and Google/Meta ad accounts belong completely to your business. Even if we manage renewals and hosting for your convenience, full ownership always stays with you.
+
+### Will my website work properly on mobile phones and load fast?
+Every website we build is mobile-first. Since the majority of customers browse on smartphones, we optimize every layout, button, image, and WhatsApp/call trigger specifically for fast mobile loading and effortless thumb navigation.
+
+### What is the difference between SEO and Google/Meta Ads—and which one do I need?
+Google and Meta Ads deliver immediate visibility and leads within days of launching, making them ideal for quick customer acquisition. SEO builds long-term organic rankings on Google so you get free, ongoing traffic over time. Combining both gives you immediate inquiries today while lowering your customer acquisition cost over the long run.
+
+### What happens after my website goes live? Do you provide ongoing support?
+Yes. We handle domain renewals, secure cloud hosting, SSL certificates, backups, and regular content or banner updates through our ongoing Digital Support plans—so you can focus on running your business while we keep your online presence running smoothly.
+
+## Contact
+- Phone and WhatsApp: +91 81974 65016
+- Email: hello@brightpeak.co.in
+- Address: 98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar, Bengaluru, Karnataka 560086, India

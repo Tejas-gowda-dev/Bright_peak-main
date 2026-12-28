@@ -3,16 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BrightPeak – Web Development &amp; Digital Growth Agency</title>
-    <meta
-      name="description"
-      content="BrightPeak builds fast mobile-first websites, technical and local SEO, Google and Meta ad campaigns, and reliable domain, hosting, and ongoing digital support."
-    />
-    <meta
-      name="robots"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-    />
-    <meta name="theme-color" content="#F2F8F6" />
+    <!-- The build replaces this block with full tags for each page, from src/utils/seo.ts -->
+    <!--seo:start-->
+    <title>BrightPeak</title>
+    <!--seo:end-->
+    <meta name="theme-color" content="#F4F8FB" />
     <link
       rel="alternate"
       type="text/plain"
@@ -29,90 +24,27 @@
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/png" href="/icon-512x512.png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Canonical and og:url are set per page in src/utils/seo.ts, because every route serves this file -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="BrightPeak" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="BrightPeak – Web Development &amp; Digital Growth Agency" />
-    <meta
-      property="og:description"
-      content="BrightPeak builds fast mobile-first websites, technical and local SEO, Google and Meta ad campaigns, and reliable domain, hosting, and ongoing digital support."
-    />
-    <meta property="og:image" content="https://brightpeak.co.in/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="BrightPeak – Web &amp; Digital Solutions logo" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BrightPeak – Web Development &amp; Digital Growth Agency" />
-    <meta
-      name="twitter:description"
-      content="BrightPeak builds fast mobile-first websites, technical and local SEO, Google and Meta ad campaigns, and reliable domain, hosting, and ongoing digital support."
-    />
-    <meta name="twitter:image" content="https://brightpeak.co.in/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      as="image"
-      href="/assets/aistudio/hero_brightpeak_background.webp"
-      fetchpriority="high"
-      type="image/webp"
-    />
-    <link
-      rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <!-- src/utils/seo.ts replaces this block with the full per-page version once the app loads -->
-    <script id="brightpeak-route-jsonld" type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": ["Organization", "ProfessionalService"],
-            "@id": "https://brightpeak.co.in/#organization",
-            "name": "BrightPeak – Web & Digital Solutions",
-            "alternateName": "BrightPeak",
-            "url": "https://brightpeak.co.in/",
-            "logo": "https://brightpeak.co.in/logo.png",
-            "image": "https://brightpeak.co.in/og-image.png",
-            "email": "hello@brightpeak.co.in",
-            "telephone": "+91 81974 65016",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar",
-              "addressLocality": "Bengaluru",
-              "addressRegion": "Karnataka",
-              "postalCode": "560086",
-              "addressCountry": "IN"
-            }
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://brightpeak.co.in/#website",
-            "name": "BrightPeak",
-            "alternateName": "BrightPeak – Web & Digital Solutions",
-            "url": "https://brightpeak.co.in/",
-            "publisher": { "@id": "https://brightpeak.co.in/#organization" }
-          }
-        ]
-      }
-    </script>
   </head>
-  <body class="bg-[#F2F8F6] text-[#011E25] antialiased selection:bg-[#02998D] selection:text-white">
+  <body class="bg-[#F4F8FB] text-[#081A33] antialiased selection:bg-[#081A33] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

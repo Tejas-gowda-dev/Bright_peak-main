@@ -74,7 +74,7 @@ interface Hero40Props {
 
 /**
  * Split hero featuring an interactive 4-stage photo accordion adapted to BrightPeak's
- * design tokens (#F2F8F6, #011E25, #02998D, #38D3C4) and four-stage methodology.
+ * design tokens (#F4F8FB, #081A33, #00B8A9, #00B8A9) and four-stage methodology.
  */
 export function Hero40({
   id,
@@ -98,7 +98,7 @@ export function Hero40({
       id={id}
       aria-labelledby={id ? `${id}-heading` : undefined}
       className={cn(
-        'sage-mint-gradient text-[#011E25] py-20 sm:py-28 border-b border-[#8BC5B9]/40',
+        'sage-mint-gradient text-[#081A33] py-20 sm:py-28 border-b border-[#CBD5E1]/40',
         className
       )}
     >
@@ -107,30 +107,30 @@ export function Hero40({
           {/* Left Split: Editorial Copy, CTAs & Synchronized Stage Pills */}
           <div className="lg:col-span-5 flex flex-col items-start">
             <div className="inline-flex flex-col items-start">
-              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#02998D]">
+              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#00B8A9]">
                 {eyebrow}
               </span>
-              <span className="mt-2 h-[2px] w-10 bg-[#02998D]" aria-hidden="true" />
+              <span className="mt-2 h-[2px] w-10 bg-[#00B8A9]" aria-hidden="true" />
             </div>
 
             <HeadingTag
               id={id ? `${id}-heading` : undefined}
               className={cn(
-                'mt-5 font-[Sora] font-semibold tracking-[-0.03em] leading-[1.08] text-[#011E25]',
+                'mt-5 font-semibold tracking-[-0.03em] leading-[1.08] text-[#081A33]',
                 headingLevel === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-[2.65rem]'
               )}
             >
               {heading}
             </HeadingTag>
 
-            <p className="mt-5 text-[15px] sm:text-base leading-[1.7] text-[#607471] max-w-xl">
+            <p className="mt-5 text-base leading-[1.6] text-[#334155] max-w-xl">
               {description}
             </p>
 
             {/* Primary & Secondary Actions */}
             <div className="mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <GlassButton
-                tone="teal"
+                tone="orange"
                 onClick={() => onNavigate('/book-a-call')}
                 className="w-full sm:w-auto"
               >
@@ -144,13 +144,13 @@ export function Hero40({
                 className="w-full sm:w-auto"
               >
                 <span>{secondaryCtaLabel}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0 text-[#02998D]" />
+                <ArrowUpRight className="w-4 h-4 shrink-0 text-[#00B8A9]" />
               </GlassButton>
             </div>
 
             {/* Quick Stage Switcher Synced With Photo Accordion */}
-            <div className="mt-10 pt-6 border-t border-[#DCE8E4] w-full">
-              <p className="font-[Sora] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#607471] mb-3">
+            <div className="mt-10 pt-6 border-t border-[#D5E0EA] w-full">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#334155] mb-3">
                 Select a work stage
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
@@ -165,8 +165,8 @@ export function Hero40({
                       className={cn(
                         'group/glass inline-flex rounded-full p-[1.25px] text-left transition-transform duration-200 ease-peak hover:-translate-y-0.5 cursor-pointer',
                         isActive
-                          ? 'glass-btn-rim-teal shadow-[0_8px_22px_rgba(2,153,141,0.28)]'
-                          : 'glass-btn-rim-light shadow-[0_6px_18px_rgba(1,30,37,0.06)]'
+                          ? 'glass-btn-rim-teal shadow-[0_8px_22px_rgba(0,184,169,0.28)]'
+                          : 'glass-btn-rim-light shadow-[0_6px_18px_rgba(8,26,51,0.06)]'
                       )}
                     >
                       <span
@@ -174,18 +174,18 @@ export function Hero40({
                           'w-full min-h-[40px] px-3.5 py-2 rounded-full flex items-center gap-2 transition-colors',
                           isActive
                             ? 'glass-btn-surface-teal text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.46)]'
-                            : 'glass-btn-surface-light text-[#011E25] group-hover/glass:text-[#02998D] shadow-[inset_0_1px_1px_rgba(255,255,255,0.92)]'
+                            : 'glass-btn-surface-light text-[#081A33] group-hover/glass:text-[#00B8A9] shadow-[inset_0_1px_1px_rgba(255,255,255,0.92)]'
                         )}
                       >
                         <span
                           className={cn(
-                            'font-[Sora] text-xs font-semibold tabular-nums',
-                            isActive ? 'text-[#B9F5EE]' : 'text-[#02998D]'
+                            'text-xs font-semibold tabular-nums',
+                            isActive ? 'text-[#B9F5EE]' : 'text-[#00B8A9]'
                           )}
                         >
                           {stage.step}
                         </span>
-                        <span className="font-[Sora] text-xs sm:text-[13px] font-medium truncate">
+                        <span className="text-xs sm:text-[13px] font-medium truncate">
                           {stage.title}
                         </span>
                       </span>
@@ -214,13 +214,13 @@ export function Hero40({
                     aria-expanded={isActive}
                     aria-label={`Stage ${stage.step}: ${stage.title} — ${stage.subtitle}`}
                     className={cn(
-                      'group relative overflow-hidden rounded-[22px] border text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02998D]',
+                      'group relative overflow-hidden rounded-[22px] border text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]',
                       reducedMotion
                         ? ''
                         : 'transition-[flex-grow,height,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
                       isActive
-                        ? 'min-h-[320px] h-auto md:h-full md:flex-[3.4] border-[#02998D] shadow-[0_20px_48px_rgba(1,30,37,0.16)]'
-                        : 'min-h-[68px] h-auto md:h-full md:flex-[0.85] border-[#DCE8E4] hover:border-[#02998D]/70'
+                        ? 'min-h-[320px] h-auto md:h-full md:flex-[3.4] border-[#00B8A9] shadow-[0_20px_48px_rgba(8,26,51,0.16)]'
+                        : 'min-h-[68px] h-auto md:h-full md:flex-[0.85] border-[#D5E0EA] hover:border-[#00B8A9]/70'
                     )}
                   >
                     {/* Background Photograph */}
@@ -244,8 +244,8 @@ export function Hero40({
                       className={cn(
                         'absolute inset-0 transition-opacity duration-500',
                         isActive
-                          ? 'bg-gradient-to-t from-[#011E25]/95 via-[#011E25]/45 to-[#011E25]/15'
-                          : 'bg-gradient-to-t from-[#011E25]/90 via-[#011E25]/60 to-[#011E25]/45 group-hover:from-[#011E25]/85'
+                          ? 'bg-gradient-to-t from-[#081A33]/95 via-[#081A33]/45 to-[#081A33]/15'
+                          : 'bg-gradient-to-t from-[#081A33]/90 via-[#081A33]/60 to-[#081A33]/45 group-hover:from-[#081A33]/85'
                       )}
                     />
 
@@ -253,7 +253,7 @@ export function Hero40({
                     <div
                       aria-hidden="true"
                       className={cn(
-                        'absolute top-0 left-0 right-0 h-[3px] bg-[#02998D] transition-opacity duration-300',
+                        'absolute top-0 left-0 right-0 h-[3px] bg-[#00B8A9] transition-opacity duration-300',
                         isActive ? 'opacity-100' : 'opacity-0'
                       )}
                     />
@@ -269,23 +269,23 @@ export function Hero40({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span
                           className={cn(
-                            'inline-flex items-center justify-center w-9 h-9 rounded-full font-[Sora] text-xs font-semibold tabular-nums border backdrop-blur-xs transition-colors shrink-0',
+                            'inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-semibold tabular-nums border backdrop-blur-xs transition-colors shrink-0',
                             isActive
-                              ? 'bg-[#02998D] border-[#38D3C4]/50 text-white'
-                              : 'bg-[#011E25]/70 border-white/20 text-[#38D3C4]'
+                              ? 'bg-[#00B8A9] border-[#00B8A9]/50 text-white'
+                              : 'bg-[#081A33]/70 border-white/20 text-[#00B8A9]'
                           )}
                         >
                           {stage.step}
                         </span>
 
                         {isActive && (
-                          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#011E25]/75 border border-white/15 text-[11px] font-medium text-[#38D3C4] backdrop-blur-xs">
+                          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#081A33]/75 border border-white/15 text-[11px] font-medium text-[#00B8A9] backdrop-blur-xs">
                             {stage.outputLabel}
                           </span>
                         )}
 
                         {!isActive && (
-                          <span className="md:hidden font-[Sora] text-sm font-semibold text-white">
+                          <span className="md:hidden text-sm font-semibold text-white">
                             {stage.title}
                           </span>
                         )}
@@ -295,7 +295,7 @@ export function Hero40({
                       <div className="min-w-0">
                         {!isActive ? (
                           <div className="hidden md:flex items-end justify-center pb-1">
-                            <span className="font-[Sora] text-sm font-semibold tracking-[0.06em] uppercase text-white/90 [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+                            <span className="text-sm font-semibold tracking-[0.06em] uppercase text-white/90 [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
                               {stage.title}
                             </span>
                           </div>
@@ -307,13 +307,13 @@ export function Hero40({
                               !reducedMotion && 'animate-[heroStageFade_320ms_cubic-bezier(0.16,1,0.3,1)]'
                             )}
                           >
-                            <p className="font-[Sora] text-[11px] font-semibold tracking-[0.16em] uppercase text-[#38D3C4]">
+                            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#00B8A9]">
                               Stage {stage.step} · {stage.subtitle}
                             </p>
-                            <h3 className="mt-1.5 font-[Sora] text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] text-white">
+                            <h3 className="mt-1.5 font-display text-2xl sm:text-[1.75rem] font-bold tracking-[-0.02em] text-white">
                               {stage.title}
                             </h3>
-                            <p className="mt-2.5 text-[13.5px] sm:text-sm leading-relaxed text-[#D2E2DF]">
+                            <p className="mt-2.5 text-base leading-[1.6] text-[#D5E0EA]">
                               {stage.description}
                             </p>
                           </div>

@@ -22,7 +22,6 @@ export interface ServiceDeepDive {
   heroTitle: string;
   heroSubtitle: string;
   trustNote?: string;
-  imageDescription: string;
   whatWeDoEyebrow: string;
   whatWeDoTitle: string;
   offerings: ServiceOfferingRow[];
@@ -44,7 +43,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroTitle: 'Custom websites that build instant trust and win real inquiries',
     heroSubtitle:
       'We design and build fast, mobile-first websites shaped around your brand and customers—making it effortless for visitors to understand your value and contact you.',
-    imageDescription: 'A laptop and phone showing a clean custom business website.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Built for Your Brand, Mobile Screens, and Local Customers',
     offerings: [
@@ -139,7 +137,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroTitle: 'Turn an outdated website into a faster, higher-converting experience',
     heroSubtitle:
       'We modernize visual design, fix mobile usability, sharpen messaging, and speed up load times—while protecting your existing Google search rankings.',
-    imageDescription: 'Before and after view transforming a dated layout into a modern mobile-first site.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Modern Look, Better Speed, Zero Lost Rankings',
     offerings: [
@@ -235,7 +232,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroSubtitle:
       'From clean product catalogs to seamless UPI and card checkouts, we build mobile-first online stores that make buying quick, safe, and effortless.',
     trustNote: 'You retain 100% ownership of your store, customer records, and payment gateway accounts.',
-    imageDescription: 'Modern e-commerce storefront with product cards and fast mobile checkout.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Everything Needed to Sell Reliably Online',
     offerings: [
@@ -330,7 +326,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroTitle: 'Keep your website secure, fast, and freshly updated all year long',
     heroSubtitle:
       'Skip the stress of broken plugins, outdated offers, or surprise downtime. Our team handles routine updates, backups, monitoring, and quick edits for you.',
-    imageDescription: 'Website health dashboard tracking uptime, backups, and security updates.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Proactive Care Behind the Scenes',
     offerings: [
@@ -425,7 +420,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroTitle: 'Show up first on Google when ready-to-buy customers search',
     heroSubtitle:
       'We combine clean technical SEO, targeted on-page optimization, and Local Google Maps visibility to drive consistent organic calls, visits, and inquiries.',
-    imageDescription: 'Google search results and local map pin highlighting top-ranked visibility.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Built for Long-Term Organic Visibility',
     offerings: [
@@ -521,7 +515,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroSubtitle:
       'We plan, launch, and manage targeted Google Search and Instagram/Facebook campaigns tracked directly to inquiries—inside ad accounts owned 100% by you.',
     trustNote: 'Your ad budget is paid directly to Google and Meta from your own accounts, completely separate from our management fee.',
-    imageDescription: 'Campaign dashboard tracking Google Search and Instagram ad conversions and cost per lead.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Targeted Reach With Honest Conversion Tracking',
     offerings: [
@@ -617,7 +610,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroSubtitle:
       'Never worry about DNS mistakes, SSL warnings, business email setup, or missed domain renewals. We handle every technical detail while keeping full ownership in your name.',
     trustNote: 'Every domain, hosting subscription, and email account stays registered in your name.',
-    imageDescription: 'Secure server stack with SSL lock, custom domain badge, and uptime protection.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Rock-Solid Foundations Without Technical Headaches',
     offerings: [
@@ -712,7 +704,6 @@ export const SERVICE_DEEP_DIVES: Record<string, ServiceDeepDive> = {
     heroTitle: 'Turn every website click into an instant, organized conversation',
     heroSubtitle:
       'We set up WhatsApp Business, pre-filled inquiry buttons, and smart form routing so every customer message reaches your team within seconds—with full context.',
-    imageDescription: 'Smart WhatsApp chat flow routing website and ad leads instantly to a business phone and sheet.',
     whatWeDoEyebrow: 'What You Get',
     whatWeDoTitle: 'Faster Replies and Zero Missed Inquiries',
     offerings: [
