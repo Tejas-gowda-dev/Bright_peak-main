@@ -71,7 +71,12 @@ export function BookCallPage({
 
             <p className="mt-5 inline-flex items-start gap-2 text-base leading-[1.6] text-[#334155] max-w-xl">
               <MapPin className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{BRAND.address}</span>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRAND.address + ', India')}`}
+                className="underline underline-offset-4 hover:text-teal-text"
+              >
+                {BRAND.address}
+              </a>
             </p>
           </div>
         </div>

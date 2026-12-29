@@ -14,7 +14,7 @@
   --color-border: #D5E0EA;
   --color-dark-border: #10284A;
 
-  --font-display: "Sora", "Sora Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -31,19 +31,10 @@
 @font-face {
   font-family: "Inter Fallback";
   src: local("Arial Bold");
-  font-weight: 600 700;
+  font-weight: 600 800;
   size-adjust: 101.08%;
   ascent-override: 95.97%;
   descent-override: 23.74%;
-}
-
-@font-face {
-  font-family: "Sora Fallback";
-  src: local("Arial Bold");
-  font-weight: 700 800;
-  size-adjust: 107.2%;
-  ascent-override: 90.4%;
-  descent-override: 27%;
 }
 
 @layer base {

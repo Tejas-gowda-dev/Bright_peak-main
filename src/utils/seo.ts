@@ -1,4 +1,4 @@
-import { BRAND, FAQS, INDUSTRIES, SERVICES, type FaqItem, type RoutePath } from '../data/siteData';
+import { BRAND, FAQS, HERO_BACKGROUND_IMAGE, INDUSTRIES, SERVICES, type FaqItem, type RoutePath } from '../data/siteData';
 import {
   findIndustry,
   findService,
@@ -12,6 +12,10 @@ import { SERVICE_DEEP_DIVES } from '../data/serviceDetails';
 // Fixed so www, http and preview copies all point Google at the one real address
 export const SITE_URL = 'https://brightpeak.co.in';
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+const AREA_SERVED = [
+  { '@type': 'City', name: 'Bengaluru', alternateName: 'Bangalore', containedInPlace: { '@type': 'State', name: 'Karnataka' } },
+  'Worldwide',
+];
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const INDEXABLE = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
@@ -135,7 +139,7 @@ function organizationNode() {
       postalCode: '560086',
       addressCountry: 'IN',
     },
-    areaServed: 'Worldwide',
+    areaServed: AREA_SERVED,
     knowsAbout: SERVICES.map((s) => s.title),
     contactPoint: {
       '@type': 'ContactPoint',
@@ -256,7 +260,7 @@ export function getPageSeo(route: RoutePath, slug = ''): PageSeo {
         url: canonicalUrl,
         image,
         provider: { '@id': ORG_ID },
-        areaServed: 'Worldwide',
+        areaServed: AREA_SERVED,
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `${service.title} scope`,
@@ -284,7 +288,7 @@ export function getPageSeo(route: RoutePath, slug = ''): PageSeo {
       url: canonicalUrl,
       image,
       provider: { '@id': ORG_ID },
-      areaServed: 'Worldwide',
+      areaServed: AREA_SERVED,
       audience: { '@type': 'BusinessAudience', audienceType: industry.covers ?? industry.overview },
     });
   } else if (route === '/industries') {
@@ -337,7 +341,12 @@ const serializeJsonLd = (seo: PageSeo) => JSON.stringify(seo.jsonLd).replace(/</
 /** Head tags as HTML, for the pages written at build time */
 export function renderHeadHtml(route: RoutePath, slug?: string): string {
   const seo = getPageSeo(route, slug);
+  const verification = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION?.trim();
   return [
+    ...(route === '/' && verification
+      ? [`<meta name="google-site-verification" content="${escapeHtml(verification)}" />`]
+      : []),
+    ...(route === '/' ? [`<link rel="preload" as="image" href="${HERO_BACKGROUND_IMAGE}" fetchpriority="high" />`] : []),
     `<title>${escapeHtml(seo.title)}</title>`,
     ...metaTags(seo).map(([attr, key, value]) => `<meta ${attr}="${key}" content="${escapeHtml(value)}" />`),
     ...(route === '/404' ? [] : [`<link rel="canonical" href="${seo.canonicalUrl}" />`]),

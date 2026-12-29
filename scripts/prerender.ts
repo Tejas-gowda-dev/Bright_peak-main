@@ -1,3 +1,4 @@
+import { validateSeo } from './validateSeo.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -40,6 +41,7 @@ export function prerenderPages(): Plugin {
 
         const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
         const pages = server.getIndexablePaths();
+        const outputs = new Map<string, string>();
         for (const page of [...pages, '/404']) {
           const { head, html } = await server.renderPage(page);
           const output = template
@@ -48,6 +50,7 @@ export function prerenderPages(): Plugin {
           if (!output.includes(`data-page="${page}"`) || !output.includes(head)) {
             throw new Error(`index.html is missing the markers needed to prerender ${page}`);
           }
+          outputs.set(page, output);
           const file = path.join(dist, page === '/' ? 'index.html' : `${page}.html`);
           await fs.mkdir(path.dirname(file), { recursive: true });
           await fs.writeFile(file, output);
@@ -60,6 +63,8 @@ export function prerenderPages(): Plugin {
         );
         await fs.writeFile(path.join(dist, 'llms.txt'), server.buildLlmsTxt(server.SITE_URL));
         await fs.writeFile(path.join(dist, 'llms-full.txt'), server.buildLlmsFullTxt(server.SITE_URL));
+        validateSeo(outputs, server.SITE_URL, await fs.readFile(path.join(dist, 'sitemap.xml'), 'utf8'));
+        config.logger.info('SEO checks passed for ' + outputs.size + ' HTML pages');
         config.logger.info(`prerendered ${pages.length} pages, 404.html, sitemap.xml and llms files`);
       },
     },

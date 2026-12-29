@@ -1,3 +1,4 @@
+import { HERO_BACKGROUND_IMAGE } from '../../data/siteData';
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { NavTarget } from '../../data/siteData';
@@ -10,7 +11,6 @@ export interface ImageHeroSectionProps {
   onNavigate?: (to: NavTarget, options?: NavigateOptions) => void;
 }
 
-const HERO_BACKGROUND_IMAGE = '/assets/aistudio/hero_brightpeak_background.webp';
 
 export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);

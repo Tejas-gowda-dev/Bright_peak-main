@@ -1011,3 +1011,5 @@ export const FAQS: FaqItem[] = [
       'Yes. We handle domain renewals, secure cloud hosting, SSL certificates, backups, and regular content or banner updates through our ongoing Digital Support plans—so you can focus on running your business while we keep your online presence running smoothly.',
   },
 ];
+
+export const HERO_BACKGROUND_IMAGE = '/assets/aistudio/hero_brightpeak_background.webp';

@@ -72,6 +72,17 @@ function ServicesOverview({ onNavigate }: Pick<ServicesPageProps, 'onNavigate'>)
   );
 }
 
+const relatedServices: Record<string, string[]> = {
+  'web-design-development': ['seo', 'domain-hosting-support'],
+  'website-redesign': ['seo', 'website-maintenance'],
+  'ecommerce-solutions': ['google-meta-ads', 'website-maintenance'],
+  'website-maintenance': ['domain-hosting-support', 'website-redesign'],
+  seo: ['website-redesign', 'google-meta-ads'],
+  'google-meta-ads': ['whatsapp-lead-routing', 'ecommerce-solutions'],
+  'domain-hosting-support': ['web-design-development', 'website-maintenance'],
+  'whatsapp-lead-routing': ['google-meta-ads', 'web-design-development'],
+};
+
 interface ServiceDetailProps extends Omit<ServicesPageProps, 'serviceId'> {
   service: ServiceItem;
 }
@@ -336,6 +347,17 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
               </div>
             ))}
           </div>
+          <nav aria-label="Related services" className="mt-14">
+            <h2 className="font-display text-2xl font-bold">Related services</h2>
+            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+              {SERVICES.filter(item => relatedServices[focusedService.id]?.includes(item.id)).map(item => (
+                <a key={item.id} {...internalLink(onNavigate, '/services', { service: item.id })}
+                  className="font-semibold text-teal-text underline underline-offset-4">
+                  {item.title}
+                </a>
+              ))}
+            </div>
+          </nav>
         </div>
       </section>
     </div>
