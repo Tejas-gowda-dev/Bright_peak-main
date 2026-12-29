@@ -98,6 +98,8 @@ function getPageLabel(route?: RoutePath): string {
       return 'Capability Previews';
     case '/privacy':
       return 'Privacy';
+    case '/terms':
+      return 'Terms of Service';
     default:
       return 'Home';
   }

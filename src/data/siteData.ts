@@ -7,6 +7,7 @@ export type RoutePath =
   | '/free-website-audit'
   | '/book-a-call'
   | '/privacy'
+  | '/terms'
   | '/404';
 export type NavTarget = RoutePath | '#quick-inquiry';
 

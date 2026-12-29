@@ -71,6 +71,12 @@ const ROUTE_META: Record<RoutePath, RouteMeta> = {
       'How BrightPeak handles inquiry data, essential cookies, and optional analytics or marketing preferences, and how to change your choices.',
     label: 'Privacy Policy',
   },
+  '/terms': {
+    title: 'Terms of Service | BrightPeak',
+    description:
+      'The terms for using the BrightPeak website and services: quotes, payments, ownership, timelines, results, the free website audit and how to contact us.',
+    label: 'Terms of Service',
+  },
   '/404': {
     title: 'Page Not Found | BrightPeak',
     description: 'This page could not be found. Search BrightPeak services, industries and contact options.',
@@ -101,6 +107,7 @@ export function getIndexablePaths(): string[] {
     '/free-website-audit',
     '/book-a-call',
     '/privacy',
+    '/terms',
   ];
 }
 

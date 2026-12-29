@@ -78,7 +78,7 @@ export function BookCallPage({
       </section>
 
       {/* Main 20-Second WhatsApp Conversation Section */}
-      <section className="bg-transparent py-10 sm:py-16">
+      <section id="contact" className="scroll-mt-24 bg-transparent py-10 sm:py-16 outline-none">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="rounded-[28px] bg-white border border-[#D5E0EA] p-6 sm:p-10 lg:p-12 shadow-[0_18px_48px_-24px_rgba(8,26,51,0.12)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

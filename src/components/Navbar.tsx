@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { Layers, Menu, PhoneCall, X } from 'lucide-react';
 import { GlassButton } from './ui/GlassButton';
 import type { NavTarget, RoutePath } from '../data/siteData';
@@ -26,22 +26,18 @@ export function Navbar({
   reducedMotion,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [overFooter, setOverFooter] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  // Over the navy footer, use the dark nav style and hide the logo (the footer has its own)
+  // Once the page moves, the header gets a solid background so content cannot show through it
   useEffect(() => {
-    const footer = document.querySelector('footer');
-    if (!footer) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setOverFooter(entry.isIntersecting),
-      { rootMargin: '-5% 0px -94% 0px' }
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
   // Close mobile/tablet menu on Escape, outside click, or desktop resize
@@ -191,7 +187,13 @@ export function Navbar({
       </div>
 
       {/* Persistent Floating Header */}
-      <header className="pointer-events-none fixed top-0 inset-x-0 z-50 px-2 min-[380px]:px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 text-[#081A33]">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 px-2 min-[380px]:px-3 sm:px-6 lg:px-8 text-[#081A33] transition-[padding,background-color,box-shadow] duration-200 ${
+          scrolled
+            ? 'py-1.5 bg-white shadow-[0_6px_24px_-12px_rgba(8,26,51,0.28)]'
+            : 'pointer-events-none pt-3 sm:pt-5'
+        }`}
+      >
         <div
           className="max-w-[1360px] mx-auto w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-1 min-[380px]:gap-2 sm:gap-4"
         >
@@ -200,14 +202,16 @@ export function Navbar({
             <a
               {...internalLink(navigateAndCloseMenu, '/')}
               aria-label="BrightPeak Home"
-              className={`${overFooter ? 'invisible ' : ''}inline-flex items-center py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B8A9] rounded-lg`}
+              className="inline-flex items-center py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B8A9] rounded-lg"
             >
               <img
                 src="/BrightPeak-header.webp"
                 alt=""
                 width={640}
                 height={219}
-                className="w-[136px] min-[360px]:w-[170px] min-[390px]:w-[180px] sm:w-[210px] lg:w-[240px] h-auto object-contain"
+                className={`w-[136px] min-[360px]:w-[170px] min-[390px]:w-[180px] h-auto object-contain ${
+                  scrolled ? 'sm:w-[190px]' : 'sm:w-[210px] lg:w-[240px]'
+                }`}
                 fetchPriority="high"
               />
             </a>
@@ -221,7 +225,7 @@ export function Navbar({
               currentIndex={activeNavIdx}
               onChange={handleDesktopNavChange}
               orientation="horizontal"
-              tone={overFooter ? 'dark' : 'light'}
+              tone="light"
               compact={false}
               sound={false}
               reducedMotion={reducedMotion}
@@ -289,11 +293,12 @@ export function Navbar({
                   currentIndex={activeNavIdx}
                   onChange={handleMobileNavChange}
                   orientation="vertical"
-                  tone={overFooter ? 'dark' : 'light'}
+                  tone="light"
                   compact={false}
                   sound={false}
                   reducedMotion={reducedMotion}
                   ariaLabel="Mobile Primary Navigation"
+                  style={{ '--n-tint': '#FFFFFF' } as CSSProperties}
                 />
               </div>
             )}

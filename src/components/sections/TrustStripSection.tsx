@@ -35,25 +35,30 @@ export function TrustStripSection() {
       className="bg-[#F4F8FB] text-[#081A33] py-10 sm:py-14"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="rounded-[28px] bg-[#E6EEF5] px-6 py-8 sm:px-10 sm:py-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-            {TRUST_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div key={pillar.title} className="flex flex-col items-start gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#00B8A9] shrink-0">
-                    <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
-                  </span>
-                  <h2 className="font-display text-base sm:text-[17px] font-bold leading-snug text-[#081A33]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          {TRUST_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="rounded-[22px] bg-white p-5 sm:p-6 xl:p-5 shadow-[0_14px_38px_-18px_rgba(8,26,51,0.14)]"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Icon
+                    className="w-[22px] h-[22px] shrink-0 text-[#00B8A9]"
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
+                  <h2 className="font-display text-base sm:text-[17px] xl:text-base font-bold leading-snug text-[#081A33]">
                     {pillar.title}
                   </h2>
-                  <p className="text-base leading-[1.6] text-[#334155]">
-                    {pillar.description}
-                  </p>
                 </div>
-              );
-            })}
-          </div>
+                <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                  {pillar.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

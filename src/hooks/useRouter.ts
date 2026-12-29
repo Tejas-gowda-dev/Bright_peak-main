@@ -14,6 +14,7 @@ const STATIC_ROUTES: RoutePath[] = [
   '/free-website-audit',
   '/book-a-call',
   '/privacy',
+  '/terms',
 ];
 const NAVBAR_OFFSET_PX = 96;
 
@@ -98,8 +99,22 @@ export function useRouter(initialPath?: string): RouterContextValue {
 
   useEffect(() => {
     syncFromUrl();
-    if (window.location.hash === '#quick-inquiry') {
-      window.setTimeout(() => scrollToHashElement('quick-inquiry', !prefersReducedMotion()), 120);
+    let cancelSettle = () => {};
+    const initialHash = window.location.hash.replace(/^#/, '');
+    if (initialHash) {
+      window.setTimeout(() => scrollToHashElement(initialHash, !prefersReducedMotion()), 120);
+      // Content above can still be loading and push the section down. Line it up once more,
+      // unless the visitor has started to scroll or type.
+      const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+      const settle = window.setTimeout(() => {
+        cancelSettle();
+        scrollToHashElement(initialHash, false);
+      }, 1600);
+      cancelSettle = () => {
+        window.clearTimeout(settle);
+        events.forEach((name) => window.removeEventListener(name, cancelSettle));
+      };
+      events.forEach((name) => window.addEventListener(name, cancelSettle, { passive: true }));
     }
 
     const onPopState = () => {
@@ -108,7 +123,10 @@ export function useRouter(initialPath?: string): RouterContextValue {
       if (hashId) window.setTimeout(() => scrollToHashElement(hashId, false), 80);
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    return () => {
+      cancelSettle();
+      window.removeEventListener('popstate', onPopState);
+    };
   }, [syncFromUrl]);
 
   useEffect(() => {

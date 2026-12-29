@@ -118,6 +118,14 @@ const CORE_PAGES: SearchIndexEntry[] = [
     route: '/privacy',
     keywords: 'privacy policy cookies consent analytics marketing',
   },
+  {
+    id: 'page-terms',
+    label: 'Terms of Service',
+    category: 'Page',
+    description: 'The terms for using the BrightPeak website and services.',
+    route: '/terms',
+    keywords: 'terms of service conditions legal payment refund ownership',
+  },
 ];
 
 function buildSearchIndex(): SearchIndexEntry[] {

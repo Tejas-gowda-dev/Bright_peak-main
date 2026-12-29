@@ -1,0 +1,41 @@
+# Rules for the Apache server that hosts brightpeak.co.in.
+# The build copies this file into dist/. Upload it with the other files (it is a hidden file).
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# /services and /industries are pages, but folders with the same names hold their sub-pages.
+# Without this line Apache opens the folder instead of the page and answers 403 Forbidden.
+DirectorySlash Off
+
+RewriteEngine On
+
+# www goes to the main address
+RewriteCond %{HTTP_HOST} ^www\.brightpeak\.co\.in(:\d+)?$ [NC]
+RewriteRule ^ https://brightpeak.co.in%{REQUEST_URI} [R=301,L]
+
+# Old contact address
+RewriteRule ^contact/?$ /book-a-call [R=301,L]
+
+# Both forms are served directly. Do not redirect the one with the slash: browsers that saw the
+# old /services to /services/ redirect remember it, and would be sent round in a loop.
+RewriteRule ^(services|industries)/?$ /$1.html [L]
+
+# Other pages have one address: no .html and no slash at the end
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?]
+RewriteCond %1 !^404$
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+[^/])/+$ /$1 [R=301,L]
+
+# Each page is an HTML file written by the build. Anything else is a real 404.
+RewriteCond %{REQUEST_URI} !\.html$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+[^/])$ /$1.html [L]

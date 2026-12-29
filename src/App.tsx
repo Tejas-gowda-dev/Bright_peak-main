@@ -26,6 +26,7 @@ const WebsiteAuditPage = lazyWithPreload(
   'WebsiteAuditPage'
 );
 const PrivacyPage = lazyWithPreload(() => import('./pages/PrivacyPage'), 'PrivacyPage');
+const TermsPage = lazyWithPreload(() => import('./pages/TermsPage'), 'TermsPage');
 const NotFound4047 = lazyWithPreload(
   () => import('./components/blocks/NotFound4047'),
   'NotFound4047'
@@ -52,6 +53,7 @@ const PAGE_PRELOADERS: Record<RoutePath, () => Promise<unknown>> = {
   '/free-website-audit': WebsiteAuditPage.preload,
   '/book-a-call': BookCallPage.preload,
   '/privacy': PrivacyPage.preload,
+  '/terms': TermsPage.preload,
   '/404': NotFound4047.preload,
 };
 
@@ -190,6 +192,8 @@ export default function App({ initialPath }: AppProps) {
               reducedMotion={reducedMotion}
             />
           )}
+
+          {route === '/terms' && <TermsPage onNavigate={navigate} />}
 
           {route === '/404' && (
             <NotFound4047

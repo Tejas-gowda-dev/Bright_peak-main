@@ -10,7 +10,7 @@ import { ScrollRevealText } from '../components/ScrollRevealText';
 import { TopicSceneIllustration } from '../components/TopicSceneIllustration';
 import { WebsiteAnatomySection } from '../components/sections/WebsiteAnatomySection';
 import { GlassButton } from '../components/ui/GlassButton';
-import { GlassSegmentedControl } from '../components/ui/GlassSegmentedControl';
+import { TabGroup } from '../components/ui/TabGroup';
 
 interface ServicesPageProps {
   /** Empty on the overview page */
@@ -97,8 +97,8 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>All services</span>
             </a>
-            <GlassSegmentedControl
-              scrollable
+            <TabGroup
+              columnsOnPhone
               ariaLabel="BrightPeak Services"
               value={focusedService.id}
               onChange={(id) => onNavigate('/services', { service: id })}

@@ -8,7 +8,7 @@ import {
   type NavTarget,
 } from '../data/siteData';
 import { EditorialImage } from '../components/EditorialImage';
-import { GlassSegmentedControl } from '../components/ui/GlassSegmentedControl';
+import { TabGroup } from '../components/ui/TabGroup';
 
 interface WorkPageProps {
   onSelectPreview: (preview: CapabilityPreview) => void;
@@ -37,8 +37,8 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
           </p>
 
           <div className="mt-9">
-            <GlassSegmentedControl
-              items={CAPABILITY_CATEGORIES}
+            <TabGroup
+              items={CAPABILITY_CATEGORIES.map((category) => ({ value: category, label: category }))}
               value={activeCategory}
               onChange={setActiveCategory}
               ariaLabel="Filter capability previews"

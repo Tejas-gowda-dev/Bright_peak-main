@@ -108,7 +108,7 @@ export function WebsiteAnatomySection({
         <div
           role="tablist"
           aria-label="Website transformation stages"
-          className="mb-8 flex items-center justify-start lg:justify-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          className="mb-8 flex items-center justify-start lg:justify-center flex-wrap gap-2"
         >
           {STORY_BEATS.map((beat, idx) => {
             const isActive = activeStep === idx;

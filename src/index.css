@@ -97,15 +97,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
 .ease-peak {
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }

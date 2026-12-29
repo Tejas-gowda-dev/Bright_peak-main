@@ -22,7 +22,8 @@ export function ContactCtaSection({
       aria-labelledby="quick-inquiry-heading"
       className="scroll-mt-24 relative z-20 sage-mint-gradient text-[#081A33] py-20 sm:py-28"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+      {/* The address brightpeak.co.in/#contact opens here */}
+      <div id="contact" className="scroll-mt-28 max-w-[1280px] mx-auto px-5 sm:px-8 outline-none">
         <div className="rounded-[28px] bg-white border border-[#CBD5E1]/45 p-6 sm:p-10 lg:p-14 shadow-[0_18px_48px_-24px_rgba(8,26,51,0.12)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Editorial Value Column */}

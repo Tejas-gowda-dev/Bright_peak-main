@@ -19,6 +19,7 @@ export function buildLlmsTxt(baseUrl: string): string {
     `- [Free website audit](${baseUrl}/free-website-audit): Instant check of any website, with the option to request a full audit`,
     `- [Book a call](${baseUrl}/book-a-call): Free 20-minute strategy call`,
     `- [Privacy](${baseUrl}/privacy): Data and cookie policy`,
+    `- [Terms](${baseUrl}/terms): Terms of service`,
     '',
     '## Services',
     ...SERVICES.map((s) => `- [${s.title}](${baseUrl}/services/${s.id}): ${s.summary}`),

@@ -31,6 +31,11 @@ const PAGE_LINKS: { label: string; to: NavTarget }[] = [
   { label: "Book a Call", to: "/book-a-call" },
 ];
 
+const LEGAL_LINKS: { label: string; to: NavTarget }[] = [
+  { label: "Privacy Policy", to: "/privacy" },
+  { label: "Terms of Service", to: "/terms" },
+];
+
 const SERVICE_LINKS: { label: string; serviceId: string }[] = [
   { label: "Website Design & Development", serviceId: "web-design-development" },
   { label: "Website Redesign", serviceId: "website-redesign" },
@@ -169,10 +174,10 @@ export function Footer8({
         <div className="mt-14 sm:mt-20 flex flex-col md:flex-row md:items-center justify-between gap-3 text-sm text-[#CBD5E1]">
           <p>© 2026 Brightpeak (Brightpeak.co.in). All rights reserved</p>
           <div className="flex flex-wrap items-center gap-x-6">
-            {["Privacy Policy", "Terms of Service"].map((label) => (
+            {LEGAL_LINKS.map(({ label, to }) => (
               <a
-                key={label}
-                {...internalLink(onNavigate, "/privacy")}
+                key={to}
+                {...internalLink(onNavigate, to)}
                 className={`inline-flex min-h-10 items-center hover:text-[#00B8A9] transition-colors ${FOCUS_CLASS}`}
               >
                 {label}

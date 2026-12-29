@@ -11,6 +11,7 @@
 - [Free website audit](https://brightpeak.co.in/free-website-audit): Instant check of any website, with the option to request a full audit
 - [Book a call](https://brightpeak.co.in/book-a-call): Free 20-minute strategy call
 - [Privacy](https://brightpeak.co.in/privacy): Data and cookie policy
+- [Terms](https://brightpeak.co.in/terms): Terms of service
 
 ## Services
 - [Website Design & Development](https://brightpeak.co.in/services/web-design-development): Tailored business websites engineered from scratch with crisp UI/UX, fast mobile loading, and simple inquiry paths that turn browsers into real customers.
