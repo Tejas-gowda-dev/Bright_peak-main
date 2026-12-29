@@ -81,7 +81,7 @@ export function PrivacyPage({
               <div className="rounded-xl bg-[#E6EEF5] p-5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-display text-sm font-bold text-[#081A33]">Essential</h3>
-                  <span className="text-xs font-semibold text-[#00B8A9]">Always on</span>
+                  <span className="text-xs font-semibold text-teal-text">Always on</span>
                 </div>
                 <p className="mt-2 text-base leading-[1.6] text-[#334155]">
                   Powers core site navigation, strategy-call inquiry submission, WhatsApp quick
@@ -128,12 +128,17 @@ export function PrivacyPage({
                 When you book a strategy call, submit our project inquiry form, email{' '}
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="text-[#081A33] underline underline-offset-4 hover:text-[#00B8A9]"
+                  className="text-[#081A33] underline underline-offset-4 hover:text-teal-text"
                 >
                   {BRAND.email}
                 </a>
                 , or message us on WhatsApp, we collect only the contact details and project context
                 you intentionally submit so we can respond and prepare tailored recommendations.
+              </p>
+              <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                When you use our free website audit, our server opens the address you enter to check
+                it. We do not save the address or the results. We only receive them if you send them
+                to us on WhatsApp or by email.
               </p>
             </article>
 
@@ -151,7 +156,7 @@ export function PrivacyPage({
                 correction, or deletion of your inquiry data at any time by emailing{' '}
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="text-[#081A33] underline underline-offset-4 hover:text-[#00B8A9]"
+                  className="text-[#081A33] underline underline-offset-4 hover:text-teal-text"
                 >
                   {BRAND.email}
                 </a>

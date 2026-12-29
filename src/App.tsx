@@ -21,6 +21,10 @@ const IndustriesPage = lazyWithPreload(() => import('./pages/IndustriesPage'), '
 const WorkPage = lazyWithPreload(() => import('./pages/WorkPage'), 'WorkPage');
 const AboutPage = lazyWithPreload(() => import('./pages/AboutPage'), 'AboutPage');
 const BookCallPage = lazyWithPreload(() => import('./pages/BookCallPage'), 'BookCallPage');
+const WebsiteAuditPage = lazyWithPreload(
+  () => import('./pages/WebsiteAuditPage'),
+  'WebsiteAuditPage'
+);
 const PrivacyPage = lazyWithPreload(() => import('./pages/PrivacyPage'), 'PrivacyPage');
 const NotFound4047 = lazyWithPreload(
   () => import('./components/blocks/NotFound4047'),
@@ -45,6 +49,7 @@ const PAGE_PRELOADERS: Record<RoutePath, () => Promise<unknown>> = {
   '/industries': IndustriesPage.preload,
   '/work': WorkPage.preload,
   '/about': AboutPage.preload,
+  '/free-website-audit': WebsiteAuditPage.preload,
   '/book-a-call': BookCallPage.preload,
   '/privacy': PrivacyPage.preload,
   '/404': NotFound4047.preload,
@@ -165,6 +170,10 @@ export default function App({ initialPath }: AppProps) {
             <AboutPage onNavigate={navigate} reducedMotion={reducedMotion} />
           )}
 
+          {route === '/free-website-audit' && (
+            <WebsiteAuditPage reducedMotion={reducedMotion} />
+          )}
+
           {route === '/book-a-call' && (
             <BookCallPage
               initialService={preselectedService}
@@ -191,7 +200,7 @@ export default function App({ initialPath }: AppProps) {
           )}
 
           {/* Persistent 3-Step WhatsApp Inquiry Quiz */}
-          {route !== '/404' && route !== '/book-a-call' && (
+          {route !== '/404' && route !== '/book-a-call' && route !== '/free-website-audit' && (
             <ContactCtaSection
               initialService={preselectedService}
               preselectNonce={inquiryFocusNonce}

@@ -188,7 +188,7 @@ function StepArtifactVisual({ index }: { index: number }) {
                       {device.label}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00B8A9] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-text shrink-0">
                     <Check className="w-3 h-3" strokeWidth={2.5} />
                     <span>Passed</span>
                   </span>
@@ -352,7 +352,7 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold text-[#00B8A9] mb-2.5">
+          <p className="text-sm font-semibold text-teal-text mb-2.5">
             How We Work
           </p>
           <h2
@@ -423,7 +423,7 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                       <p
                         className={cn(
                           'mt-3 sm:mt-4 text-xs font-semibold transition-colors duration-200',
-                          isActive ? 'text-[#00B8A9]' : 'text-[#334155]'
+                          isActive ? 'text-teal-text' : 'text-[#334155]'
                         )}
                       >
                         Output: {phase.artifactLabel}

@@ -4,6 +4,7 @@ export type RoutePath =
   | '/services'
   | '/industries'
   | '/work'
+  | '/free-website-audit'
   | '/book-a-call'
   | '/privacy'
   | '/404';
@@ -108,9 +109,9 @@ export const BRAND = {
   footerSubcopy:
     'One accountable partner for Website Development, UI/UX Design, eCommerce Solutions, and SEO & Digital Marketing—with 100% client ownership and direct WhatsApp lead capture.',
   email: 'hello@brightpeak.co.in',
-  phoneDisplay: '+91 81974 65016',
-  phoneHref: 'tel:+918197465016',
-  whatsappNumber: '918197465016',
+  phoneDisplay: '+91 82774 40375',
+  phoneHref: 'tel:+918277440375',
+  whatsappNumber: '918277440375',
   whatsappDisplay: 'Direct WhatsApp Desk',
   address: '98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar, Bengaluru, Karnataka 560086',
   studioImage: '/assets/aistudio/about_brightpeak.webp',
@@ -326,7 +327,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'domain-hosting-support',
     index: '07.',
-    title: 'Domain, Hosting & Ongoing Digital Support',
+    title: 'Domain, Hosting & Digital Support',
     headline: 'Reliable domains, fast SSL hosting, business email, and worry-free tech support.',
     summary:
       'Complete setup and management of your domain name, high-speed cloud hosting, SSL certificates, DNS records, and professional business emails.',

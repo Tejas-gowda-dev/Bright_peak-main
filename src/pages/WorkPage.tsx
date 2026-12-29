@@ -67,7 +67,7 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
                   </div>
 
                   <div className="p-7">
-                    <p className="text-xs font-medium text-[#00B8A9] mb-3">{preview.scopeLabel}</p>
+                    <p className="text-xs font-medium text-teal-text mb-3">{preview.scopeLabel}</p>
 
                     <h2 className="font-display text-2xl font-bold text-[#081A33]">
                       {preview.title}
@@ -84,7 +84,7 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
                     <button
                       type="button"
                       onClick={() => onSelectPreview(preview)}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#081A33] hover:text-[#00B8A9] cursor-pointer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#081A33] hover:text-teal-text cursor-pointer"
                     >
                       <span>
                         Inspect Blueprint<span className="sr-only"> for {preview.title}</span>
@@ -96,7 +96,7 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
                       onClick={() =>
                         onNavigate('#quick-inquiry', { service: preview.relatedService })
                       }
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#00B8A9] hover:text-[#009A8E] cursor-pointer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-teal-text hover:text-[#081A33] cursor-pointer"
                     >
                       <span>
                         Start Similar<span className="sr-only"> to {preview.title}</span>

@@ -104,7 +104,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                       <h3 className="font-display text-lg sm:text-2xl font-bold text-[#081A33] leading-snug">
                         <a
                           {...internalLink(onNavigate, '/services', { service: service.id })}
-                          className="hover:text-[#00B8A9] transition-colors"
+                          className="hover:text-teal-text transition-colors"
                         >
                           {service.title}
                         </a>
@@ -198,7 +198,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     <div className="rounded-2xl bg-[#F4F8FB] border border-[#D5E0EA] p-4 space-y-3.5 text-xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="rounded-xl bg-white border border-[#D5E0EA] p-3">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#00B8A9]">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-text">
                             <Clock className="w-3.5 h-3.5" />
                             <span>Typical timeline</span>
                           </p>
@@ -208,7 +208,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                         </div>
 
                         <div className="rounded-xl bg-white border border-[#D5E0EA] p-3">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#00B8A9]">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-text">
                             <Target className="w-3.5 h-3.5" />
                             <span>Target outcome</span>
                           </p>

@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/assess.ts": {
+      "maxDuration": 20
+    }
+  },
   "redirects": [
     {
       "source": "/contact",

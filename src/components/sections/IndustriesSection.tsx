@@ -92,7 +92,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Centered Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12 sm:pb-14">
-          <p className="text-sm font-semibold text-[#00B8A9] mb-2.5">
+          <p className="text-sm font-semibold text-teal-text mb-2.5">
             Industries We Serve
           </p>
           <ScrollRevealText
@@ -153,7 +153,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   </div>
 
                   <div className="px-1 space-y-2">
-                    <h3 className="font-display text-base sm:text-[17px] font-bold text-[#081A33] group-hover:text-[#00B8A9] transition-colors leading-snug">
+                    <h3 className="font-display text-base sm:text-[17px] font-bold text-[#081A33] group-hover:text-teal-text transition-colors leading-snug">
                       {industry.name}
                     </h3>
                     <p className="text-base leading-[1.6] text-[#334155]">
@@ -162,7 +162,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   </div>
                 </div>
 
-                <div className="px-1 pt-1 flex items-center justify-between text-xs font-semibold text-[#00B8A9]">
+                <div className="px-1 pt-1 flex items-center justify-between text-xs font-semibold text-teal-text">
                   <span>View Solution &amp; Deliverables</span>
                   <ArrowRight
                     className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1"
@@ -200,7 +200,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   <ActiveModalIcon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.9} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#00B8A9]">
+                  <p className="text-xs font-semibold text-teal-text">
                     {selectedIndustry.name}
                   </p>
                   <h2
@@ -263,7 +263,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
 
             {/* What We Deliver */}
             <div className="mt-6">
-              <p className="text-xs font-semibold text-[#00B8A9] mb-3">What We Deliver</p>
+              <p className="text-xs font-semibold text-teal-text mb-3">What We Deliver</p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {selectedIndustry.solutions.map((deliverable) => (
                   <li

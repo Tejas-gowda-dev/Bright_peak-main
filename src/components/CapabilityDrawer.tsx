@@ -69,7 +69,7 @@ export function CapabilityDrawer({ preview, onClose, onNavigate }: CapabilityDra
           />
 
           <div>
-            <p className="text-xs font-medium text-[#00B8A9] mb-2">
+            <p className="text-xs font-medium text-teal-text mb-2">
               {preview.category} · Architectural Blueprint
             </p>
             <h2

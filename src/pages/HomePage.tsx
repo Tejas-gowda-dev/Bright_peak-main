@@ -9,6 +9,10 @@ const ServicesSection = lazyWithPreload(
   () => import('../components/sections/ServicesSection'),
   'ServicesSection'
 );
+const WebsiteAuditSection = lazyWithPreload(
+  () => import('../components/sections/WebsiteAuditSection'),
+  'WebsiteAuditSection'
+);
 const ProcessSection = lazyWithPreload(
   () => import('../components/sections/ProcessSection'),
   'ProcessSection'
@@ -28,9 +32,14 @@ const FaqSection = lazyWithPreload(
 
 export function preloadHomeSections(): Promise<unknown> {
   return Promise.all(
-    [ServicesSection, ProcessSection, IndustriesSection, AboutSection, FaqSection].map((section) =>
-      section.preload()
-    )
+    [
+      ServicesSection,
+      WebsiteAuditSection,
+      ProcessSection,
+      IndustriesSection,
+      AboutSection,
+      FaqSection,
+    ].map((section) => section.preload())
   );
 }
 
@@ -51,6 +60,9 @@ export function HomePage({ onNavigate, reducedMotion }: HomePageProps) {
       <Suspense fallback={<div className="min-h-screen bg-[#F4F8FB]" aria-hidden="true" />}>
         {/* 4. Core Services (8 main offers) */}
         <ServicesSection onNavigate={onNavigate} reducedMotion={reducedMotion} />
+
+        {/* Instant website assessment */}
+        <WebsiteAuditSection reducedMotion={reducedMotion} />
 
         {/* 5. 5-Step Web Development Process */}
         <ProcessSection onNavigate={onNavigate} reducedMotion={reducedMotion} />

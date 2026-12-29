@@ -8,6 +8,7 @@
 - [Industries](https://brightpeak.co.in/industries): How the work is adapted for 14 industries
 - [Work](https://brightpeak.co.in/work): Capability previews (illustrations of scope, not client case studies)
 - [About](https://brightpeak.co.in/about): How BrightPeak works
+- [Free website audit](https://brightpeak.co.in/free-website-audit): Instant check of any website, with the option to request a full audit
 - [Book a call](https://brightpeak.co.in/book-a-call): Free 20-minute strategy call
 - [Privacy](https://brightpeak.co.in/privacy): Data and cookie policy
 
@@ -17,8 +18,8 @@
 - [E-Commerce Solutions](https://brightpeak.co.in/services/ecommerce-solutions): Conversion-focused storefronts with fast product browsing, secure UPI and card checkout, order tracking, and simple inventory control.
 - [Website Maintenance](https://brightpeak.co.in/services/website-maintenance): Routine security patches, regular backups, uptime checks, broken-link fixes, and quick content updates handled proactively by one reliable team.
 - [Search Engine Optimization (SEO)](https://brightpeak.co.in/services/seo): Technical SEO, on-page keyword optimization, Google Business Profile tuning, and Local Map Pack visibility built for steady organic inquiries.
-- [Google Ads & Meta Ads(https://brightpeak.co.in/services/google-meta-ads): High-intent Google Search ads and scroll-stopping Instagram & Facebook campaigns tracked end-to-end to real inquiries and return on spend.
-- [Domain, Hosting & Ongoing Digital Support](https://brightpeak.co.in/services/domain-hosting-support): Complete setup and management of your domain name, high-speed cloud hosting, SSL certificates, DNS records, and professional business emails.
+- [Google Ads & Meta Ads](https://brightpeak.co.in/services/google-meta-ads): High-intent Google Search ads and scroll-stopping Instagram & Facebook campaigns tracked end-to-end to real inquiries and return on spend.
+- [Domain, Hosting & Digital Support](https://brightpeak.co.in/services/domain-hosting-support): Complete setup and management of your domain name, high-speed cloud hosting, SSL certificates, DNS records, and professional business emails.
 - [WhatsApp Business & Lead Routing Setup](https://brightpeak.co.in/services/whatsapp-lead-routing): One-tap WhatsApp chat flows, pre-filled inquiry messages, automated welcome replies, and instant lead forwarding so no prospect slips through the cracks.
 
 ## Industries
@@ -38,7 +39,7 @@
 - [Portfolio & Personal Brand](https://brightpeak.co.in/industries/portfolio): Freelancers, designers, developers, coaches, speakers, creators, and independent consultants.
 
 ## Contact
-- Phone and WhatsApp: +91 81974 65016
+- Phone and WhatsApp: +91 82774 40375
 - Email: hello@brightpeak.co.in
 - Address: 98/2, 12th Main Rd, JC Nagar, Kurubarahalli, Kamala Nagar, Bengaluru, Karnataka 560086, India
 

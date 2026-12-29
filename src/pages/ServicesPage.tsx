@@ -59,7 +59,7 @@ function ServicesOverview({ onNavigate }: Pick<ServicesPageProps, 'onNavigate'>)
                     className="aspect-[4/3] h-auto w-full rounded-2xl object-cover"
                   />
                 )}
-                <h2 className="mt-5 font-display text-lg font-bold leading-snug group-hover:text-[#00B8A9] transition-colors">
+                <h2 className="mt-5 font-display text-lg font-bold leading-snug group-hover:text-teal-text transition-colors">
                   {service.title}
                 </h2>
                 <p className="mt-2 text-base leading-[1.6] text-[#334155]">{service.summary}</p>
@@ -92,7 +92,7 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
           <div className="mb-10">
             <a
               {...internalLink(onNavigate, '/services')}
-              className="inline-flex min-h-11 items-center gap-1.5 mb-4 text-sm font-semibold text-[#00B8A9] hover:text-[#081A33] transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 mb-4 text-sm font-semibold text-teal-text hover:text-[#081A33] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>All services</span>

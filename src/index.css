@@ -6,6 +6,8 @@
   --color-midnight-elevated: #10284A;
   --color-teal: #00B8A9;
   --color-teal-hover: #009A8E;
+  /* Darker teal for small text on light backgrounds; the bright teal is too pale to read there */
+  --color-teal-text: #00746B;
   --color-aqua: #00B8A9;
   --color-supporting-mint: #CBD5E1;
   --color-body: #334155;

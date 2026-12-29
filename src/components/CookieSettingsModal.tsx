@@ -78,7 +78,7 @@ export function CookieSettingsModal({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-medium text-[#334155] hover:text-[#00B8A9] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-medium text-[#334155] hover:text-teal-text transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
             <span>{expanded ? 'Less' : 'Manage'}</span>
@@ -109,7 +109,7 @@ export function CookieSettingsModal({
             onClose();
             onNavigate('/privacy');
           }}
-          className="text-[#00B8A9] font-medium underline underline-offset-2 hover:text-[#081A33] transition-colors"
+          className="text-teal-text font-medium underline underline-offset-2 hover:text-[#081A33] transition-colors"
         >
           Privacy policy
         </a>
@@ -123,7 +123,7 @@ export function CookieSettingsModal({
               <p className="font-medium text-[#081A33]">Essential</p>
               <p className="text-[11px] text-[#334155]">Required for core site features</p>
             </div>
-            <span className="text-[11px] font-semibold text-[#00B8A9]">Always on</span>
+            <span className="text-[11px] font-semibold text-teal-text">Always on</span>
           </div>
 
           <div className="flex items-center justify-between gap-3 text-xs">

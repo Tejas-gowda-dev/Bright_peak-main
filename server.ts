@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
+import { handleAssessment } from './api/assess.ts';
 import { BRAND } from './src/data/siteData.ts';
 import { buildLlmsFullTxt, buildLlmsTxt } from './src/utils/aiIndex.ts';
 
@@ -351,6 +352,17 @@ async function createServer() {
         timeline: timeline || 'Flexible',
       },
     });
+  });
+
+  // Instant website assessment. On Vercel, api/assess.ts answers this address itself
+  app.post('/api/assess', async (req, res) => {
+    const clientIp =
+      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+      req.socket.remoteAddress ||
+      'unknown';
+    const { status, body } = await handleAssessment(req.body?.url, clientIp);
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(status).json(body);
   });
 
   const httpServer = http.createServer(app);

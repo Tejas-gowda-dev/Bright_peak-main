@@ -95,6 +95,14 @@ const CORE_PAGES: SearchIndexEntry[] = [
     keywords: 'work portfolio previews case blueprints architecture projects',
   },
   {
+    id: 'page-audit',
+    label: 'Free Website Audit',
+    category: 'Page',
+    description: 'Check your website in seconds and request a free full audit.',
+    route: '/free-website-audit',
+    keywords: 'audit assessment check test website speed seo score report review free',
+  },
+  {
     id: 'page-book-call',
     label: 'Book a Strategy Call',
     category: 'Page',
@@ -216,7 +224,7 @@ export function NotFound4047({
 
         <p className="mt-3.5 text-base leading-[1.6] text-[#334155] max-w-lg mx-auto">
           We couldn&apos;t locate{' '}
-          <code className="font-sans px-2 py-0.5 rounded bg-white border border-[#D5E0EA] text-[13px] text-[#00B8A9] break-all">
+          <code className="font-sans px-2 py-0.5 rounded bg-white border border-[#D5E0EA] text-[13px] text-teal-text break-all">
             {displayPath}
           </code>
           . Search BrightPeak below to jump straight to any service, industry, or page.
@@ -294,7 +302,7 @@ export function NotFound4047({
                               <span className="text-sm font-semibold text-[#081A33] truncate">
                                 {item.label}
                               </span>
-                              <span className="text-[11px] font-medium text-[#00B8A9] shrink-0">
+                              <span className="text-[11px] font-medium text-teal-text shrink-0">
                                 {item.category}
                               </span>
                             </div>
@@ -328,7 +336,7 @@ export function NotFound4047({
             <a
               key={item.label}
               {...internalLink(onNavigate, item.route, item.options)}
-              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-lg bg-white border border-[#D5E0EA] hover:border-[#00B8A9] text-xs font-medium text-[#081A33] hover:text-[#00B8A9] transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-lg bg-white border border-[#D5E0EA] hover:border-[#00B8A9] text-xs font-medium text-[#081A33] hover:text-teal-text transition-colors cursor-pointer"
             >
               {item.label}
             </a>

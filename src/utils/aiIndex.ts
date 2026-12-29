@@ -16,6 +16,7 @@ export function buildLlmsTxt(baseUrl: string): string {
     `- [Industries](${baseUrl}/industries): How the work is adapted for ${INDUSTRIES.length} industries`,
     `- [Work](${baseUrl}/work): Capability previews (illustrations of scope, not client case studies)`,
     `- [About](${baseUrl}/about): How BrightPeak works`,
+    `- [Free website audit](${baseUrl}/free-website-audit): Instant check of any website, with the option to request a full audit`,
     `- [Book a call](${baseUrl}/book-a-call): Free 20-minute strategy call`,
     `- [Privacy](${baseUrl}/privacy): Data and cookie policy`,
     '',

@@ -11,6 +11,7 @@ const STATIC_ROUTES: RoutePath[] = [
   '/services',
   '/industries',
   '/work',
+  '/free-website-audit',
   '/book-a-call',
   '/privacy',
 ];

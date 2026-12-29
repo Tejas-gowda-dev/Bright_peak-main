@@ -90,7 +90,7 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 flex flex-col items-start">
-              <p className="text-sm font-semibold text-[#00B8A9]">
+              <p className="text-sm font-semibold text-teal-text">
                 About Brightpeak
               </p>
 

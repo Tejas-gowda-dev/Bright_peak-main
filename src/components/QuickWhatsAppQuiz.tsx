@@ -90,6 +90,8 @@ function getPageLabel(route?: RoutePath): string {
       return 'Industries';
     case '/book-a-call':
       return 'Book a Call';
+    case '/free-website-audit':
+      return 'Free Website Audit';
     case '/about':
       return 'About';
     case '/work':
@@ -286,7 +288,7 @@ export function QuickWhatsAppQuiz({
           <span className="font-semibold text-[#081A33] tabular-nums">
             {progressLabel}
           </span>
-          <span className="text-[#00B8A9] font-medium">{progressCue}</span>
+          <span className="text-teal-text font-medium">{progressCue}</span>
         </div>
 
         <div

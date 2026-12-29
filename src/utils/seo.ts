@@ -53,6 +53,12 @@ const ROUTE_META: Record<RoutePath, RouteMeta> = {
       'Preview the scope, deliverables and tools behind BrightPeak websites, design systems, online stores, SEO foundations and ad campaigns.',
     label: 'Work',
   },
+  '/free-website-audit': {
+    title: 'Free Instant Website Audit Tool | BrightPeak',
+    description:
+      'Check your website in seconds. See what to fix for Google, phones, speed, security and enquiries, then request a free full audit from BrightPeak.',
+    label: 'Free Website Audit',
+  },
   '/book-a-call': {
     title: 'Book a Free 20-Minute Strategy Call | BrightPeak',
     description:
@@ -92,6 +98,7 @@ export function getIndexablePaths(): string[] {
     ...INDUSTRIES.map((i) => `/industries/${i.id}`),
     '/work',
     '/about',
+    '/free-website-audit',
     '/book-a-call',
     '/privacy',
   ];

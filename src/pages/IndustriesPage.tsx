@@ -35,7 +35,7 @@ export function IndustriesPage({ industryId, onNavigate, reducedMotion }: Indust
             {industry && (
               <a
                 {...internalLink(onNavigate, '/industries')}
-                className="inline-flex min-h-11 items-center gap-1.5 mb-3 text-sm font-semibold text-[#00B8A9] hover:text-[#081A33] transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 mb-3 text-sm font-semibold text-teal-text hover:text-[#081A33] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>All industries</span>
@@ -88,7 +88,7 @@ export function IndustriesPage({ industryId, onNavigate, reducedMotion }: Indust
                       <IconComp className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-base font-semibold leading-snug group-hover:text-[#00B8A9] transition-colors">
+                      <span className="block text-base font-semibold leading-snug group-hover:text-teal-text transition-colors">
                         {ind.name}
                       </span>
                       {!industry && (
@@ -160,7 +160,7 @@ function IndustryDetail({ industry: activeIndustry, onNavigate, reducedMotion }:
                 </div>
 
                 <div className="rounded-2xl bg-[#E6EEF5] p-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#00B8A9] mb-2.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-teal-text mb-2.5">
                     <Lightbulb className="w-4 h-4 text-[#00B8A9] shrink-0" />
                     <h3>How Brightpeak Helps</h3>
                   </div>

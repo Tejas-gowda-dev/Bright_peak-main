@@ -27,6 +27,7 @@ const PAGE_LINKS: { label: string; to: NavTarget }[] = [
   { label: "Industries", to: "/industries" },
   { label: "Work", to: "/work" },
   { label: "About", to: "/about" },
+  { label: "Free Website Audit", to: "/free-website-audit" },
   { label: "Book a Call", to: "/book-a-call" },
 ];
 

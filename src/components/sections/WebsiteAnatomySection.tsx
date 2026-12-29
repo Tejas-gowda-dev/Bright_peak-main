@@ -292,7 +292,7 @@ export function WebsiteAnatomySection({
                         >
                           <p
                             className={`text-[12.5px] font-semibold ${
-                              isStyledLive ? 'text-[#CBD5E1]' : 'text-[#00B8A9]'
+                              isStyledLive ? 'text-[#CBD5E1]' : 'text-teal-text'
                             }`}
                           >
                             Your message
@@ -315,7 +315,7 @@ export function WebsiteAnatomySection({
 
                         {/* Your Proof */}
                         <div className="rounded-xl p-4 bg-[#FFFFFF] shadow-[0_2px_10px_rgba(8,26,51,0.04)]">
-                          <p className="text-[12.5px] font-semibold text-[#00B8A9]">
+                          <p className="text-[12.5px] font-semibold text-teal-text">
                             Your proof
                           </p>
                           <div
@@ -347,7 +347,7 @@ export function WebsiteAnatomySection({
 
                         {/* Your Services */}
                         <div className="rounded-xl p-4 bg-[#FFFFFF] shadow-[0_2px_10px_rgba(8,26,51,0.04)]">
-                          <p className="text-[12.5px] font-semibold text-[#00B8A9]">
+                          <p className="text-[12.5px] font-semibold text-teal-text">
                             Your services
                           </p>
                           <div

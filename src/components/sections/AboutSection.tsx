@@ -41,7 +41,7 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
 
             {/* Compact About Copy, Highlights & CTA */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              <p className="text-sm font-semibold text-[#00B8A9]">
+              <p className="text-sm font-semibold text-teal-text">
                 About Brightpeak
               </p>
 
