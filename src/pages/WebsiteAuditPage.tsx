@@ -38,12 +38,12 @@ export function WebsiteAuditPage({ reducedMotion }: { reducedMotion: boolean }) 
 
       <section className="pb-20 sm:pb-28">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold">What we check</h2>
+          <h2 className="type-h2">What we check</h2>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             {CHECKED_AREAS.map((area) => (
               <div key={area.title}>
-                <h3 className="font-display text-lg font-bold">{area.title}</h3>
-                <p className="mt-2 text-base leading-[1.6] text-[#334155]">{area.text}</p>
+                <h3 className="type-card">{area.title}</h3>
+                <p className="mt-2 type-body text-[#334155]">{area.text}</p>
               </div>
             ))}
           </div>

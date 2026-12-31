@@ -38,7 +38,7 @@ export function TabGroup<T extends string = string>({
       {items.map((item) => {
         const selected = item.value === value;
         const className = cn(
-          'inline-flex min-h-11 min-w-0 items-center rounded-xl px-3.5 py-2 text-left text-sm font-medium leading-snug transition-colors cursor-pointer',
+          'inline-flex min-h-11 min-w-0 items-center rounded-xl px-3.5 py-2 text-left text-sm font-semibold leading-snug transition-colors cursor-pointer',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9]',
           selected ? 'bg-[#081A33] text-white' : 'bg-white text-[#081A33] hover:bg-[#DCE7F0]'
         );

@@ -83,7 +83,7 @@ export function GlassButton(props: GlassButtonProps) {
   };
 
   const baseClass = cn(
-    'group/glass waterline-btn inline-flex items-center justify-center max-w-full font-medium whitespace-nowrap shrink-0 disabled:opacity-60 disabled:pointer-events-none',
+    'group/glass waterline-btn inline-flex items-center justify-center max-w-full font-semibold whitespace-nowrap shrink-0 disabled:opacity-60 disabled:pointer-events-none',
     SIZE_CLASSES[size],
     TONE_CLASSES[tone],
     props.as !== 'span' &&

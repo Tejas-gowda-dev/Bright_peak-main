@@ -36,9 +36,9 @@ export function PortfolioSection({
               mode="reveal"
               reducedMotion={reducedMotion}
               text="Portfolio"
-              className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.14] text-[#F4F8FB]"
+              className="type-h2 text-[#F4F8FB]"
             />
-            <p className="mt-4 text-base leading-[1.6] text-[#CBD5E1] max-w-xl">
+            <p className="mt-4 type-body text-[#CBD5E1]">
               Explore selected digital architectures across Website Development, UI/UX Design,
               eCommerce Solutions, and SEO &amp; Digital Marketing. Select any project to inspect
               deliverables and technical stack.
@@ -79,18 +79,18 @@ export function PortfolioSection({
                 </button>
 
                 <div className="p-6 sm:p-8">
-                  <p className="text-xs font-medium text-[#CBD5E1]">
+                  <p className="text-xs font-semibold text-[#CBD5E1]">
                     {preview.relatedService}
                   </p>
-                  <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug text-[#F4F8FB]">
+                  <h3 className="mt-2 type-card text-[#F4F8FB]">
                     {preview.title}
                   </h3>
-                  <p className="mt-3 text-base leading-[1.6] text-[#CBD5E1]">
+                  <p className="mt-3 type-body text-[#CBD5E1]">
                     {preview.summary}
                   </p>
 
                   {/* Clean Plain-Text Stack Line (No Pill Badges) */}
-                  <p className="mt-5 text-xs font-medium text-[#CBD5E1]">
+                  <p className="mt-5 text-xs font-semibold text-[#CBD5E1]">
                     {preview.stack.join(' · ')}
                   </p>
                 </div>

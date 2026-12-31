@@ -28,10 +28,10 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
     <div className="pt-[88px] sage-mint-gradient text-[#081A33]">
       <section className="py-20 sm:py-28">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold leading-[1.08] max-w-3xl">
+          <h1 className="type-h1 max-w-3xl">
             Architectural previews of the systems BrightPeak designs and ships
           </h1>
-          <p className="mt-6 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-2xl">
+          <p className="mt-6 type-lead text-[#334155]">
             Each preview below documents a concrete website, SEO, paid ad, or hosting architecture,
             deliverable scope, and reference stack.
           </p>
@@ -67,12 +67,12 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
                   </div>
 
                   <div className="p-7">
-                    <p className="text-xs font-medium text-teal-text mb-3">{preview.scopeLabel}</p>
+                    <p className="text-xs font-semibold text-teal-text mb-3">{preview.scopeLabel}</p>
 
-                    <h2 className="font-display text-2xl font-bold text-[#081A33]">
+                    <h2 className="type-card text-[#081A33]">
                       {preview.title}
                     </h2>
-                    <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                    <p className="mt-3 type-body text-[#334155]">
                       {preview.architectureOverview}
                     </p>
                   </div>
@@ -84,7 +84,7 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
                     <button
                       type="button"
                       onClick={() => onSelectPreview(preview)}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#081A33] hover:text-teal-text cursor-pointer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#081A33] hover:text-teal-text cursor-pointer"
                     >
                       <span>
                         Inspect Blueprint<span className="sr-only"> for {preview.title}</span>
@@ -96,7 +96,7 @@ export function WorkPage({ onSelectPreview, onNavigate }: WorkPageProps) {
                       onClick={() =>
                         onNavigate('#quick-inquiry', { service: preview.relatedService })
                       }
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-teal-text hover:text-[#081A33] cursor-pointer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-teal-text hover:text-[#081A33] cursor-pointer"
                     >
                       <span>
                         Start Similar<span className="sr-only"> to {preview.title}</span>

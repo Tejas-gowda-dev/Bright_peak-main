@@ -45,7 +45,7 @@ export function EditorialImage({
             <path d="M15.2 4.5L20.1 13L15.2 10.6L10.3 13L15.2 4.5Z" fill="#F4F8FB" />
           </svg>
           {fallbackTitle && (
-            <span className="text-sm font-medium text-[#F4F8FB]">
+            <span className="text-sm font-semibold text-[#F4F8FB]">
               {fallbackTitle}
             </span>
           )}

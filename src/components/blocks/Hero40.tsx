@@ -116,14 +116,14 @@ export function Hero40({
             <HeadingTag
               id={id ? `${id}-heading` : undefined}
               className={cn(
-                'mt-5 font-semibold tracking-[-0.03em] leading-[1.08] text-[#081A33]',
-                headingLevel === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-[2.65rem]'
+                'mt-5 text-[#081A33]',
+                headingLevel === 'h1' ? 'type-h1' : 'type-h2'
               )}
             >
               {heading}
             </HeadingTag>
 
-            <p className="mt-5 text-base leading-[1.6] text-[#334155] max-w-xl">
+            <p className="mt-5 type-body text-[#334155]">
               {description}
             </p>
 
@@ -185,7 +185,7 @@ export function Hero40({
                         >
                           {stage.step}
                         </span>
-                        <span className="text-xs sm:text-[13px] font-medium truncate">
+                        <span className="text-xs sm:text-[13px] font-semibold truncate">
                           {stage.title}
                         </span>
                       </span>
@@ -279,7 +279,7 @@ export function Hero40({
                         </span>
 
                         {isActive && (
-                          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#081A33]/75 border border-white/15 text-[11px] font-medium text-[#00B8A9] backdrop-blur-xs">
+                          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#081A33]/75 border border-white/15 text-[11px] font-semibold text-[#00B8A9] backdrop-blur-xs">
                             {stage.outputLabel}
                           </span>
                         )}
@@ -310,10 +310,10 @@ export function Hero40({
                             <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#00B8A9]">
                               Stage {stage.step} · {stage.subtitle}
                             </p>
-                            <h3 className="mt-1.5 font-display text-2xl sm:text-[1.75rem] font-bold tracking-[-0.02em] text-white">
+                            <h3 className="mt-1.5 type-card text-white">
                               {stage.title}
                             </h3>
-                            <p className="mt-2.5 text-base leading-[1.6] text-[#D5E0EA]">
+                            <p className="mt-2.5 type-body text-[#D5E0EA]">
                               {stage.description}
                             </p>
                           </div>

@@ -78,7 +78,7 @@ export function CookieSettingsModal({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-medium text-[#334155] hover:text-teal-text transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-semibold text-[#334155] hover:text-teal-text transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
             <span>{expanded ? 'Less' : 'Manage'}</span>
@@ -99,7 +99,7 @@ export function CookieSettingsModal({
       {/* Concise Single-Sentence Explanation */}
       <p
         id="cookie-settings-description"
-        className="mt-1.5 text-sm leading-[1.6] text-[#334155]"
+        className="mt-1.5 text-sm leading-[1.55] text-[#334155]"
       >
         We use cookies to keep BrightPeak fast and measure visits.{' '}
         <a
@@ -109,7 +109,7 @@ export function CookieSettingsModal({
             onClose();
             onNavigate('/privacy');
           }}
-          className="text-teal-text font-medium underline underline-offset-2 hover:text-[#081A33] transition-colors"
+          className="text-teal-text font-semibold underline underline-offset-2 hover:text-[#081A33] transition-colors"
         >
           Privacy policy
         </a>
@@ -120,7 +120,7 @@ export function CookieSettingsModal({
         <div className="mt-3 pt-3 border-t border-[#081A33]/10 space-y-2.5">
           <div className="flex items-center justify-between gap-3 text-xs">
             <div>
-              <p className="font-medium text-[#081A33]">Essential</p>
+              <p className="font-semibold text-[#081A33]">Essential</p>
               <p className="text-[11px] text-[#334155]">Required for core site features</p>
             </div>
             <span className="text-[11px] font-semibold text-teal-text">Always on</span>
@@ -128,7 +128,7 @@ export function CookieSettingsModal({
 
           <div className="flex items-center justify-between gap-3 text-xs">
             <div>
-              <p id="cookie-analytics-label" className="font-medium text-[#081A33]">
+              <p id="cookie-analytics-label" className="font-semibold text-[#081A33]">
                 Analytics
               </p>
               <p className="text-[11px] text-[#334155]">Page performance &amp; traffic insights</p>
@@ -153,7 +153,7 @@ export function CookieSettingsModal({
 
           <div className="flex items-center justify-between gap-3 text-xs">
             <div>
-              <p id="cookie-marketing-label" className="font-medium text-[#081A33]">
+              <p id="cookie-marketing-label" className="font-semibold text-[#081A33]">
                 Marketing
               </p>
               <p className="text-[11px] text-[#334155]">Google &amp; Meta ad measurement</p>

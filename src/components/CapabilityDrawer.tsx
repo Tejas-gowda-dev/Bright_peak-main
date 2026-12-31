@@ -47,7 +47,7 @@ export function CapabilityDrawer({ preview, onClose, onNavigate }: CapabilityDra
         className="relative z-10 w-full max-w-2xl bg-white text-[#081A33] h-full overflow-y-auto border-l border-[#D5E0EA] flex flex-col"
       >
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 sm:px-8 py-5 bg-white border-b border-[#D5E0EA]">
-          <p className="text-xs font-medium text-[#334155]">{preview.scopeLabel}</p>
+          <p className="text-xs font-semibold text-[#334155]">{preview.scopeLabel}</p>
           <button
             type="button"
             onClick={onClose}
@@ -69,16 +69,16 @@ export function CapabilityDrawer({ preview, onClose, onNavigate }: CapabilityDra
           />
 
           <div>
-            <p className="text-xs font-medium text-teal-text mb-2">
+            <p className="text-xs font-semibold text-teal-text mb-2">
               {preview.category} · Architectural Blueprint
             </p>
             <h2
               id="capability-drawer-title"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#081A33]"
+              className="type-h2 text-[#081A33]"
             >
               {preview.title}
             </h2>
-            <p className="mt-4 text-base leading-[1.6] text-[#334155]">
+            <p className="mt-4 type-body text-[#334155]">
               {preview.architectureOverview}
             </p>
           </div>
@@ -91,7 +91,7 @@ export function CapabilityDrawer({ preview, onClose, onNavigate }: CapabilityDra
               {preview.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-base leading-[1.6] text-[#081A33]"
+                  className="type-body flex items-start gap-3 text-[#081A33]"
                 >
                   <Check className="w-4 h-4 mt-1 shrink-0 text-[#00B8A9]" aria-hidden="true" />
                   <span>{item}</span>
@@ -118,7 +118,7 @@ export function CapabilityDrawer({ preview, onClose, onNavigate }: CapabilityDra
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#D5E0EA] text-sm leading-[1.6] text-[#334155]">
+          <div className="pt-6 border-t border-[#D5E0EA] text-sm leading-[1.55] text-[#334155]">
             Note: This entry is an editorial capability preview illustrating BrightPeak’s
             engineering architecture and deliverables rather than a fabricated client claim.
           </div>

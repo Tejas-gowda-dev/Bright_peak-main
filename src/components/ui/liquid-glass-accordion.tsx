@@ -102,7 +102,7 @@ const NF_CSS = `
 .nf-q{
   all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;min-height:64px;
   padding:16px 16px 16px 22px;border-radius:${R}px;cursor:pointer;
-  color:var(--f-fg);font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.38;letter-spacing:0em;
+  color:var(--f-fg);font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.38;letter-spacing:0;
   user-select:none;-webkit-user-select:none;transition:color .2s ease
 }
 .nf-q:hover{color:#00B8A9}
@@ -136,7 +136,8 @@ const NF_CSS = `
 .nf-inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .5s}
 .nf-item[data-open="true"] .nf-inner{visibility:visible;transition:visibility 0s}
 .nf-a{
-  padding:0 58px 22px 22px;color:var(--f-soft);font-size:16px;line-height:1.6;
+  box-sizing:border-box;max-width:calc(var(--measure) + 80px);
+  padding:0 58px 22px 22px;color:var(--f-soft);font-size:16px;line-height:1.55;
   opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .4s
 }
 .nf-a[data-has-prefix="true"]{padding-left:52px}

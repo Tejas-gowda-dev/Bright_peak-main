@@ -112,17 +112,17 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
   return (
     <div className="pt-[88px] sage-mint-gradient text-[#081A33]">
       <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
-        <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1]">
+        <h1 className="type-h1">
           Terms of Service
         </h1>
-        <p className="mt-5 text-base leading-[1.6] text-[#334155]">Last updated 29 December 2026</p>
+        <p className="mt-5 type-body text-[#334155]">Last updated 29 December 2026</p>
 
         <div className="mt-12 space-y-10">
           {sections.map((section) => (
             <section key={section.title}>
-              <h2 className="font-display text-xl sm:text-2xl font-bold">{section.title}</h2>
+              <h2 className="type-h2">{section.title}</h2>
               {section.body.map((paragraph, idx) => (
-                <p key={idx} className="mt-3 max-w-3xl text-base leading-[1.6] text-[#334155]">
+                <p key={idx} className="mt-3 type-body text-[#334155]">
                   {paragraph}
                 </p>
               ))}

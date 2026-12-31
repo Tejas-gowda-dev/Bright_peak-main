@@ -213,24 +213,24 @@ export function NotFound4047({
   return (
     <section
       aria-labelledby="not-found-heading"
-      className="relative min-h-[calc(100dvh-88px)] pt-[116px] pb-20 sm:pb-28 sage-mint-gradient text-[#081A33] overflow-hidden flex items-center justify-center"
+      className="relative min-h-[calc(100dvh-88px)] pt-[116px] sm:pt-[148px] pb-20 sm:pb-28 sage-mint-gradient text-[#081A33] overflow-hidden flex items-center justify-center"
     >
       <div className="relative z-10 w-full max-w-[660px] mx-auto px-5 sm:px-8 text-center">
         <p
           aria-hidden="true"
-          className="font-display text-[4.75rem] sm:text-[6.5rem] font-extrabold leading-none text-[#081A33] select-none"
+          className="font-display text-[4.75rem] sm:text-[6.5rem] font-bold leading-none text-[#081A33] select-none"
         >
           404
         </p>
 
         <h1
           id="not-found-heading"
-          className="mt-4 font-display text-2xl sm:text-4xl font-extrabold leading-[1.14] text-[#081A33]"
+          className="mt-4 type-h1 text-[#081A33]"
         >
           This page drifted off our radar
         </h1>
 
-        <p className="mt-3.5 text-base leading-[1.6] text-[#334155] max-w-lg mx-auto">
+        <p className="mt-3.5 type-body text-[#334155] mx-auto">
           We couldn&apos;t locate{' '}
           <code className="font-sans px-2 py-0.5 rounded bg-white border border-[#D5E0EA] text-[13px] text-teal-text break-all">
             {displayPath}
@@ -310,7 +310,7 @@ export function NotFound4047({
                               <span className="text-sm font-semibold text-[#081A33] truncate">
                                 {item.label}
                               </span>
-                              <span className="text-[11px] font-medium text-teal-text shrink-0">
+                              <span className="text-[11px] font-semibold text-teal-text shrink-0">
                                 {item.category}
                               </span>
                             </div>
@@ -325,7 +325,7 @@ export function NotFound4047({
                 </ul>
               ) : (
                 <div role="status" className="px-5 py-6 text-center">
-                  <p className="text-sm font-medium text-[#081A33]">
+                  <p className="text-sm font-semibold text-[#081A33]">
                     No matching results for &ldquo;{query.trim()}&rdquo;
                   </p>
                   <p className="mt-1 text-xs text-[#334155]">
@@ -344,7 +344,7 @@ export function NotFound4047({
             <a
               key={item.label}
               {...internalLink(onNavigate, item.route, item.options)}
-              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-lg bg-white border border-[#D5E0EA] hover:border-[#00B8A9] text-xs font-medium text-[#081A33] hover:text-teal-text transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-lg bg-white border border-[#D5E0EA] hover:border-[#00B8A9] text-xs font-semibold text-[#081A33] hover:text-teal-text transition-colors cursor-pointer"
             >
               {item.label}
             </a>

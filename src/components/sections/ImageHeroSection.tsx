@@ -45,14 +45,14 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
         <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-[680px] lg:max-w-[760px] text-center flex flex-col items-center">
             {/* Simple Descriptor Line */}
-            <p className="text-[11.5px] sm:text-[13.5px] font-semibold text-[#081A33] leading-relaxed mb-4 sm:mb-5 text-balance">
+            <p className="text-[11.5px] sm:text-[13.5px] font-semibold text-[#081A33] leading-relaxed mb-4 sm:mb-5 max-w-none text-balance">
               Web Development • SEO • Google &amp; Meta Ads • Digital Support
             </p>
 
             {/* Primary Display Headline */}
             <h1
               id="hero-heading"
-              className="font-display text-[clamp(36px,9.6vw,42px)] sm:text-[48px] lg:text-[clamp(56px,4.45vw,64px)] font-extrabold leading-[1.12] text-[#081A33] text-balance"
+              className="type-h1 text-[#081A33] text-balance"
             >
               <span className="block">Websites That Build Trust.</span>
               <span className="block mt-1.5">
@@ -61,7 +61,7 @@ export function ImageHeroSection({ onNavigate }: ImageHeroSectionProps) {
             </h1>
 
             {/* Supporting Value Proposition */}
-            <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-[540px] xl:max-w-[590px]">
+            <p className="mt-5 sm:mt-6 type-lead text-[#334155]">
               Brightpeak designs, develops, and markets fast, mobile-first websites for growing
               businesses—handling everything from domain setup and UI/UX design to Google Search
               rankings and high-converting ad campaigns under one roof.

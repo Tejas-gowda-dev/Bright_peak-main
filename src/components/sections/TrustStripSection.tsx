@@ -43,17 +43,17 @@ export function TrustStripSection() {
                 key={pillar.title}
                 className="rounded-[22px] bg-white p-5 sm:p-6 xl:p-5 shadow-[0_14px_38px_-18px_rgba(8,26,51,0.14)]"
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5 xl:flex-col xl:items-start xl:gap-3">
                   <Icon
                     className="w-[22px] h-[22px] shrink-0 text-[#00B8A9]"
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
-                  <h2 className="font-display text-base sm:text-[17px] xl:text-base font-bold leading-snug text-[#081A33]">
+                  <h2 className="type-card text-[#081A33]">
                     {pillar.title}
                   </h2>
                 </div>
-                <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-3 type-body text-[#334155]">
                   {pillar.description}
                 </p>
               </div>

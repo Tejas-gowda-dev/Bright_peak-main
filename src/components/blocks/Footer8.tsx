@@ -81,7 +81,7 @@ export function Footer8({
         {/* Email call to action */}
         <div className="flex flex-col items-start gap-5 sm:gap-6">
           <div className="flex max-w-full items-center gap-3 sm:gap-6">
-            <h2 className="min-w-0 font-display text-[clamp(1rem,5.3vw,4.5rem)] font-bold leading-tight whitespace-nowrap">
+            <h2 className="min-w-0 font-display text-[clamp(1rem,5.3vw,3rem)] font-bold leading-tight whitespace-nowrap">
               <a
                 href={`mailto:${BRAND.email}`}
                 className={`hover:text-[#00B8A9] transition-colors ${FOCUS_CLASS}`}
@@ -162,7 +162,7 @@ export function Footer8({
                   <span>WhatsApp Support</span>
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 py-2 text-base leading-[1.6] text-[#CBD5E1]">
+              <li className="type-body flex items-start gap-2.5 py-2 text-[#CBD5E1]">
                 <MapPin className="w-4 h-4 text-[#00B8A9] shrink-0 mt-1" aria-hidden="true" />
                 <span>{BRAND.address}</span>
               </li>

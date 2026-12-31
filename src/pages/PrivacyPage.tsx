@@ -33,10 +33,10 @@ export function PrivacyPage({
       {/* Header */}
       <section className="py-16 sm:py-24">
         <div className="max-w-[960px] mx-auto px-5 sm:px-8">
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1] text-[#081A33]">
+          <h1 className="type-h1 text-[#081A33]">
             How BrightPeak protects your data and uses cookies
           </h1>
-          <p className="mt-5 text-base leading-[1.6] text-[#334155] max-w-2xl">
+          <p className="mt-5 type-body text-[#334155]">
             Transparency is part of how we build websites, SEO foundations, and paid ad campaigns.
             Below is a plain-language overview of what information we collect, how cookie consent
             works on this website, and how you can update your choices at any time.
@@ -65,7 +65,7 @@ export function PrivacyPage({
           <div className="rounded-2xl bg-white border border-[#D5E0EA] p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
               <div>
-                <h2 className="font-display text-xl font-bold text-[#081A33]">
+                <h2 className="type-card text-[#081A33]">
                   Your current cookie preferences
                 </h2>
                 <p className="mt-1 text-sm text-[#334155]">
@@ -80,10 +80,10 @@ export function PrivacyPage({
             <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="rounded-xl bg-[#E6EEF5] p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#081A33]">Essential</h3>
+                  <h3 className="type-card text-[#081A33]">Essential</h3>
                   <span className="text-xs font-semibold text-teal-text">Always on</span>
                 </div>
-                <p className="mt-2 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-2 type-body text-[#334155]">
                   Powers core site navigation, strategy-call inquiry submission, WhatsApp quick
                   composer state, and remembers your cookie choice for 180 days.
                 </p>
@@ -91,10 +91,10 @@ export function PrivacyPage({
 
               <div className="rounded-xl bg-[#E6EEF5] p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#081A33]">Analytics</h3>
+                  <h3 className="type-card text-[#081A33]">Analytics</h3>
                   <span className="text-xs font-semibold text-[#081A33]">{analyticsStatus}</span>
                 </div>
-                <p className="mt-2 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-2 type-body text-[#334155]">
                   Loaded strictly after your consent. Helps BrightPeak measure visit counts, Core
                   Web Vitals, and which service pages answer visitor questions best via Google
                   Analytics (GA4).
@@ -103,10 +103,10 @@ export function PrivacyPage({
 
               <div className="rounded-xl bg-[#E6EEF5] p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#081A33]">Marketing</h3>
+                  <h3 className="type-card text-[#081A33]">Marketing</h3>
                   <span className="text-xs font-semibold text-[#081A33]">{marketingStatus}</span>
                 </div>
-                <p className="mt-2 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-2 type-body text-[#334155]">
                   Loaded strictly after your consent. Measures Google Ads and Meta Pixel campaign
                   performance so we only invest in outreach relevant to businesses seeking websites
                   and digital growth.
@@ -121,10 +121,10 @@ export function PrivacyPage({
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E6EEF5] text-[#00B8A9]">
                 <ShieldCheck className="w-5 h-5" />
               </span>
-              <h2 className="mt-4 font-display text-lg font-bold text-[#081A33]">
+              <h2 className="mt-4 type-card text-[#081A33]">
                 Information you share with us
               </h2>
-              <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-3 type-body text-[#334155]">
                 When you book a strategy call, submit our project inquiry form, email{' '}
                 <a
                   href={`mailto:${BRAND.email}`}
@@ -135,7 +135,7 @@ export function PrivacyPage({
                 , or message us on WhatsApp, we collect only the contact details and project context
                 you intentionally submit so we can respond and prepare tailored recommendations.
               </p>
-              <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-3 type-body text-[#334155]">
                 When you use our free website audit, our server opens the address you enter to check
                 it. We do not save the address or the results. We only receive them if you send them
                 to us on WhatsApp or by email.
@@ -146,10 +146,10 @@ export function PrivacyPage({
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E6EEF5] text-[#00B8A9]">
                 <Lock className="w-5 h-5" />
               </span>
-              <h2 className="mt-4 font-display text-lg font-bold text-[#081A33]">
+              <h2 className="mt-4 type-card text-[#081A33]">
                 How we safeguard &amp; retain data
               </h2>
-              <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-3 type-body text-[#334155]">
                 We never sell, rent, or trade client or inquiry data to third-party brokers. Optional
                 analytics and ad pixels remain blocked by default until you opt in, and revoking
                 consent clears non-essential tracking cookies immediately. You can request access,
@@ -167,7 +167,7 @@ export function PrivacyPage({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-white border border-[#D5E0EA] text-[#081A33] p-6 sm:p-8 shadow-[0_8px_28px_rgba(8,26,51,0.04)]">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#081A33]">
+              <h2 className="type-card text-[#081A33]">
                 Questions about privacy or a new project?
               </h2>
               <p className="mt-1 text-sm text-[#334155]">

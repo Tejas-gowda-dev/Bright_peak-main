@@ -50,12 +50,12 @@ const CORE_VALUE_CARDS: DealCard[] = CORE_VALUES.map((value) => {
             <span className="inline-flex h-[10.5cqw] w-[10.5cqw] min-h-10 min-w-10 max-h-12 max-w-12 items-center justify-center rounded-2xl bg-[var(--deal-icon-bg,#F4F8FB)] text-[var(--deal-accent,#00B8A9)] shrink-0">
               <IconComp className="h-[52%] w-[52%]" strokeWidth={1.9} aria-hidden="true" />
             </span>
-            <h3 className="font-display text-[clamp(1.15rem,5.2cqw,1.55rem)] font-bold leading-[1.18] text-[var(--deal-ink,#081A33)]">
+            <h3 className="type-card text-[var(--deal-ink,#081A33)]">
               {value.title}
             </h3>
           </div>
 
-          <p className="text-base leading-[1.6] text-[var(--deal-mute,#334155)]">
+          <p className="type-body text-[var(--deal-mute,#334155)]">
             {value.description}
           </p>
         </div>
@@ -100,14 +100,14 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
                 mode="reveal"
                 reducedMotion={reducedMotion}
                 text="One Partner for Your Entire Digital Presence."
-                className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.09] text-[#081A33]"
+                className="mt-3 type-h1 text-[#081A33]"
               />
 
-              <p className="mt-4 text-lg sm:text-[21px] font-medium leading-[1.45] text-[#081A33] max-w-[38ch]">
+              <p className="mt-4 type-lead font-semibold text-[#081A33]">
                 Websites that build instant trust. Digital marketing that brings real customers.
               </p>
 
-              <div className="mt-7 space-y-5 text-base sm:text-[17px] leading-[1.6] text-[#334155] max-w-[62ch]">
+              <div className="mt-7 type-lead space-y-5 text-[#334155]">
                 <p>
                   Most businesses end up juggling three or four different vendors—one for the
                   website, another for hosting, someone else for SEO, and a separate freelancer for
@@ -173,12 +173,12 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
             >
               <h2
                 id="core-values-heading"
-                className="font-display text-[clamp(2.2rem,5.2vw,4rem)] font-bold leading-[1.08] text-[#081A33]"
+                className="type-h2 text-[#081A33]"
               >
                 <span className="block">Our Core Values</span>
                 <span className="block mt-2">Built to Last</span>
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#334155]">
+              <p className="mt-4 type-body mx-auto text-[#334155]">
                 Scroll to explore the four principles behind every project we ship
               </p>
             </div>
@@ -211,11 +211,11 @@ export function AboutPage({ onNavigate, reducedMotion }: AboutPageProps) {
             <div className="max-w-2xl">
               <h2
                 id="about-cta-heading"
-                className="font-display text-2xl sm:text-4xl font-bold leading-[1.16] text-[#FFFFFF]"
+                className="type-h2 text-[#FFFFFF]"
               >
                 Want to know how we can improve your online presence?
               </h2>
-              <p className="mt-4 text-base sm:text-[17px] leading-[1.6] text-[#CBD5E1]">
+              <p className="mt-4 type-lead text-[#CBD5E1]">
                 Let&apos;s have a quick 15-minute chat about your business and map out a practical
                 plan—no pressure, no technical jargon.
               </p>

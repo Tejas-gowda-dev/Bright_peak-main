@@ -40,7 +40,7 @@ function StepArtifactVisual({ index }: { index: number }) {
           <p className="text-sm font-semibold text-[#081A33]">
             Approved Page Plan
           </p>
-          <div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 text-xs sm:text-sm font-medium text-[#081A33]">
+          <div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-[#081A33]">
             {['Home', 'Services', 'Portfolio', 'About', 'FAQ', 'Contact'].map((page) => (
               <div
                 key={page}
@@ -60,15 +60,15 @@ function StepArtifactVisual({ index }: { index: number }) {
           <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-[#CBD5E1]">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
               <span>Primary Goal</span>
-              <span className="font-medium text-[#CBD5E1]">Leads, Showcase, or Store</span>
+              <span className="font-semibold text-[#CBD5E1]">Leads, Showcase, or Store</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
               <span>Key Features</span>
-              <span className="font-medium text-[#CBD5E1]">Scoped &amp; Agreed</span>
+              <span className="font-semibold text-[#CBD5E1]">Scoped &amp; Agreed</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
               <span>Timeline &amp; Budget</span>
-              <span className="font-medium text-[#CBD5E1]">Locked Together</span>
+              <span className="font-semibold text-[#CBD5E1]">Locked Together</span>
             </div>
           </div>
         </div>
@@ -104,7 +104,7 @@ function StepArtifactVisual({ index }: { index: number }) {
         <div className="rounded-[18px] sm:rounded-[20px] bg-[#081A33] text-[#F4F8FB] p-4 sm:p-6">
           <div className="flex items-center gap-2.5 text-[#CBD5E1]">
             <Type className="w-4 h-4 shrink-0" />
-            <span className="text-xs font-medium">Typography &amp; Layout Approval</span>
+            <span className="text-xs font-semibold">Typography &amp; Layout Approval</span>
           </div>
           <p className="mt-3 sm:mt-4 font-display text-xl sm:text-2xl font-bold text-[#F4F8FB] leading-tight">
             Reach Your Digital Peak
@@ -188,7 +188,7 @@ function StepArtifactVisual({ index }: { index: number }) {
                       {device.label}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-text shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-text shrink-0">
                     <Check className="w-3 h-3" strokeWidth={2.5} />
                     <span>Passed</span>
                   </span>
@@ -203,7 +203,7 @@ function StepArtifactVisual({ index }: { index: number }) {
             <p className="text-sm font-semibold text-[#F4F8FB]">
               Major Browsers Verified
             </p>
-            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs font-medium text-[#CBD5E1]">
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3 text-center text-xs font-semibold text-[#CBD5E1]">
               {['Chrome', 'Safari', 'Edge'].map((browser) => (
                 <div key={browser} className="rounded-xl bg-[#10284A] py-2 sm:py-2.5 px-2 sm:px-3 text-[#F4F8FB]">
                   {browser}
@@ -257,7 +257,7 @@ function StepArtifactVisual({ index }: { index: number }) {
                 className="flex items-center gap-2.5 rounded-xl bg-[#10284A] px-3 sm:px-3.5 py-2.5 sm:py-3 text-[#F4F8FB]"
               >
                 <Icon className="w-4 h-4 text-[#00B8A9] shrink-0" strokeWidth={1.9} />
-                <span className="font-medium text-xs sm:text-[13px]">{item.label}</span>
+                <span className="font-semibold text-xs sm:text-[13px]">{item.label}</span>
               </div>
             );
           })}
@@ -281,7 +281,7 @@ function StepArtifactVisual({ index }: { index: number }) {
                 className="flex items-center gap-2.5 sm:gap-3 rounded-xl bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-[#081A33]"
               >
                 <Icon className="w-4 h-4 text-[#00B8A9] shrink-0" strokeWidth={1.9} />
-                <span className="font-medium">{support.label}</span>
+                <span className="font-semibold">{support.label}</span>
               </div>
             );
           })}
@@ -357,11 +357,11 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
           </p>
           <h2
             id="process-heading"
-            className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.12] text-[#081A33]"
+            className="type-h2 text-[#081A33]"
           >
             Our 5-Step Web Development Process
           </h2>
-          <p className="mt-4 text-base sm:text-[17px] leading-[1.6] text-[#334155] max-w-2xl">
+          <p className="mt-4 type-lead text-[#334155]">
             No guesswork, no hidden surprises. From our first conversation to launch day and beyond,
             here is exactly how we build your website.
           </p>
@@ -412,11 +412,11 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                         isActive ? 'bg-white' : 'bg-transparent hover:bg-white'
                       )}
                     >
-                      <h3 className="font-display text-base sm:text-xl font-bold leading-snug text-[#081A33]">
+                      <h3 className="type-card text-[#081A33]">
                         {phase.title}
                       </h3>
 
-                      <p className="mt-2 sm:mt-2.5 text-base leading-[1.6] text-[#334155]">
+                      <p className="mt-2 sm:mt-2.5 type-body text-[#334155]">
                         {phase.summary}
                       </p>
 
@@ -452,7 +452,7 @@ export function ProcessSection({ onNavigate, reducedMotion }: ProcessSectionProp
                     <ActiveIcon className="w-5 h-5" strokeWidth={1.9} />
                   </span>
                   <div>
-                    <h4 className="font-display text-lg font-bold text-[#081A33] leading-snug">
+                    <h4 className="type-card text-[#081A33]">
                       {activePhase.artifactLabel}
                     </h4>
                     <p className="text-xs text-[#334155] mt-0.5">{activePhase.title}</p>

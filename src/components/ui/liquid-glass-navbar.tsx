@@ -153,7 +153,7 @@ function buildNimbusCss(filterId: string) {
 .nimbus-nav[data-gl="off"] .nimbus-drop{display:block}
 .nimbus-item{
   position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:999px;background:none;
-  color:var(--n-fg-soft);font-family:inherit;font-weight:500;font-size:14px;line-height:1;letter-spacing:0;text-decoration:none;
+  color:var(--n-fg-soft);font-family:inherit;font-weight:600;font-size:14px;line-height:1;letter-spacing:0;text-decoration:none;
   white-space:nowrap;flex-shrink:0;cursor:pointer;transition:color .25s ease
 }
 .nimbus-item:hover,.nimbus-item[data-active="true"],.nimbus-item[aria-current="page"]{color:var(--n-fg)}

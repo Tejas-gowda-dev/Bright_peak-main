@@ -47,9 +47,9 @@ export function FaqSection({ reducedMotion }: FaqSectionProps) {
               mode="reveal"
               reducedMotion={reducedMotion}
               text="Frequently Asked Questions"
-              className="font-display text-3xl sm:text-4xl font-bold leading-[1.15] text-[#081A33]"
+              className="type-h2 text-[#081A33]"
             />
-            <p className="mt-4 text-base leading-[1.6] text-[#334155]">
+            <p className="mt-4 type-body text-[#334155]">
               Straightforward answers to common questions about working with us.
             </p>
           </div>

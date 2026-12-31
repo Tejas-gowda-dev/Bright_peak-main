@@ -34,16 +34,16 @@ export function ContactCtaSection({
                 mode="reveal"
                 reducedMotion={reducedMotion}
                 text="Contact Us"
-                className="font-display text-3xl sm:text-4xl font-bold leading-[1.15] text-[#081A33] text-balance"
+                className="type-h2 text-[#081A33] text-balance"
               />
-              <p className="mt-4 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-4 type-body text-[#334155]">
                 Skip the long form and start a real conversation in 20 seconds. Pick what you need,
                 choose your timeline, and share your WhatsApp number so our team can reply right
                 away.
               </p>
 
               <div className="mt-8 space-y-4 text-sm text-[#334155]">
-                <p className="flex flex-wrap items-center gap-2 text-[#081A33] font-medium">
+                <p className="flex flex-wrap items-center gap-2 text-[#081A33] font-semibold">
                   <span>One question at a time</span>
                   <span aria-hidden="true" className="text-[#00B8A9]">
                     ·
@@ -57,7 +57,7 @@ export function ContactCtaSection({
 
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="group inline-flex max-w-full flex-wrap items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E6EEF5] hover:bg-[#DCE7F0] border border-[#D5E0EA] text-xs font-medium text-[#081A33] hover:text-[#00B8A9] transition-colors break-all sm:break-normal"
+                  className="group inline-flex max-w-full flex-wrap items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E6EEF5] hover:bg-[#DCE7F0] border border-[#D5E0EA] text-xs font-semibold text-[#081A33] hover:text-[#00B8A9] transition-colors break-all sm:break-normal"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#00B8A9] shrink-0" aria-hidden="true" />
                   <span>{BRAND.email}</span>

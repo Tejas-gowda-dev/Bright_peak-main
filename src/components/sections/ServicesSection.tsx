@@ -62,11 +62,11 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto pb-12">
           <h2
             id="services-heading"
-            className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-normal leading-[1.15] text-[#081A33]"
+            className="type-h2 text-[#081A33]"
           >
             Our Services
           </h2>
-          <p className="mt-4 text-base leading-[1.6] text-[#334155] max-w-3xl">
+          <p className="mt-4 type-body text-[#334155]">
             End-to-end digital execution under one roof—from custom websites, redesigns, online
             stores, and maintenance to SEO, Google &amp; Meta Ads, hosting, and instant WhatsApp
             lead routing.
@@ -74,7 +74,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
         </div>
 
         {/* 8 Service Cards — Rendered Immediately with Zero Scroll-Trigger Delay */}
-        <div className="services-4card-grid mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
+        <div className="services-4card-grid mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-4 items-start">
           {SERVICES.map((service, idx) => {
             const IconComp = SERVICE_ICONS[service.id] ?? LayoutTemplate;
             const isExpanded = Boolean(expandedIds[service.id]);
@@ -101,7 +101,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                       reducedMotion={reducedMotion}
                     /> */}
                     <div className="min-w-0">
-                      <h3 className="font-display text-lg sm:text-2xl font-bold text-[#081A33] leading-snug">
+                      <h3 className="type-card text-[#081A33]">
                         <a
                           {...internalLink(onNavigate, '/services', { service: service.id })}
                           className="hover:text-teal-text transition-colors"
@@ -137,11 +137,11 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                   )}
 
                   {/* Always Visible: Headline + Description */}
-                  <h4 className="font-display text-base sm:text-lg font-bold text-[#081A33] leading-snug">
+                  <h4 className="type-card text-[#081A33]">
                     {service.headline}
                   </h4>
 
-                  <p className="mt-2.5 text-base leading-[1.6] text-[#334155]">
+                  <p className="mt-2.5 type-body text-[#334155]">
                     {service.description}
                   </p>
                 </div>
@@ -154,7 +154,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     aria-expanded={isExpanded}
                     aria-controls={panelId}
                     onClick={() => toggleExpand(service.id)}
-                    className="w-full"
+                    className="w-full lg:px-3 xl:px-5"
                   >
                     <span>
                       {isExpanded ? 'Hide Included Details' : 'View What You Get & Details'}
@@ -189,7 +189,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                     </div>
 
                     {service.note && (
-                      <p className="text-base leading-[1.6] text-[#334155] bg-[#E6EEF5] rounded-xl p-3 border border-[#D5E0EA]">
+                      <p className="type-body text-[#334155] bg-[#E6EEF5] rounded-xl p-3 border border-[#D5E0EA]">
                         {service.note}
                       </p>
                     )}
@@ -202,7 +202,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                             <Clock className="w-3.5 h-3.5" />
                             <span>Typical timeline</span>
                           </p>
-                          <p className="mt-1 text-[#081A33] font-medium leading-snug">
+                          <p className="mt-1 text-[#081A33] font-semibold leading-snug">
                             {service.expandedDetails.timeline}
                           </p>
                         </div>
@@ -212,7 +212,7 @@ export function ServicesSection({ onNavigate, reducedMotion }: ServicesSectionPr
                             <Target className="w-3.5 h-3.5" />
                             <span>Target outcome</span>
                           </p>
-                          <p className="mt-1 text-[#081A33] font-medium leading-snug">
+                          <p className="mt-1 text-[#081A33] font-semibold leading-snug">
                             {service.expandedDetails.keyOutcome}
                           </p>
                         </div>

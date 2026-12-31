@@ -51,10 +51,10 @@ export function AboutSection({ onNavigate, reducedMotion }: AboutSectionProps) {
                 mode="reveal"
                 reducedMotion={reducedMotion}
                 text="One Partner for Your Entire Digital Presence."
-                className="mt-3 font-display text-[1.9rem] sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.12] text-[#081A33]"
+                className="mt-3 type-h2 text-[#081A33]"
               />
 
-              <p className="mt-5 text-base sm:text-[17px] leading-[1.6] text-[#334155] max-w-[62ch]">
+              <p className="mt-5 type-lead text-[#334155]">
                 Most businesses juggle separate vendors for their website, hosting, SEO, and ads—and
                 when things break or leads slow down, nobody takes responsibility. Brightpeak brings
                 everything under one roof: modern web development, SEO, Google &amp; Meta Ads, and

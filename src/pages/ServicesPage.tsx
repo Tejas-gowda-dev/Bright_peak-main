@@ -32,10 +32,10 @@ function ServicesOverview({ onNavigate }: Pick<ServicesPageProps, 'onNavigate'>)
   return (
     <section className="pt-36 sm:pt-44 pb-12 sm:pb-20 sage-mint-gradient text-[#081A33]">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.12] max-w-3xl">
+        <h1 className="type-h1 max-w-3xl">
           Website, SEO and digital marketing services
         </h1>
-        <p className="mt-5 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-2xl">
+        <p className="mt-5 type-lead text-[#334155]">
           BrightPeak is based in Bengaluru and covers everything a business needs online: a website
           that works on every phone, visibility on Google, paid ads, hosting and ongoing support.
           Start with one service or combine several. You own the domain, website and ad accounts.
@@ -59,10 +59,10 @@ function ServicesOverview({ onNavigate }: Pick<ServicesPageProps, 'onNavigate'>)
                     className="aspect-[4/3] h-auto w-full rounded-2xl object-cover"
                   />
                 )}
-                <h2 className="mt-5 font-display text-lg font-bold leading-snug group-hover:text-teal-text transition-colors">
+                <h2 className="mt-5 type-card group-hover:text-teal-text transition-colors">
                   {service.title}
                 </h2>
-                <p className="mt-2 text-base leading-[1.6] text-[#334155]">{service.summary}</p>
+                <p className="mt-2 type-body text-[#334155]">{service.summary}</p>
               </a>
             </li>
           ))}
@@ -129,16 +129,16 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
                 mode="reveal"
                 reducedMotion={reducedMotion}
                 text={focusedService.title}
-                className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.08] text-[#081A33]"
+                className="type-h1 text-[#081A33]"
               />
-              <p className="mt-5 text-lg sm:text-xl font-semibold leading-[1.45] text-[#081A33] max-w-2xl">
+              <p className="mt-5 type-lead font-semibold text-[#081A33]">
                 {detail.heroTitle.replace(/\.$/, '')}
               </p>
-              <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-2xl">
+              <p className="mt-4 type-lead text-[#334155]">
                 {detail.heroSubtitle}
               </p>
               {detail.trustNote && (
-                <p className="mt-4 pt-3 text-sm font-medium text-[#081A33] max-w-2xl">
+                <p className="mt-4 pt-3 text-sm font-semibold text-[#081A33]">
                   {detail.trustNote}
                 </p>
               )}
@@ -170,7 +170,7 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="rounded-[28px] bg-white border border-[#D5E0EA] px-6 sm:px-12 lg:px-16 py-12 sm:py-16 lg:py-20 shadow-[0_8px_32px_rgba(8,26,51,0.03)]">
             <div className="max-w-2xl mb-12 sm:mb-16">
-              <h2 className="font-display text-3xl sm:text-[2.75rem] font-bold leading-[1.08] text-[#081A33]">
+              <h2 className="type-h2 text-[#081A33]">
                 {detail.whatWeDoTitle.replace(/\.$/, '')}
               </h2>
             </div>
@@ -191,10 +191,10 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
                       <div className="lg:col-span-5">
-                        <h3 className="font-display text-xl sm:text-[1.6rem] font-bold text-[#081A33]">
+                        <h3 className="type-card text-[#081A33]">
                           {offering.title}
                         </h3>
-                        <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                        <p className="mt-3 type-body text-[#334155]">
                           {offering.description}
                         </p>
                       </div>
@@ -207,7 +207,7 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
                           {offering.includes.map((chip) => (
                             <span
                               key={chip}
-                              className="inline-flex items-center px-3.5 py-2 rounded-lg border border-[#D5E0EA] bg-white text-[13px] font-medium text-[#081A33] group-hover:border-[#00B8A9]/60 transition-colors"
+                              className="inline-flex items-center px-3.5 py-2 rounded-lg border border-[#D5E0EA] bg-white text-[13px] font-semibold text-[#081A33] group-hover:border-[#00B8A9]/60 transition-colors"
                             >
                               {chip}
                             </span>
@@ -233,13 +233,13 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-3xl sm:text-[2.75rem] font-bold leading-[1.08] text-[#081A33]">
+              <h2 className="type-h2 text-[#081A33]">
                 {detail.pillarsTitle.replace(/\.$/, '')}
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pb-2">
-              <p className="text-base sm:text-lg leading-[1.6] text-[#334155]">
+              <p className="type-lead text-[#334155]">
                 {detail.pillarsSubtitle}
               </p>
             </div>
@@ -257,10 +257,10 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
                 >
                   <Check className="w-4 h-4" strokeWidth={2.2} />
                 </span>
-                <h3 className="font-display text-lg sm:text-[1.25rem] font-bold text-[#081A33]">
+                <h3 className="type-card text-[#081A33]">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-3 type-body text-[#334155]">
                   {pillar.description}
                 </p>
               </article>
@@ -274,13 +274,13 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-16">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-3xl sm:text-[2.75rem] font-bold leading-[1.08] text-[#081A33]">
+              <h2 className="type-h2 text-[#081A33]">
                 {detail.approachTitle.replace(/\.$/, '')}
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pb-1">
-              <p className="text-base sm:text-lg leading-[1.6] text-[#334155]">
+              <p className="type-lead text-[#334155]">
                 {detail.approachIntro}
               </p>
             </div>
@@ -289,10 +289,10 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-7">
             {detail.approachSteps.map((item) => (
               <div key={item.step} className="rounded-2xl bg-white border border-[#D5E0EA] p-6">
-                <h3 className="font-display text-lg sm:text-[1.2rem] font-bold text-[#081A33]">
+                <h3 className="type-card text-[#081A33]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-3 type-body text-[#334155]">
                   {item.description}
                 </p>
               </div>
@@ -301,7 +301,7 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
 
           {/* Closing Purpose Statement + CTA Strip */}
           <div className="mt-14 pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <p className="text-[15px] sm:text-base font-medium text-[#081A33]">
+            <p className="type-body font-semibold text-[#081A33]">
               {detail.approachClosing}
             </p>
 
@@ -335,20 +335,20 @@ function ServiceDetail({ service: focusedService, onNavigate, reducedMotion }: S
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <h2
             id="service-faq-heading"
-            className="font-display text-3xl sm:text-[2.75rem] font-bold leading-[1.08] text-[#081A33]"
+            className="type-h2 text-[#081A33]"
           >
             Common questions
           </h2>
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
             {getServiceFaqs(focusedService).map((faq) => (
               <div key={faq.id}>
-                <h3 className="font-display text-lg font-bold text-[#081A33]">{faq.question}</h3>
-                <p className="mt-3 text-base leading-[1.6] text-[#334155]">{faq.answer}</p>
+                <h3 className="type-card text-[#081A33]">{faq.question}</h3>
+                <p className="mt-3 type-body text-[#334155]">{faq.answer}</p>
               </div>
             ))}
           </div>
           <nav aria-label="Related services" className="mt-14">
-            <h2 className="font-display text-2xl font-bold">Related services</h2>
+            <h2 className="type-h2">Related services</h2>
             <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
               {SERVICES.filter(item => relatedServices[focusedService.id]?.includes(item.id)).map(item => (
                 <a key={item.id} {...internalLink(onNavigate, '/services', { service: item.id })}

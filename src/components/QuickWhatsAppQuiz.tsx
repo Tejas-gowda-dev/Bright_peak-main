@@ -290,7 +290,7 @@ export function QuickWhatsAppQuiz({
           <span className="font-semibold text-[#081A33] tabular-nums">
             {progressLabel}
           </span>
-          <span className="text-teal-text font-medium">{progressCue}</span>
+          <span className="text-teal-text font-semibold">{progressCue}</span>
         </div>
 
         <div
@@ -330,8 +330,8 @@ export function QuickWhatsAppQuiz({
             id={`${inputId}-heading`}
             tabIndex={-1}
             className={cn(
-              'font-display font-bold text-[#081A33]',
-              isCompact ? 'text-lg leading-snug' : 'text-2xl sm:text-[1.65rem] leading-tight'
+              'text-[#081A33]',
+              isCompact ? 'text-lg leading-snug' : 'type-card'
             )}
           >
             What do you need?
@@ -418,13 +418,13 @@ export function QuickWhatsAppQuiz({
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Back</span>
             </button>
             <span className="text-xs text-[#334155] truncate max-w-[70%]">
-              Need: <strong className="font-medium text-[#081A33]">{need}</strong>
+              Need: <strong className="font-semibold text-[#081A33]">{need}</strong>
             </span>
           </div>
 
@@ -433,8 +433,8 @@ export function QuickWhatsAppQuiz({
             id={`${inputId}-heading`}
             tabIndex={-1}
             className={cn(
-              'font-display font-bold text-[#081A33]',
-              isCompact ? 'text-lg leading-snug' : 'text-2xl sm:text-[1.65rem] leading-tight'
+              'text-[#081A33]',
+              isCompact ? 'text-lg leading-snug' : 'type-card'
             )}
           >
             When would you like to start?
@@ -516,7 +516,7 @@ export function QuickWhatsAppQuiz({
                 setPhoneError(null);
                 setStep(2);
               }}
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#334155] hover:text-[#081A33] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Back</span>
@@ -531,8 +531,8 @@ export function QuickWhatsAppQuiz({
             id={`${inputId}-heading`}
             tabIndex={-1}
             className={cn(
-              'font-display font-bold text-[#081A33]',
-              isCompact ? 'text-lg leading-snug' : 'text-2xl sm:text-[1.65rem] leading-tight'
+              'text-[#081A33]',
+              isCompact ? 'text-lg leading-snug' : 'type-card'
             )}
           >
             What&apos;s your WhatsApp number?
@@ -563,7 +563,7 @@ export function QuickWhatsAppQuiz({
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
                 className={cn(
-                  'min-h-[48px] px-3 text-base sm:text-sm font-medium text-[#081A33] focus:outline-none cursor-pointer shrink-0 border-r',
+                  'min-h-[48px] px-3 text-base sm:text-sm font-semibold text-[#081A33] focus:outline-none cursor-pointer shrink-0 border-r',
                   isGlass
                     ? 'bg-white/35 border-white/65'
                     : 'bg-[#F4F8FB] border-[#D5E0EA]'
@@ -602,7 +602,7 @@ export function QuickWhatsAppQuiz({
               <p
                 id={`${inputId}-error`}
                 role="alert"
-                className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#B42318]"
+                className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#B42318]"
               >
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{phoneError}</span>
@@ -650,15 +650,15 @@ export function QuickWhatsAppQuiz({
           <dl className="mt-4 pt-4 border-t border-[#D5E0EA] space-y-2 text-xs sm:text-sm">
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-[#334155]">Need</dt>
-              <dd className="font-medium text-[#081A33] text-right">{need}</dd>
+              <dd className="font-semibold text-[#081A33] text-right">{need}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-[#334155]">Timeline</dt>
-              <dd className="font-medium text-[#081A33] text-right">{timeline}</dd>
+              <dd className="font-semibold text-[#081A33] text-right">{timeline}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-[#334155]">WhatsApp</dt>
-              <dd className="font-medium text-[#081A33] text-right tabular-nums">
+              <dd className="font-semibold text-[#081A33] text-right tabular-nums">
                 {formatFullPhone(countryCode, whatsappNumber)}
               </dd>
             </div>

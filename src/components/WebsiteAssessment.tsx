@@ -134,16 +134,16 @@ export function WebsiteAssessment({ headingLevel, headingId, reducedMotion }: We
   return (
     <div className="text-[#081A33]">
       <div className="mx-auto max-w-[760px] rounded-[28px] border border-[#D5E0EA] bg-white p-5 sm:p-8">
-        <Title id={headingId} className="font-display text-2xl sm:text-[28px] font-bold leading-[1.25]">
+        <Title id={headingId} className={headingLevel === 1 ? 'type-h1' : 'type-h2'}>
           How Good Is Your Business Website?
         </Title>
-        <p className="mt-3 text-base sm:text-lg leading-[1.6] text-[#334155]">
+        <p className="mt-3 type-lead text-[#334155]">
           Request a free assessment of your website&apos;s design, mobile usability, SEO and
           lead-generation opportunities.
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-5">
-          <label htmlFor={`${id}-url`} className="block text-base font-medium text-[#334155]">
+          <label htmlFor={`${id}-url`} className="block text-base font-semibold text-[#334155]">
             Enter your website URL
           </label>
           <input
@@ -184,13 +184,13 @@ export function WebsiteAssessment({ headingLevel, headingId, reducedMotion }: We
             <p
               id={`${id}-error`}
               role="alert"
-              className="mt-4 flex items-start gap-2 text-sm font-medium text-[#B42318]"
+              className="mt-4 flex items-start gap-2 text-sm font-semibold text-[#B42318]"
             >
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
               <span>{error.error}</span>
             </p>
           ) : (
-            <p id={`${id}-hint`} role="status" className="mt-4 text-sm leading-[1.6] text-[#334155]">
+            <p id={`${id}-hint`} role="status" className="mt-4 text-sm leading-[1.55] text-[#334155]">
               {isChecking
                 ? 'Opening your page and running the checks. This can take up to 15 seconds.'
                 : 'Free, no sign-up, and we do not save your address.'}
@@ -200,7 +200,7 @@ export function WebsiteAssessment({ headingLevel, headingId, reducedMotion }: We
 
         {error && (
           <div className="mt-6">
-            <p className="mb-4 text-base leading-[1.6] text-[#334155]">
+            <p className="mb-4 type-body text-[#334155]">
               You can still ask our team to look at your website for free.
             </p>
             <AuditRequestButtons message={buildAuditMessage(error.address)} />
@@ -240,18 +240,18 @@ function AssessmentReport({ result, headingLevel, headingRef }: AssessmentReport
       <Heading
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-28 font-display text-2xl sm:text-3xl font-bold leading-[1.2] text-[#081A33] [overflow-wrap:anywhere] focus:outline-none"
+        className="scroll-mt-28 type-h2 text-[#081A33] [overflow-wrap:anywhere] focus:outline-none"
       >
         {hostname} passed {passed.length} of {passed.length + toFix.length} checks
       </Heading>
-      <p className="mt-3 max-w-2xl text-base leading-[1.6] text-[#334155]">
+      <p className="mt-3 type-body text-[#334155]">
         This is a quick look at the code of one page. It does not measure your Google rankings or
         how fast the page feels on a real phone. The full audit covers those.
       </p>
 
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         <div className="lg:col-span-7">
-          <SubHeading className="font-display text-xl font-bold text-[#081A33]">
+          <SubHeading className="type-card text-[#081A33]">
             {toFix.length > 0 ? 'What to improve' : 'Nothing to fix in this check'}
           </SubHeading>
           {AREAS.map((area) => {
@@ -259,12 +259,12 @@ function AssessmentReport({ result, headingLevel, headingRef }: AssessmentReport
             if (items.length === 0) return null;
             return (
               <div key={area} className="mt-7">
-                <AreaHeading className="font-display text-lg font-bold text-[#081A33]">{AREA_LABELS[area]}</AreaHeading>
+                <AreaHeading className="type-card text-[#081A33]">{AREA_LABELS[area]}</AreaHeading>
                 <ul className="mt-3 space-y-5">
                   {items.map((check) => (
                     <li key={check.id}>
                       <p className="text-base font-semibold leading-snug text-[#081A33]">{check.title}</p>
-                      <p className="mt-1 text-base leading-[1.6] text-[#334155]">{check.advice}</p>
+                      <p className="mt-1 type-body text-[#334155]">{check.advice}</p>
                     </li>
                   ))}
                 </ul>
@@ -276,12 +276,12 @@ function AssessmentReport({ result, headingLevel, headingRef }: AssessmentReport
         <div className="lg:col-span-5">
           {passed.length > 0 && (
             <>
-              <SubHeading className="font-display text-xl font-bold text-[#081A33]">
+              <SubHeading className="type-card text-[#081A33]">
                 What already works
               </SubHeading>
               <ul className="mt-6 space-y-3">
                 {passed.map((check) => (
-                  <li key={check.id} className="flex items-start gap-2.5 text-base leading-snug text-[#334155]">
+                  <li key={check.id} className="type-body flex items-start gap-2.5 text-[#334155]">
                     <Check className="w-4 h-4 mt-1 shrink-0 text-[#00B8A9]" strokeWidth={2.5} aria-hidden="true" />
                     <span>{check.title}</span>
                   </li>
@@ -290,7 +290,7 @@ function AssessmentReport({ result, headingLevel, headingRef }: AssessmentReport
             </>
           )}
           {unknown.length > 0 && (
-            <p className="mt-6 text-sm leading-[1.6] text-[#334155]">
+            <p className="mt-6 text-sm leading-[1.55] text-[#334155]">
               We could not check {unknown.length} {unknown.length === 1 ? 'item' : 'items'} automatically,
               so {unknown.length === 1 ? 'it is' : 'they are'} not counted above. Our team can check by hand.
             </p>
@@ -299,10 +299,10 @@ function AssessmentReport({ result, headingLevel, headingRef }: AssessmentReport
       </div>
 
       <div className="mt-12 rounded-[24px] bg-[#E6EEF5] p-4 min-[390px]:p-6 sm:p-8">
-        <SubHeading className="font-display text-xl sm:text-2xl font-bold text-[#081A33]">
+        <SubHeading className="type-card text-[#081A33]">
           Get the full audit for free
         </SubHeading>
-        <p className="mt-2 mb-6 max-w-2xl text-base leading-[1.6] text-[#334155]">
+        <p className="mt-2 mb-6 type-body text-[#334155]">
           Our team will look at your website by hand and tell you what to fix first. Your web address
           and these findings are already in the message, so you only need to press send.
         </p>

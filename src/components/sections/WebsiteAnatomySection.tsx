@@ -97,9 +97,9 @@ export function WebsiteAnatomySection({
             mode="reveal"
             reducedMotion={reducedMotion}
             text="From an empty grid to a website that turns visitors into clients"
-            className="font-display text-[1.85rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.12] text-[#081A33]"
+            className="type-h2 text-[#081A33]"
           />
-          <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-2xl mx-auto">
+          <p className="mt-4 type-lead text-[#334155] mx-auto">
             Select any stage below to see how a blank page becomes a clear, mobile-ready website built to bring in inquiries.
           </p>
         </div>
@@ -120,7 +120,7 @@ export function WebsiteAnatomySection({
                 aria-selected={isActive}
                 aria-controls="website-anatomy-stage"
                 onClick={() => setActiveStep(idx)}
-                className={`shrink-0 px-4 py-2.5 rounded-xl text-[13px] sm:text-sm font-medium whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
+                className={`shrink-0 px-4 py-2.5 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
                   isActive
                     ? 'bg-[#081A33] text-[#FFFFFF]'
                     : 'bg-[#E6EEF5] text-[#334155] hover:text-[#081A33] hover:bg-[#DCE7F0]'
@@ -142,10 +142,10 @@ export function WebsiteAnatomySection({
             {/* Explanation Column (First on Desktop, Clear Summary on Mobile) */}
             <div className="lg:col-span-5 flex flex-col gap-6 order-1">
               <div>
-                <h3 className="font-display text-2xl sm:text-[1.85rem] font-bold leading-[1.18] text-[#081A33]">
+                <h3 className="type-card text-[#081A33]">
                   {currentBeat.label}
                 </h3>
-                <p className="mt-3.5 text-base sm:text-[17px] leading-[1.6] text-[#334155]">
+                <p className="mt-3.5 type-lead text-[#334155]">
                   {currentBeat.copy}
                 </p>
               </div>
@@ -158,7 +158,7 @@ export function WebsiteAnatomySection({
                 >
                   <Check className="w-3.5 h-3.5" strokeWidth={2.4} />
                 </span>
-                <p className="text-base leading-[1.6] font-medium text-[#081A33]">
+                <p className="type-body text-[#081A33]">
                   {currentBeat.takeaway}
                 </p>
               </div>
@@ -191,7 +191,7 @@ export function WebsiteAnatomySection({
             <div className="lg:col-span-7 order-2">
               {/* Desktop / Mobile Switcher */}
               <div className="mb-4 flex items-center justify-between gap-4">
-                <p className="text-[13.5px] sm:text-sm font-medium text-[#334155]">
+                <p className="text-[13.5px] sm:text-sm font-semibold text-[#334155]">
                   Live preview: {currentBeat.label}
                 </p>
 
@@ -205,7 +205,7 @@ export function WebsiteAnatomySection({
                     onClick={() => setPreviewDevice('desktop')}
                     aria-label="Desktop"
                     aria-pressed={!isMobilePreview}
-                    className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
                       !isMobilePreview
                         ? 'bg-[#FFFFFF] text-[#081A33] shadow-[0_2px_8px_rgba(8,26,51,0.08)]'
                         : 'text-[#334155] hover:text-[#081A33]'
@@ -219,7 +219,7 @@ export function WebsiteAnatomySection({
                     onClick={() => setPreviewDevice('mobile')}
                     aria-label="Mobile"
                     aria-pressed={isMobilePreview}
-                    className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B8A9] ${transitionClass} ${
                       isMobilePreview
                         ? 'bg-[#FFFFFF] text-[#081A33] shadow-[0_2px_8px_rgba(8,26,51,0.08)]'
                         : 'text-[#334155] hover:text-[#081A33]'
@@ -250,7 +250,7 @@ export function WebsiteAnatomySection({
                       {isStyledLive ? 'Your Business' : 'Website layout'}
                     </span>
                     <span
-                      className={`text-[12px] font-medium shrink-0 ${
+                      className={`text-[12px] font-semibold shrink-0 ${
                         isStyledLive ? 'text-[#CBD5E1]' : 'text-[#334155]'
                       }`}
                     >
@@ -326,7 +326,7 @@ export function WebsiteAnatomySection({
                             {PROOF_ITEMS.map((item) => (
                               <div
                                 key={item}
-                                className="rounded-lg bg-[#E6EEF5] px-3 py-2 text-[13px] font-medium text-[#081A33] flex items-center gap-2"
+                                className="rounded-lg bg-[#E6EEF5] px-3 py-2 text-[13px] font-semibold text-[#081A33] flex items-center gap-2"
                               >
                                 {hasClarityCopy ? (
                                   <>
@@ -358,7 +358,7 @@ export function WebsiteAnatomySection({
                             {SERVICE_ITEMS.map((service) => (
                               <div
                                 key={service}
-                                className={`rounded-lg px-3 py-2.5 text-[13px] font-medium ${transitionClass} ${
+                                className={`rounded-lg px-3 py-2.5 text-[13px] font-semibold ${transitionClass} ${
                                   isStyledLive
                                     ? 'bg-[#DCE7F0] text-[#081A33]'
                                     : 'bg-[#E6EEF5] text-[#081A33]'
@@ -430,7 +430,7 @@ export function WebsiteAnatomySection({
 
         {/* Clean Bottom Call to Action */}
         <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <p className="text-[15px] sm:text-base text-[#334155]">
+          <p className="type-body text-[#334155]">
             Ready to build a website your customers understand right away?
           </p>
           <GlassButton

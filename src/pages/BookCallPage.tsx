@@ -34,10 +34,10 @@ export function BookCallPage({
       <section className="sage-mint-gradient pt-32 sm:pt-36 pb-10 sm:pb-14">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.12] text-[#081A33]">
+            <h1 className="type-h1 text-[#081A33]">
               Book a Strategy Call with BrightPeak
             </h1>
-            <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-2xl">
+            <p className="mt-4 type-lead text-[#334155]">
               Spend 20 focused minutes walking through your website, local search visibility, or
               ad funnel. Clear recommendations, transparent scope, and zero sales pressure.
             </p>
@@ -69,7 +69,7 @@ export function BookCallPage({
               </GlassButton>
             </div>
 
-            <p className="mt-5 inline-flex items-start gap-2 text-base leading-[1.6] text-[#334155] max-w-xl">
+            <p className="mt-5 type-body inline-flex items-start gap-2 text-[#334155]">
               <MapPin className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" aria-hidden="true" />
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRAND.address + ', India')}`}
@@ -88,15 +88,15 @@ export function BookCallPage({
           <div className="rounded-[28px] bg-white border border-[#D5E0EA] p-6 sm:p-10 lg:p-12 shadow-[0_18px_48px_-24px_rgba(8,26,51,0.12)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-5">
-                <h2 className="font-display text-2xl sm:text-3xl font-bold leading-[1.15] text-[#081A33]">
+                <h2 className="type-h2 text-[#081A33]">
                   Start a real conversation in 20 seconds
                 </h2>
-                <p className="mt-3 text-base leading-[1.6] text-[#334155]">
+                <p className="mt-3 type-body text-[#334155]">
                   Pick what you need, tap your timeline, and share your WhatsApp number. Your
                   answers land straight on our WhatsApp so we can hop on a call right away.
                 </p>
 
-                <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-[#081A33] font-medium">
+                <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-[#081A33] font-semibold">
                   <span>One question at a time</span>
                   <span aria-hidden="true" className="text-[#00B8A9]">
                     ·
@@ -126,33 +126,33 @@ export function BookCallPage({
       {/* Open Typographic Expectations Breakdown */}
       <section className="sage-mint-gradient py-16 sm:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#081A33] max-w-2xl">
+          <h2 className="type-h2 text-[#081A33] max-w-2xl">
             What happens on your 20-minute strategy call
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
-              <h3 className="font-display text-lg font-bold text-[#081A33]">
+              <h3 className="type-card text-[#081A33]">
                 Live review of where you stand
               </h3>
-              <p className="mt-2.5 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-2.5 type-body text-[#334155]">
                 We look at your current website speed, mobile layout, Google visibility, and lead
                 capture flow together in real time.
               </p>
             </div>
             <div>
-              <h3 className="font-display text-lg font-bold text-[#081A33]">
+              <h3 className="type-card text-[#081A33]">
                 Clear priorities without fluff
               </h3>
-              <p className="mt-2.5 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-2.5 type-body text-[#334155]">
                 You get honest advice on what will actually bring customers fastest—whether that
                 is a faster site, local SEO, or targeted Google and Meta ads.
               </p>
             </div>
             <div>
-              <h3 className="font-display text-lg font-bold text-[#081A33]">
+              <h3 className="type-card text-[#081A33]">
                 Transparent scope and ownership
               </h3>
-              <p className="mt-2.5 text-base leading-[1.6] text-[#334155]">
+              <p className="mt-2.5 type-body text-[#334155]">
                 If we are a good fit, we follow up with a clear timeline and fixed scope where you
                 keep full ownership of your domain, website, and ad accounts.
               </p>

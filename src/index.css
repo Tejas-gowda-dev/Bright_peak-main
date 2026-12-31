@@ -14,27 +14,84 @@
   --color-border: #D5E0EA;
   --color-dark-border: #10284A;
 
-  --font-display: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+
+  /* About 62 characters of Plus Jakarta Sans. Its zero is very wide, so 62ch would allow about 95 */
+  --measure: 26.5em;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 /* Arial resized to match the web fonts, so text does not jump when they finish loading */
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Space Grotesk Fallback";
   src: local("Arial");
-  font-weight: 400 500;
-  size-adjust: 106.85%;
-  ascent-override: 90.78%;
-  descent-override: 22.46%;
+  font-weight: 400;
+  size-adjust: 109.19%;
+  ascent-override: 90.11%;
+  descent-override: 26.74%;
+  line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Space Grotesk Fallback";
   src: local("Arial Bold");
-  font-weight: 600 800;
-  size-adjust: 101.08%;
-  ascent-override: 95.97%;
-  descent-override: 23.74%;
+  font-weight: 700;
+  size-adjust: 101.26%;
+  ascent-override: 97.17%;
+  descent-override: 28.84%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  size-adjust: 105.66%;
+  ascent-override: 98.24%;
+  descent-override: 21.01%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial Bold");
+  font-weight: 600;
+  size-adjust: 99.75%;
+  ascent-override: 104.06%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
 }
 
 @layer base {
@@ -69,8 +126,19 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    font-weight: 700;
     text-wrap: balance;
     letter-spacing: 0em;
+  }
+
+  p {
+    max-width: var(--measure);
+  }
+
+  /* 600 is the heaviest body weight that is loaded */
+  b,
+  strong {
+    font-weight: 600;
   }
 
   :focus-visible {
@@ -81,6 +149,48 @@
   /* Page areas and dialogs that receive focus from code, not from the Tab key */
   [tabindex="-1"]:focus-visible {
     outline: none;
+  }
+}
+
+/* Type scale. Use these instead of one-off text sizes */
+@layer components {
+  .type-h1,
+  .type-h2,
+  .type-card {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .type-h1 {
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+
+  /* 30px on phones to 48px from 1280px wide */
+  .type-h2 {
+    font-size: clamp(1.875rem, 1.38rem + 2.02vw, 3rem);
+    line-height: 1.12;
+  }
+
+  /* 22px on phones to 26px from 1280px wide */
+  .type-card {
+    font-size: clamp(1.375rem, 1.26rem + 0.45vw, 1.625rem);
+    line-height: 1.22;
+  }
+
+  .type-body,
+  .type-lead {
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: var(--measure);
+  }
+
+  /* Intro text under main headings: 16px on phones, 18px from 640px wide */
+  @media (min-width: 640px) {
+    .type-lead {
+      font-size: 1.125rem;
+    }
   }
 }
 

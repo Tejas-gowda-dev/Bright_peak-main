@@ -101,9 +101,9 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
             mode="reveal"
             reducedMotion={reducedMotion}
             text="Tailored Websites & Digital Growth for Your Industry"
-            className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.14] text-[#081A33]"
+            className="type-h2 text-[#081A33]"
           />
-          <p className="mt-4 text-base leading-[1.6] text-[#334155] max-w-3xl">
+          <p className="mt-4 type-body text-[#334155]">
             Every industry wins customers differently. A real estate buyer looks for project clarity
             and location trust; a clinic patient wants fast appointment booking; a retail shopper
             expects effortless checkout. At Brightpeak, we build custom websites, SEO, and ad
@@ -153,10 +153,10 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   </div>
 
                   <div className="px-1 space-y-2">
-                    <h3 className="font-display text-base sm:text-[17px] font-bold text-[#081A33] group-hover:text-teal-text transition-colors leading-snug">
+                    <h3 className="type-card text-[#081A33] group-hover:text-teal-text transition-colors">
                       {industry.name}
                     </h3>
-                    <p className="text-base leading-[1.6] text-[#334155]">
+                    <p className="type-body text-[#334155]">
                       {industry.headline}
                     </p>
                   </div>
@@ -205,7 +205,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   </p>
                   <h2
                     id="industry-modal-title"
-                    className="mt-1 font-display text-lg sm:text-2xl font-bold text-[#081A33] leading-snug"
+                    className="mt-1 type-card text-[#081A33]"
                   >
                     {selectedIndustry.headline}
                   </h2>
@@ -233,7 +233,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
               </div>
             )}
 
-            <p className="mt-5 text-base leading-[1.6] text-[#334155]">
+            <p className="mt-5 type-body text-[#334155]">
               <span className="font-semibold text-[#081A33]">Who this covers: </span>
               {selectedIndustry.covers ?? selectedIndustry.overview}
             </p>
@@ -245,7 +245,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   <AlertTriangle className="w-4 h-4 text-[#00B8A9] shrink-0" aria-hidden="true" />
                   <span>The Challenge</span>
                 </div>
-                <p className="text-base leading-[1.6] text-[#334155]">
+                <p className="type-body text-[#334155]">
                   {selectedIndustry.challenge}
                 </p>
               </div>
@@ -255,7 +255,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                   <Lightbulb className="w-4 h-4 text-[#00B8A9] shrink-0" aria-hidden="true" />
                   <span>How Brightpeak Helps</span>
                 </div>
-                <p className="text-base leading-[1.6] text-[#DCE7F0]">
+                <p className="type-body text-[#DCE7F0]">
                   {selectedIndustry.solution}
                 </p>
               </div>
@@ -274,7 +274,7 @@ export function IndustriesSection({ onNavigate, reducedMotion }: IndustriesSecti
                       className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <span className="leading-snug font-medium">{deliverable}</span>
+                    <span className="leading-snug font-semibold">{deliverable}</span>
                   </li>
                 ))}
               </ul>

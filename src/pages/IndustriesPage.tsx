@@ -41,12 +41,12 @@ export function IndustriesPage({ industryId, onNavigate, reducedMotion }: Indust
                 <span>All industries</span>
               </a>
             )}
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.15]">
+            <h1 className="type-h1">
               {industry
                 ? getIndustryHeading(industry)
                 : 'Tailored Websites & Digital Growth for Your Industry'}
             </h1>
-            <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#334155] max-w-3xl">
+            <p className="mt-4 type-lead text-[#334155]">
               {industry
                 ? (industry.covers ?? industry.overview)
                 : 'Every industry wins customers differently. A real estate buyer looks for project clarity and location trust; a clinic patient wants fast appointment booking; a retail shopper expects effortless checkout. At Brightpeak, we build custom websites, SEO, and ad campaigns engineered specifically around how your customers search, trust, and buy.'}
@@ -66,7 +66,7 @@ export function IndustriesPage({ industryId, onNavigate, reducedMotion }: Indust
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <h2
             id="industry-list-heading"
-            className={industry ? 'font-display text-2xl sm:text-3xl font-bold' : 'sr-only'}
+            className={industry ? 'type-h2' : 'sr-only'}
           >
             {industry ? 'Other industries we serve' : 'Industries we serve'}
           </h2>
@@ -88,11 +88,11 @@ export function IndustriesPage({ industryId, onNavigate, reducedMotion }: Indust
                       <IconComp className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-base font-semibold leading-snug group-hover:text-teal-text transition-colors">
+                      <span className="block type-card group-hover:text-teal-text transition-colors">
                         {ind.name}
                       </span>
                       {!industry && (
-                        <span className="mt-1.5 block text-base leading-[1.6] text-[#334155]">
+                        <span className="mt-1.5 type-body block text-[#334155]">
                           {ind.headline}
                         </span>
                       )}
@@ -121,7 +121,7 @@ function IndustryDetail({ industry: activeIndustry, onNavigate, reducedMotion }:
           <div className="rounded-[24px] sm:rounded-[28px] bg-white border border-[#D5E0EA] shadow-[0_18px_46px_-14px_rgba(8,26,51,0.08)] p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Challenge, Solution & Deliverables */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
+              <div className="flex flex-col gap-4 pb-5">
                 <div className="flex items-start sm:items-center gap-3.5 min-w-0">
                   <AnimatedIcon3D
                     icon={ActiveIcon}
@@ -130,13 +130,13 @@ function IndustryDetail({ industry: activeIndustry, onNavigate, reducedMotion }:
                     reducedMotion={reducedMotion}
                   />
                   <div className="min-w-0">
-                    <h2 className="font-display text-xl sm:text-3xl font-bold text-[#081A33] leading-snug">
+                    <h2 className="type-h2 text-[#081A33]">
                       {activeIndustry.headline.replace(/\.$/, '')}
                     </h2>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#E6EEF5] px-3.5 py-2.5 flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+                <div className="rounded-xl bg-[#E6EEF5] px-3.5 py-2.5 flex items-center gap-2.5 self-start shrink-0">
                   <TrendingUp className="w-4 h-4 text-[#00B8A9] shrink-0" />
                   <div>
                     <p className="text-[11px] text-[#334155]">{activeIndustry.liveMetricLabel}</p>
@@ -154,7 +154,7 @@ function IndustryDetail({ industry: activeIndustry, onNavigate, reducedMotion }:
                     <AlertTriangle className="w-4 h-4 text-[#00B8A9] shrink-0" />
                     <h3>The Challenge</h3>
                   </div>
-                  <p className="text-base leading-[1.6] text-[#334155]">
+                  <p className="type-body text-[#334155]">
                     {activeIndustry.challenge}
                   </p>
                 </div>
@@ -164,7 +164,7 @@ function IndustryDetail({ industry: activeIndustry, onNavigate, reducedMotion }:
                     <Lightbulb className="w-4 h-4 text-[#00B8A9] shrink-0" />
                     <h3>How Brightpeak Helps</h3>
                   </div>
-                  <p className="text-base leading-[1.6] text-[#081A33] font-medium">
+                  <p className="type-body text-[#081A33]">
                     {activeIndustry.solution}
                   </p>
                 </div>
@@ -180,14 +180,14 @@ function IndustryDetail({ industry: activeIndustry, onNavigate, reducedMotion }:
                       className="rounded-xl bg-[#F4F8FB] px-4 py-3 flex items-start gap-2.5"
                     >
                       <CheckCircle2 className="w-4 h-4 text-[#00B8A9] shrink-0 mt-0.5" />
-                      <span className="leading-snug font-medium">{deliverable}</span>
+                      <span className="leading-snug font-semibold">{deliverable}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               {activeIndustry.note && (
-                <p className="text-base leading-[1.6] text-[#334155] pt-3">
+                <p className="type-body text-[#334155] pt-3">
                   {activeIndustry.note}
                 </p>
               )}
